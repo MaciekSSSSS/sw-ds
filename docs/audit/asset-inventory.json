@@ -1,0 +1,1346 @@
+{
+  "files": [
+    {
+      "path": "sedzia-wanda-ux_handoff/00_kontekst.md",
+      "bytes": 3841,
+      "sha256": "abd7239144c6c7c6a07eea8d1808273b02fdf5d2311d5eb2177cdcae0ba4f3e0",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/01_zlecenia/zlecenia_dokladnie.md",
+      "bytes": 33437,
+      "sha256": "4db31354de1491525dd524d4bd67cee1bc3cc375a03ab134e1013bf57ad7a275",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/extract.py",
+      "bytes": 819,
+      "sha256": "d0a743a3980a55d1553383b6181e43c2e0daea0ed533db1990a2d8605f6df228",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/gen_decor.py",
+      "bytes": 23508,
+      "sha256": "8187a70ef6b14422f3ca7b2cf0b9cdc3ba2468580a7c6749b67ca0a10976365b",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/gen_gallery.py",
+      "bytes": 4345,
+      "sha256": "f201b6dbf7e7e555ba40074f9a9730016ba4477f0da42c8b287850d8c71807fe",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/hand.py",
+      "bytes": 778,
+      "sha256": "4d07c93567df61470b75ec1e6b56b2dd38a736728ea8d775b6534e13243d5f35",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/kit.py",
+      "bytes": 2274,
+      "sha256": "bf95555ec4c5f7896779448b0924d6a514b2ddfb8f4bece8a7e5a5fd88ad6578",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/norim.py",
+      "bytes": 1397,
+      "sha256": "aab7ae1dca342946a8934671600dec22458fdf9617faf8c27ff213eac39d6805",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/render.js",
+      "bytes": 1109,
+      "sha256": "e9967ad1c262e2f597453440a8419b17a6317ac4391e7d2dd328a107ef64ee02",
+      "extension": ".js",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/seg.py",
+      "bytes": 1051,
+      "sha256": "ccde0989d1dbe27c80021bb40f25515a4a2d73a17a37ca6dab3ee8ea5ce3d89d",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/seg2.py",
+      "bytes": 980,
+      "sha256": "eb30af96327fb4affefc5742881b46c6deb23874f6fb295cda4c6f1b9c32fd1d",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/seg3.py",
+      "bytes": 981,
+      "sha256": "bf62e18625878de1c95f43beeb0951e79b60355dd80da36fc8a0278792b0382e",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/shot.js",
+      "bytes": 1126,
+      "sha256": "2219987ce7f20e288b3839c8ecf23bb3d3ff6c7ebcec14cafc9cff51653e50a3",
+      "extension": ".js",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/split.py",
+      "bytes": 1507,
+      "sha256": "7399f7da4ae34d3fe41fd1041a5676e535733a350e5a64745c860a93b95ec4a8",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/skrypty/swap.py",
+      "bytes": 2423,
+      "sha256": "d4bb39c049d9c41a32a738d72bbbaf4c4b50e78850fbf1dfb350851aaf591ed6",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/DESIGN.md",
+      "bytes": 16133,
+      "sha256": "2207546138711a8aadd2f8b5793f8176fe096072b57a9db5fde500ed40103ffd",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/audyt-makieta.html",
+      "bytes": 14702,
+      "sha256": "4798f17a0548e5d498fb6e1788ae7e21a9bba9102a7d5dda6ee4688eafa49153",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/benchmark.html",
+      "bytes": 45220,
+      "sha256": "b661c05cc00932c27deb338a4395128f6e8a8ea7dff82be22d512d4efe620e61",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/benchmark.md",
+      "bytes": 40133,
+      "sha256": "61d5e25c0dcc514563dd2b99105b71a3e231a092accdee3d0dc8108f59603972",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/01-plama-sliwkowa.svg",
+      "bytes": 4034,
+      "sha256": "a5175e657ab2aeca1c4007f9887600e73a2f1466c0882f551b8785682bf2fa03",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/02-plama-koralowa.svg",
+      "bytes": 3737,
+      "sha256": "7696fb330a742ee54d6b1e21a05e2f6b53b4f9605f863edc8e792775f2a98e94",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/03-raster-kropki.svg",
+      "bytes": 10563,
+      "sha256": "db5036ddb3a0a0fa49929f1c7e9074afd4a64dd7bb9b5b889cabee0576a64a9f",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/04-kolo-kreskowane.svg",
+      "bytes": 2119,
+      "sha256": "f006ccd30dfe82d1643451e9e7d8afbdbbe9ba4dabfdce2ded5549794fac59e8",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/05-akcent-iskry.svg",
+      "bytes": 1327,
+      "sha256": "e47fd2ec16dc5d245f17080721137d32e8c934e650c950320775271c6ba4c0ed",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/06-gwiazdka.svg",
+      "bytes": 1250,
+      "sha256": "7da393d8c5654d371ff28b4f6302998623527bf9bc34ec71f6a9bcfb4d637027",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/07-tlo-naklejki.svg",
+      "bytes": 5460,
+      "sha256": "47b13bc1656681dd4362059635b868c1ea31f14db5daf5c82ade787511632654",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/08-wzor-tla.svg",
+      "bytes": 2429,
+      "sha256": "9155b3406ba2b085be7330732d9912ef87c8cfb2810b3a68bddd09aa10093432",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/09-separator.svg",
+      "bytes": 1644,
+      "sha256": "f877b1385bf2cb11e418322f27375dac76131e3c503d713f6bdff6285339f240",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/10-ikona-dokument.svg",
+      "bytes": 6543,
+      "sha256": "7edd361b3c9480cd0f7c019484c5c61c92d7404c687a815bf67bdde7c875e902",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/11-gwiazdki-migocza.svg",
+      "bytes": 2005,
+      "sha256": "4fcdb75c7d11fb014e22ace719cd291ad8bf2bc08d67d5ad0fd6ccf5b50e4f1f",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/12-iskry-pop.svg",
+      "bytes": 1675,
+      "sha256": "aa2c4d4dd27336de1dfa0a9f71b645e2c8d259af6e64e476a878b13328a81421",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/13-strzalka-rysowana.svg",
+      "bytes": 1842,
+      "sha256": "7854456a2e20a160d5fb00eb0918c89c47d3331e05274988731a20c73b85d24e",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/14-sciezka-krokow.svg",
+      "bytes": 3052,
+      "sha256": "2faa90d1402482d4cc9725bfd6a122bbe7ad81a738a6dc6883c29e13cd89b57f",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/15-waga-rownowaga.svg",
+      "bytes": 2546,
+      "sha256": "6396f2c1669c25ef0685bd873cf214855b209697f8e783465cb9d90ab8fd522f",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/16-checklista-odhacz.svg",
+      "bytes": 3489,
+      "sha256": "fd3022b66432b426d7a3a7aff8247fe18131d3044a3734f0f657e5c2a7845f6e",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/17-ikona-rozmowa.svg",
+      "bytes": 6459,
+      "sha256": "734487a85eccf8cc89eee2ccf335758a702920eb0d49a00b64182d5f72a785a9",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/18-pieczec-klauzula.svg",
+      "bytes": 3058,
+      "sha256": "90ff10fa29f9a9891f22ac9e62158dac0549ee88a78c51cf244c586026b815eb",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/19-wanda-status.svg",
+      "bytes": 12057,
+      "sha256": "b4d481873a619820052272dab72fdb1a27911cc4480a5fbe1c0b5bf31ab3e9b3",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/20-wanda-hero.svg",
+      "bytes": 99405,
+      "sha256": "f6f63601802e3b7cde23582d7b43a9b8835d1f20988c02ab62a69dd4c3ccdd7d",
+      "extension": ".svg",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/index.html",
+      "bytes": 12317,
+      "sha256": "1551a302c6be6ba6c6b698702ca736b5fdd5f17d9e8ac3ab58706517d3356231",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/01-plama-sliwkowa@2x.png",
+      "bytes": 807424,
+      "sha256": "7ac13d2c84424a7d97194e2a8444d2f0687a7258d7810d15e9507fec1b0a0b43",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/02-plama-koralowa@2x.png",
+      "bytes": 672227,
+      "sha256": "d7d950ca875132ad5a577b76dff91adfb68cf52ba4caeb24a0d9d7e9605bc405",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/03-raster-kropki@2x.png",
+      "bytes": 130846,
+      "sha256": "124a273745de6caa6c7fe494572d3c1e0f60c64547f3c32e5e38e9c31c869b13",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/04-kolo-kreskowane@2x.png",
+      "bytes": 77798,
+      "sha256": "86f18b289c3ad3bd47d5842e215aac6a4160ac128f3d62cd787fec00ee691831",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/05-akcent-iskry@2x.png",
+      "bytes": 39822,
+      "sha256": "f75a87e01451ce0e2dbab5050515902659b22377d71e7dd85e5aba09a5e17477",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/06-gwiazdka@2x.png",
+      "bytes": 46270,
+      "sha256": "e290f15ebc7f130652f5db0b445697ab9d039619bebc04272e1e97c131c31ae3",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/07-tlo-naklejki@2x.png",
+      "bytes": 881003,
+      "sha256": "517f88ee5de7fd445332161cdb208559c4c7c871ee1e41478b7fa93508913da2",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/08-wzor-tla@2x.png",
+      "bytes": 45316,
+      "sha256": "504e778866ac874de6fed95e7abe2ddcfa915cd736f02a9427896a0013c56c96",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/09-separator@2x.png",
+      "bytes": 12963,
+      "sha256": "57a8904b0d851c70f8498ea3c77910e0d58b4ee35f34740f16b149a2c7beeae0",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/decor/png/10-ikona-dokument@2x.png",
+      "bytes": 901655,
+      "sha256": "2f89e59747ee8dc50decde646935783fc7ca5a7a8bc25679ca50361d9ccfbd98",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/design-md.html",
+      "bytes": 20574,
+      "sha256": "fae9db26ed7f052677340d5da217b94862003d550f489bfe712318a98ad5fad7",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/asset-ids.json",
+      "bytes": 5021,
+      "sha256": "fb9c1448e93e4fdb7f84b3711e9689f2650bfc6e4935ee626208de5e4a01b8ec",
+      "extension": ".json",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/01-plama-sliwkowa.webp",
+      "bytes": 50884,
+      "sha256": "99b1985e6ea0bf0656b06f6aed9c277a1525fa059089f775337ba78492111a35",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/02-plama-koralowa.webp",
+      "bytes": 39288,
+      "sha256": "4534be515143615e80ddf9ab69f33bc7589c29722b2cb77e04e89ea337075a1f",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/03-raster-kropki.webp",
+      "bytes": 20508,
+      "sha256": "dd2dc0b37f60cb154611a1e9e606983b2cb5451793090967f1d504a6cbb7de3a",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/04-kolo-kreskowane.webp",
+      "bytes": 11620,
+      "sha256": "94a00b8e58ff078af8544c3c556374c3e0b04400267ee321beffdc9ceeb7670b",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/05-akcent-iskry.webp",
+      "bytes": 2160,
+      "sha256": "3f69990a8894de118d442ab3b28c9bf2b38fe667fc3234350fe3f2b8327a5b9d",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/06-gwiazdka.webp",
+      "bytes": 2744,
+      "sha256": "6407a28dec8d67679bf4d5719c98f2f7f32e336d394c8a8ce0a1f502541ff916",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/07-tlo-naklejki.webp",
+      "bytes": 116544,
+      "sha256": "2891a8b225dd5f10835cba7df5945b6f8d9c83410955a4bf1f9b80780cbd510c",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/08-wzor-tla.webp",
+      "bytes": 3746,
+      "sha256": "b8b3f09153ea25667f90d002ff204d643c602bb3687226e021a1f73c26fdacb8",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/09-separator.webp",
+      "bytes": 6918,
+      "sha256": "06d79d634e1acb9ea5a0c5711fa3ea8a1d4461f32b61567a9f4ce08755d68b31",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/10-ikona-dokument.webp",
+      "bytes": 128956,
+      "sha256": "8853205122fa07271400f1832a693a77e718550b1d58cf432b46e2d2c884b9a7",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/11-gwiazdki-migocza.webp",
+      "bytes": 1778,
+      "sha256": "9084bc39d9223591782d7ace5599812849b1a354a62b071785e9f4452774fc35",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/12-iskry-pop.webp",
+      "bytes": 2170,
+      "sha256": "7ab891725e1d4ca746e2479b21dca1d42ec2dd21dc2e0b2140048f29b9945b7f",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/13-strzalka-rysowana.webp",
+      "bytes": 6656,
+      "sha256": "a86eb9f77c925149b2945de80fd6c6758604ff39917754ffce8d200f9213d36a",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/14-sciezka-krokow.webp",
+      "bytes": 78808,
+      "sha256": "5b445f3a1b827ff0045d14df6d9015befedc2311aa465e0f094cf3e059c33b67",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/15-waga-rownowaga.webp",
+      "bytes": 39512,
+      "sha256": "13205a8032b84532ab89274a9ce9cd8058a1abffbcd0ad8971e288cbb9073010",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/16-checklista-odhacz.webp",
+      "bytes": 18598,
+      "sha256": "226e3cf8d113de53c0d3b75e546e4d3780240aa40c5bcbc49a369c6db0ce5cae",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/17-ikona-rozmowa.webp",
+      "bytes": 168346,
+      "sha256": "e5063670ec8f9dde9eddf9f533048bdccdedc3305b7b127938843f828e0d33d5",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/18-pieczec-klauzula.webp",
+      "bytes": 26214,
+      "sha256": "85d30aa6b9fbc70144522347d3c8ceeaaed77e0e212b66e9a508323ac6836f96",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/19-wanda-status.webp",
+      "bytes": 27048,
+      "sha256": "9a7a4b0a77b00e514faa8fb3677bb45c6be8f13c16cfe0e04e6eb0c848d2da92",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/decor-webp/20-wanda-hero.webp",
+      "bytes": 198908,
+      "sha256": "4f4bc8dcc5c03d33126e14e3fc7f3f6a2bfd3911e8d155851903e73011f6f11b",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/1-postac-wanda.md",
+      "bytes": 4503,
+      "sha256": "be4bcaee5482cab25b28e48f5b03e116e3a8ed3d74b2a18240fdbf9ac5648d35",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/2-brief-ilustrator.md",
+      "bytes": 9676,
+      "sha256": "7d1c6a25de1016ccb0cba0be68a270444f3c0c525750aadf061500d0f7433861",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/3-ruch.md",
+      "bytes": 1368,
+      "sha256": "c5fde5c416bcc608a8f22c0e2e61b278fd707a12568a6266f797d13df261345a",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/README.md",
+      "bytes": 6065,
+      "sha256": "e75c409b1105449b040526e97bff890b9ac71abc1b19b050c789d037ce5f9a4e",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/assets/Dekoracje/README.md",
+      "bytes": 1076,
+      "sha256": "d9eb923bfffabd3466c676f1a26b3d565970e9b4ee0986bf7b8483e9152d9ca2",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/assets/Ikony/README.md",
+      "bytes": 478,
+      "sha256": "320c8e48f89d812020ed1f47ae6176cde7ef3dd011cbc9bd349c2694f2666ee5",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/assets/Ilustracje/README.md",
+      "bytes": 624,
+      "sha256": "b6eb29409b092b9cae96ca9c9292fbf17610183c72e85318b8bbf8bbaae16aee",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/assets/Logo/README.md",
+      "bytes": 809,
+      "sha256": "82c4c756d4518efca52e7e015b11e0b2720d5d68fe5a05ca9ef797829759d067",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/assets/Wanda/README.md",
+      "bytes": 1085,
+      "sha256": "3ec83ecd3ef4626e32b9f125c09512b09e2edafc433e7ee401fe5fd188c4b054",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/AwatarWandy/README.md",
+      "bytes": 868,
+      "sha256": "e0ac116db07bc778875c83f5e4cdb0e2a207448d0a020e5afebd94a8770f6d70",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/AwatarWandy/preview.html",
+      "bytes": 3251,
+      "sha256": "73b5e66894d873ccfe9ab65b1390c2b0cbbbce74c98ecdc92fac5aa9bdbe1b79",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/BriefIlustratora/README.md",
+      "bytes": 918,
+      "sha256": "be7e21c0f7b3cdf127cfeecdc9c1564522bad66f05e71b921d9495e1d39f6759",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/BriefIlustratora/preview.html",
+      "bytes": 7133,
+      "sha256": "2b45c6f5e4b46d0b17b227922a9dc247f817a2cf2618646be40f8626aa4a992e",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/Cover/preview.html",
+      "bytes": 3901,
+      "sha256": "cc10b92a1f4cfdbdeda3451311ccff2b393baf3e4f5e7363f1210422d21a4ff1",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/MapaPoz/README.md",
+      "bytes": 494,
+      "sha256": "b7a27ed71b18932bd6019a73818e59a5caaa5d1de3c519d700615c111a47ecc4",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/MapaPoz/preview.html",
+      "bytes": 6663,
+      "sha256": "8c987fc51d4017029278e08f7ef7f25b27db534f45b21461e785d1591f420199",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/SiatkaKadrow/README.md",
+      "bytes": 883,
+      "sha256": "c8491b697ad6fc712090f7e578a14cae6a3a6d32374ed35961ae238513131479",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/components/SiatkaKadrow/preview.html",
+      "bytes": 3529,
+      "sha256": "2c57bc1c6e71bdad73fc049162194970e64d3fb8afe205b9814af827127ce29e",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/design-system.json",
+      "bytes": 10700,
+      "sha256": "c0f739fb15f0cd7370497283ccf08afdb5d7b6d3a7f5c3c69c9aa3ec4a8f6107",
+      "extension": ".json",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/fonts/source-sans-3-latin-ext.woff2",
+      "bytes": 60048,
+      "sha256": "ed3571ea9ff752f1c846f1c9ad2b0006de42f478a2db9163a74db0729a4eb281",
+      "extension": ".woff2",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/fonts/source-sans-3-latin.woff2",
+      "bytes": 28792,
+      "sha256": "ac057a5593cbe3df0d2585da5dd5f33b8efa84aa30550c710fe061b37fc5c54b",
+      "extension": ".woff2",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/tokens.json",
+      "bytes": 10161,
+      "sha256": "2e3251cb9bc7d0149d043e106b5d3a47fcac84f8be36ef29089c71a7b4fd0916",
+      "extension": ".json",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/index.html",
+      "bytes": 143397,
+      "sha256": "502f7fd6392b5dfd1c212cf0d64cb0e3275e6c990d3056ed59aed937a752f751",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/a-answer.html",
+      "bytes": 358,
+      "sha256": "fa4809753ec8d2149aa683362c572cdbdd7f797c7686734805894d6c2a4f826b",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/a-chat.html",
+      "bytes": 353,
+      "sha256": "23a2603f8d490c32c6eb8dd7b6a534f74a22736b91596f0033ed5cc2342c51d2",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/a-start.html",
+      "bytes": 352,
+      "sha256": "ae17afa0fe49cd88b04a9f5b3137358e0c97cc09faace6ba72531fa116c4e6a7",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/source-sans-3-latin-ext.woff2",
+      "bytes": 60048,
+      "sha256": "ed3571ea9ff752f1c846f1c9ad2b0006de42f478a2db9163a74db0729a4eb281",
+      "extension": ".woff2",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/source-sans-3-latin.woff2",
+      "bytes": 28792,
+      "sha256": "ac057a5593cbe3df0d2585da5dd5f33b8efa84aa30550c710fe061b37fc5c54b",
+      "extension": ".woff2",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-avatar-96.webp",
+      "bytes": 3722,
+      "sha256": "7179d781ec3a6762a6eba1bc67b5e1aac42ff855c86bed837ca1919aa855b90e",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-avatar-chat.webp",
+      "bytes": 19668,
+      "sha256": "eafb7d6d3282acd26f2b6cd7a3e6554928a4ea3e19c969d342f9f518ed6381f1",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-obok-uzytkowniczki.webp",
+      "bytes": 187814,
+      "sha256": "04c10e078cc4baa7dff7f158d954c616739d99181d765d962bae849f0b61f40a",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-polpostac.webp",
+      "bytes": 101604,
+      "sha256": "7288487a2b976bd9057b7747333d6d31d2c09016b9bbd58c9e9fa8a18adca1a4",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-popiersie.webp",
+      "bytes": 68036,
+      "sha256": "9f66e90ed3db2d588b9a050f6d72f4ef430a26f260151ee0bb080ad30c7f72b0",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/assets/wanda-sygnet.webp",
+      "bytes": 24176,
+      "sha256": "0a2f6044c43a658e3b9a680a5894f24e5ba10b1726ad566dce850469634a5bb2",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/b-answer.html",
+      "bytes": 358,
+      "sha256": "791dac2c52c8d797896bbb82e760652405acd345e9f503d81cda85149d13f1c9",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/b-chat.html",
+      "bytes": 353,
+      "sha256": "a780020bfe253ced40a6ae7c415647475ec538f747cd22171bc6727906248417",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/b-start.html",
+      "bytes": 352,
+      "sha256": "156885c01106306ecd8128719bbb70032ba52138d054ddf96c19cdb4a7b0d2a6",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/c-answer.html",
+      "bytes": 358,
+      "sha256": "cd410d03345d782f25f7363f6e979e1574508eda04f095a520d5141845b00c63",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/c-chat.html",
+      "bytes": 353,
+      "sha256": "f6cb4373766de4faf125a8cf1cd6bea17a3f3acebcf92352a36629c6b8ec0403",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/c-start.html",
+      "bytes": 352,
+      "sha256": "7a914159d96330ae8af6d9b586a13eaa8ddf6dd741d2309e904468523ceee9ab",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/m.css",
+      "bytes": 19542,
+      "sha256": "438b84f3b3f879fd15ded2580f2d30a08837343b546b1e9cf541221aec9a7d1a",
+      "extension": ".css",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/m.js",
+      "bytes": 27695,
+      "sha256": "d87d237a392a1576c80455942bb32c1756c8399cb12f7daf38e4dbd10699f4e9",
+      "extension": ".js",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/r-answer.html",
+      "bytes": 370,
+      "sha256": "599f3c293d256aef9fe3a2b6976b88d9234506c09df2e9ee16aa2948d0ba13a8",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/r-chat.html",
+      "bytes": 355,
+      "sha256": "b3ec46780c35030d82733ea73b1ff2ab839639d45739bd9e3fc232bd6363140a",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/r-crisis.html",
+      "bytes": 370,
+      "sha256": "b45234bee5bfabf269110b740a2078ca8c337c4ebd13df32301b98169e511a12",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/r-start.html",
+      "bytes": 354,
+      "sha256": "c3988f1829bef7b21be29a61d9c42941a01ab3498b7fef18c868473cb405825e",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/mockups/r-states.html",
+      "bytes": 355,
+      "sha256": "dc5e88ef67f074affd18ec5d527771a54ddf58aaf19efb1819c096b41ea6170a",
+      "extension": ".html",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/narzedzia/oddziel-postac.py",
+      "bytes": 1680,
+      "sha256": "54c5acc8025427dbe2ec2f053da250a683b673e67378fff2066f484e57c769bd",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/narzedzia/usun-obrys.py",
+      "bytes": 1560,
+      "sha256": "d699880d5bb617dd937823c56641aa6b7f0a7f98357374eb19f2a2cd0c5d5251",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/narzedzia/wytnij-naklejke.py",
+      "bytes": 1253,
+      "sha256": "c11540e56cb6c701e590133ed60e6be6fd7e3b827df47b5d24b217b3531202bd",
+      "extension": ".py",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-awatar.png",
+      "bytes": 330031,
+      "sha256": "9c9d60b3dba40ff84fa350f8df8f662b0ebd3f162344a663d01af3fa273ba681",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-glowa.png",
+      "bytes": 516559,
+      "sha256": "e13d087d9baea2aa6b536520c291dff00d15f81a2aa9ce7d8530fa3c1645c40a",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-popiersie.png",
+      "bytes": 804832,
+      "sha256": "5e5820939c2314b5357800d133a1d7860aa46216e5b85ddda49e08e794d85ec2",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-stojaca-lustro.png",
+      "bytes": 2079746,
+      "sha256": "ccc2f0b7ae33baf90627b012c753886324784c1f46b741e581a5c2fdc5e27daa",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-stojaca-naklejka.png",
+      "bytes": 2116931,
+      "sha256": "9c64d3cf18129232459d3d66462755d74d0c6fc8ef5f87c24b4f06a424679007",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-stojaca.png",
+      "bytes": 2079231,
+      "sha256": "d7ec6635c458de4e74fd386b35c81a8980c0280a4aa4953b5780882fc57f262f",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-a-sylwetka.png",
+      "bytes": 30676,
+      "sha256": "2d102aed655b60fc00e1d97e3d0234ab7a92fde53946a28f7b02418858da4bae",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-awatar.png",
+      "bytes": 302695,
+      "sha256": "c6d8906955c3b64e12843c72337277baf1a174c21f4fda43c1effc44335967c2",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-glowa.png",
+      "bytes": 390021,
+      "sha256": "1ce8749f09c7b9dde4a9f1f097a2d97995ebc08fc014ed6a002ec25ed63552ea",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-popiersie.png",
+      "bytes": 598028,
+      "sha256": "b5da06a3672f656436ed282bd8b2d644f191795c0d84d8ada23e5cb207407e6c",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-rozmowa-lustro.png",
+      "bytes": 1340893,
+      "sha256": "be959375138aedfd7106914e292a3c20a03e5a01f74a5c3cc36f74f39380c7e3",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-rozmowa-naklejka.png",
+      "bytes": 1385748,
+      "sha256": "8ddabb500bd510620384096f5c12a8cc71d70bb8cc71c98c6ae4aa2d1bc654de",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-rozmowa.png",
+      "bytes": 1340439,
+      "sha256": "139a1ae4e10914dbaf439da1df122d834451815a44985c44fa02310bb4b47735",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-b-sylwetka.png",
+      "bytes": 21044,
+      "sha256": "dcff6372b0d684725aa5545710e7333bd9eafa4f74e9df46a12723620b2e7d43",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/wanda-c-sedzia-kadr.png",
+      "bytes": 468579,
+      "sha256": "b37b4f0607a91753192079f93a952296f624f2c3c906da35eee577c15d04eda2",
+      "extension": ".png",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp",
+      "bytes": 42550,
+      "sha256": "bba9b4f74aa271b1f896e3e131e7db80941735498ffb1ead422622d68138a0e5",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-glowa.webp",
+      "bytes": 60080,
+      "sha256": "914ca363dd4a2d28a7597f8dfc94fba0ebf30114785b29f4a5bbd8e2d467dc0c",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-popiersie.webp",
+      "bytes": 71850,
+      "sha256": "e37f6eb83e04a8258a1ae0c1d5642c693303b7f15c63b8cec756ef4d8b310ce5",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-stojaca-lustro.webp",
+      "bytes": 150632,
+      "sha256": "2fa1c75b5ed5171eda1e662a90c8c7e1ff8339aeb120cbb6e7b5bd7d4b32cafe",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-stojaca-naklejka.webp",
+      "bytes": 190852,
+      "sha256": "45c02f0f1e976d847333b07021a71aa20b1dc613bec93ea036d310ce175e8b24",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-stojaca.webp",
+      "bytes": 153154,
+      "sha256": "cb0cc863d67c7cb76568fd67cb2d7490ac31a2ec971841981cbc70f4cbe91079",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-sylwetka.webp",
+      "bytes": 13380,
+      "sha256": "5299e297ab7d622f3ae518bca7cd0785495c4aaefaae6e61002126bc2e249ae3",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-awatar.webp",
+      "bytes": 38436,
+      "sha256": "9b7d0823674132a89883b693f88ab76868652f55d2102613c9b773367c729e5a",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-glowa.webp",
+      "bytes": 45850,
+      "sha256": "068decb5bf8ea5162af2c4c98ee5369d69f5da4721478a4c89d9a47f08d3765f",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-popiersie.webp",
+      "bytes": 57240,
+      "sha256": "1601b055c8138b8f256d5633cfa011d322e8d1dc5a6fc5beaac95978591af48b",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-rozmowa-lustro.webp",
+      "bytes": 117744,
+      "sha256": "ad00fdfa61bc3029bf525c6717396a2ad10a3bd6f65dff713c958425456cffc0",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-rozmowa-naklejka.webp",
+      "bytes": 125380,
+      "sha256": "192b82e51ec8465f3902ec23a93bbcd49495d55a31d9ce809373e2780406637c",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-rozmowa.webp",
+      "bytes": 118036,
+      "sha256": "26cecfc96e838e6388c16278b27e19244d5bc5c2b469a9bdaca054a7a50b74af",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-sylwetka.webp",
+      "bytes": 9228,
+      "sha256": "ee2fd51bf94be2a4f81a8e6265613c5406c2344e3e5defa0ec8a2601f80f4550",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-c-sedzia-kadr.webp",
+      "bytes": 58472,
+      "sha256": "19dee4e0e7d3c0c6ea1f070dd78ecb40617e68244d151941e268d6f549f8de63",
+      "extension": ".webp",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/03_decyzje/decyzje.md",
+      "bytes": 5925,
+      "sha256": "197707fd6a7b2571b9a78f936acb92af90b43fba8f12e2c1ab13b08a7fe2c933",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/04_kolejne_kroki/01_prompt_repo_github.md",
+      "bytes": 4171,
+      "sha256": "53dab4f1c95b09a8ff303fa0299d64f09f89987e17a7122f7877ad9fc74c1030",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/04_kolejne_kroki/02_kolejne_kroki.md",
+      "bytes": 3209,
+      "sha256": "a80d1c1464790d34d4021f65c56ca57e6c28d64fdcd48a0a69e24bb44e27bd2f",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/README.md",
+      "bytes": 6640,
+      "sha256": "95b0687de20764da394ddb3f4f12f2cd419186f6661691d11cab1934051452b5",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/README_CZESC_1.md",
+      "bytes": 5724,
+      "sha256": "b97bb16af1aeb0f54006540166a1ca0f53bdd92c460032b9e1777bdc53fbd6a9",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/README_CZESC_2.md",
+      "bytes": 2467,
+      "sha256": "ae67b770106bea8ae810332dd1f6bcfa3eb5476ee0b8ead48b797e1a71806307",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/README_CZESC_3.md",
+      "bytes": 1127,
+      "sha256": "8d3d5628c36f1ad4c281a08306f6082dceec5cd80cdc1fc7061d3d0b845a0d9e",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "sedzia-wanda-ux_handoff/README_CZESC_4.md",
+      "bytes": 2325,
+      "sha256": "81ad0bc7aa25d67556807586078ae628989fe2c55ad54badaa0f774556866423",
+      "extension": ".md",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "archives/sedzia-wanda-ux_czesc1_raport_ds_dokumenty.zip",
+      "bytes": 1742225,
+      "sha256": "23a9dfc9a8b2aafa0feb040d3c8ea65988919ccf949b3840911b3128871ff6a6",
+      "extension": ".zip",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "archives/sedzia-wanda-ux_czesc2_dekoracje.zip",
+      "bytes": 3668742,
+      "sha256": "f748218ccc9dacd77a44cc0930d991a0edb54e07c6be0137593cf5a76a255f0f",
+      "extension": ".zip",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "archives/sedzia-wanda-ux_czesc3_wanda_poza_A.zip",
+      "bytes": 7955309,
+      "sha256": "8a501db00af49f67c3ddfeb737cd0b4972204bdd21e293832f828ccc8d313507",
+      "extension": ".zip",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    },
+    {
+      "path": "archives/sedzia-wanda-ux_czesc4_wanda_poza_B_webp_narzedzia.zip",
+      "bytes": 7104378,
+      "sha256": "d9a37d1a1718bd654bbd95209b38298a989e8fe9ccc2c848fb3d43a5f7d0d5a5",
+      "extension": ".zip",
+      "origin": "import 121b9ed",
+      "rights": "do potwierdzenia"
+    }
+  ],
+  "archives": [
+    {
+      "archive": "sedzia-wanda-ux_czesc1_raport_ds_dokumenty.zip",
+      "entries": 93,
+      "crc_error": null,
+      "missing": [],
+      "different": []
+    },
+    {
+      "archive": "sedzia-wanda-ux_czesc2_dekoracje.zip",
+      "entries": 33,
+      "crc_error": null,
+      "missing": [],
+      "different": []
+    },
+    {
+      "archive": "sedzia-wanda-ux_czesc3_wanda_poza_A.zip",
+      "entries": 9,
+      "crc_error": null,
+      "missing": [],
+      "different": []
+    },
+    {
+      "archive": "sedzia-wanda-ux_czesc4_wanda_poza_B_webp_narzedzia.zip",
+      "entries": 28,
+      "crc_error": null,
+      "missing": [],
+      "different": []
+    }
+  ]
+}

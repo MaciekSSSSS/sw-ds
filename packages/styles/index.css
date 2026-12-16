@@ -1,0 +1,12 @@
+@import url('../tokens/tokens.css');
+/* Wszystkie reguły są ograniczone do klas sw-. Reset aplikacji pozostaje po stronie konsumenta. */
+.sw-container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.sw-stack > * + * { margin-block-start: var(--sw-primitive-space4); }
+.sw-card { box-sizing: border-box; background: var(--sw-component-card-background); color: var(--sw-semantic-text-primary); border: 1px solid #c9bec5; border-radius: var(--sw-component-card-radius); padding: var(--sw-primitive-space6); }
+.sw-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .6rem 1.15rem; border: 2px solid transparent; border-radius: .5rem; background: var(--sw-component-button-background); color: var(--sw-component-button-foreground); font: inherit; font-weight: 600; cursor: pointer; }
+.sw-button:hover { background: var(--sw-semantic-action-primary-hover); }
+.sw-button:disabled { opacity: .6; cursor: not-allowed; }
+.sw-button:focus-visible, .sw-input:focus-visible, .sw-link:focus-visible { outline: 3px solid var(--sw-semantic-focus); outline-offset: 3px; }
+.sw-input { box-sizing: border-box; width: 100%; min-height: 44px; border: 2px solid #6b5a6c; border-radius: .5rem; padding: .6rem; color: var(--sw-semantic-text-primary); background: var(--sw-semantic-background-surface); font: inherit; }
+.sw-link { color: var(--sw-semantic-action-primary); text-underline-offset: .15em; }
+@media (forced-colors: active) { .sw-button { border-color: ButtonText; } }

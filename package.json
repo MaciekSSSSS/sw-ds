@@ -1,0 +1,12 @@
+{
+  "name": "sw-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "dev": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "qa": "npm run build && npm test"
+  }
+}

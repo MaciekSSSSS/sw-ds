@@ -1,0 +1,5 @@
+# Zmiany
+
+## 0.1.0 — wersja robocza
+
+Wstępny inwentarz, fundamenty tokenów i stylów, demonstracja oraz podstawowe testy.
