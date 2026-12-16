@@ -14,6 +14,21 @@
   --sw-primitive-space6: 1.5rem;
   --sw-primitive-space8: 2rem;
   --sw-primitive-radius: 0.75rem;
+  --sw-primitive-muted: #6B5A6C;
+  --sw-primitive-border: #6B5A6C;
+  --sw-primitive-warm-light: #F7E6DF;
+  --sw-primitive-space5: 1.25rem;
+  --sw-primitive-space12: 3rem;
+  --sw-primitive-font-family: "Source Sans 3", system-ui, sans-serif;
+  --sw-primitive-font-size-body: 1rem;
+  --sw-primitive-font-size-small: 0.875rem;
+  --sw-primitive-line-height-body: 1.55;
+  --sw-primitive-radius-small: 0.5rem;
+  --sw-primitive-radius-pill: 999px;
+  --sw-primitive-container-width: 72rem;
+  --sw-primitive-target-size: 44px;
+  --sw-primitive-duration-fast: 120ms;
+  --sw-primitive-easing-out: cubic-bezier(0.22, 1, 0.36, 1);
   --sw-semantic-background-page: #F4EFE6;
   --sw-semantic-background-surface: #FCFAF6;
   --sw-semantic-text-primary: #3D2B3E;
@@ -21,8 +36,16 @@
   --sw-semantic-action-primary-hover: #923928;
   --sw-semantic-focus: #3D2B3E;
   --sw-semantic-feedback-info: #3E6B63;
+  --sw-semantic-text-secondary: #6B5A6C;
+  --sw-semantic-border-default: #6B5A6C;
+  --sw-semantic-background-warm: #F7E6DF;
+  --sw-semantic-feedback-error: #A84330;
+  --sw-semantic-feedback-success: #3E6B63;
   --sw-component-button-background: #A84330;
   --sw-component-button-foreground: #FCFAF6;
   --sw-component-card-background: #FCFAF6;
   --sw-component-card-radius: 0.75rem;
+  --sw-component-input-border: #6B5A6C;
+  --sw-component-input-background: #FCFAF6;
+  --sw-component-field-error: #A84330;
 }
