@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warianty i motywy — Sędzia Wanda</title>
+  <link rel="stylesheet" href="../../packages/styles/index.css">
+  <link rel="stylesheet" href="../example.css">
+  <link rel="stylesheet" href="variants.css">
+</head>
+<body>
+  <a class="skip sw-link" href="#tresc">Przejdź do treści</a>
+  <header class="example-header"><div class="sw-container"><a href="../../apps/docs/">Sędzia Wanda · Design System</a></div></header>
+  <main id="tresc" class="sw-container example-main">
+    <p class="example-note">WARIANTY · MOTYWY</p>
+    <h1>Te same elementy, dwa motywy.</h1>
+    <p>Podgląd udokumentowanych wariantów. Kolory biorą się z tokenów, a motyw ciemny używa tylko barw, które już są w palecie.</p>
+    <p><a class="sw-link" href="../../docs/warianty.md">Opis wariantów i tokenów motywu</a></p>
+    <div class="example-stack">
+      <section id="motyw-jasny" data-theme="light" class="theme-panel" aria-labelledby="jasny-tytul">
+        <h2 id="jasny-tytul">Motyw jasny</h2>
+        <p>Domyślne tokeny semantyczne na płótnie i powierzchni.</p>
+        <div class="variant-grid">
+          <article class="sw-card sw-stack">
+            <h3>Przyciski</h3>
+            <p class="sw-hint">Główny, drugorzędny i wyłączony.</p>
+            <div class="variant-row">
+              <button class="sw-button" type="button">Kontynuuj</button>
+              <button class="sw-button sw-button--secondary" type="button">Wróć</button>
+              <button class="sw-button" type="button" disabled>Niedostępny</button>
+            </div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Pola</h3>
+            <div class="sw-field">
+              <label class="sw-label" for="light-topic">Temat</label>
+              <span class="sw-hint" id="light-topic-hint">Krótka nazwa, bez danych osobowych.</span>
+              <input class="sw-input" id="light-topic" autocomplete="off" aria-describedby="light-topic-hint" value="Moje pytanie">
+            </div>
+            <div class="sw-field">
+              <label class="sw-label" for="light-topic-bad">Temat z błędem</label>
+              <input class="sw-input" id="light-topic-bad" autocomplete="off" aria-invalid="true" aria-describedby="light-topic-error">
+              <span class="sw-error" id="light-topic-error">Wpisz temat.</span>
+            </div>
+            <div class="sw-field">
+              <label class="sw-label" for="light-topic-off">Pole wyłączone</label>
+              <input class="sw-input" id="light-topic-off" autocomplete="off" disabled value="Niedostępne">
+            </div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Komunikaty</h3>
+            <div class="sw-alert" role="status"><strong>Informacja.</strong> To komunikat pomocniczy.</div>
+            <div class="sw-alert sw-alert--error" role="status"><strong>Błąd.</strong> To komunikat o błędzie.</div>
+            <div class="sw-alert sw-alert--success" role="status"><strong>Powodzenie.</strong> To komunikat o zakończonej czynności.</div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Tekst i odnośnik</h3>
+            <p>Tekst główny zostaje na powierzchni karty.</p>
+            <p class="sw-hint">Tekst drugorzędny służy do podpowiedzi i metadanych.</p>
+            <p class="sw-error">Tekst błędu ma własny kolor tokenu.</p>
+            <p><a class="sw-link" href="#motyw-ciemny">Zobacz te same warianty w motywie ciemnym</a></p>
+          </article>
+        </div>
+      </section>
+      <section id="motyw-ciemny" data-theme="dark" class="theme-panel" aria-labelledby="ciemny-tytul">
+        <h2 id="ciemny-tytul">Motyw ciemny</h2>
+        <p>Te same nazwy tokenów. Tło to structure, tekst to surface, odnośnik to white.</p>
+        <div class="variant-grid">
+          <article class="sw-card sw-stack">
+            <h3>Przyciski</h3>
+            <p class="sw-hint">Główny zostaje ciepły. Drugorzędny jest jasny, bo warm-text ginie na structure.</p>
+            <div class="variant-row">
+              <button class="sw-button" type="button">Kontynuuj</button>
+              <button class="sw-button sw-button--secondary" type="button">Wróć</button>
+              <button class="sw-button" type="button" disabled>Niedostępny</button>
+            </div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Pola</h3>
+            <div class="sw-field">
+              <label class="sw-label" for="dark-topic">Temat</label>
+              <span class="sw-hint" id="dark-topic-hint">Krótka nazwa, bez danych osobowych.</span>
+              <input class="sw-input" id="dark-topic" autocomplete="off" aria-describedby="dark-topic-hint" value="Moje pytanie">
+            </div>
+            <div class="sw-field">
+              <label class="sw-label" for="dark-topic-bad">Temat z błędem</label>
+              <input class="sw-input" id="dark-topic-bad" autocomplete="off" aria-invalid="true" aria-describedby="dark-topic-error">
+              <span class="sw-error" id="dark-topic-error">Wpisz temat.</span>
+            </div>
+            <div class="sw-field">
+              <label class="sw-label" for="dark-topic-off">Pole wyłączone</label>
+              <input class="sw-input" id="dark-topic-off" autocomplete="off" disabled value="Niedostępne">
+            </div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Komunikaty</h3>
+            <div class="sw-alert" role="status"><strong>Informacja.</strong> Obrys używa white, bo crisis jest zbyt bliski structure.</div>
+            <div class="sw-alert sw-alert--error" role="status"><strong>Błąd.</strong> Obrys używa warm. Tekst błędu używa warm-light.</div>
+            <div class="sw-alert sw-alert--success" role="status"><strong>Powodzenie.</strong> Obrys używa canvas. W motywie jasnym dzieli barwę z informacją.</div>
+          </article>
+          <article class="sw-card sw-stack">
+            <h3>Tekst i odnośnik</h3>
+            <p>Tekst główny jest jasny na structure.</p>
+            <p class="sw-hint">Tekst drugorzędny używa canvas.</p>
+            <p class="sw-error">Tekst błędu używa warm-light, bo warm nie spełnia progu tekstu.</p>
+            <p><a class="sw-link" href="#motyw-jasny">Wróć do motywu jasnego</a></p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="example-footer"><div class="sw-container">Sędzia Wanda · warianty i motywy</div></footer>
+</body>
+</html>

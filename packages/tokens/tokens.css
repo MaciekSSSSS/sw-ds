@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="light"] {
   --sw-primitive-canvas: #F4EFE6;
   --sw-primitive-surface: #FCFAF6;
   --sw-primitive-structure: #3D2B3E;
@@ -43,9 +44,38 @@
   --sw-semantic-feedback-success: #3E6B63;
   --sw-component-button-background: #A84330;
   --sw-component-button-foreground: #FCFAF6;
+  --sw-component-button-background-hover: #923928;
+  --sw-component-button-secondary-hover-background: #923928;
+  --sw-component-button-secondary-hover-foreground: #FCFAF6;
   --sw-component-card-background: #FCFAF6;
   --sw-component-card-radius: 0.75rem;
   --sw-component-input-border: #6B5A6C;
   --sw-component-input-background: #FCFAF6;
+  --sw-component-input-border-invalid: #A84330;
   --sw-component-field-error: #A84330;
+}
+
+[data-theme="dark"] {
+  --sw-semantic-background-page: #3D2B3E;
+  --sw-semantic-background-surface: #3D2B3E;
+  --sw-semantic-text-primary: #FCFAF6;
+  --sw-semantic-action-primary: #FFFFFF;
+  --sw-semantic-action-primary-hover: #923928;
+  --sw-semantic-focus: #FFFFFF;
+  --sw-semantic-feedback-info: #FFFFFF;
+  --sw-semantic-text-secondary: #F4EFE6;
+  --sw-semantic-border-default: #F4EFE6;
+  --sw-semantic-background-warm: #3D2B3E;
+  --sw-semantic-feedback-error: #C9614B;
+  --sw-semantic-feedback-success: #F4EFE6;
+  --sw-component-button-background: #A84330;
+  --sw-component-button-foreground: #FCFAF6;
+  --sw-component-button-background-hover: #923928;
+  --sw-component-button-secondary-hover-background: #F4EFE6;
+  --sw-component-button-secondary-hover-foreground: #3D2B3E;
+  --sw-component-card-background: #3D2B3E;
+  --sw-component-input-border: #F4EFE6;
+  --sw-component-input-background: #3D2B3E;
+  --sw-component-input-border-invalid: #C9614B;
+  --sw-component-field-error: #F7E6DF;
 }

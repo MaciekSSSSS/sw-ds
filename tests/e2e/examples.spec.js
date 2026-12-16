@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-for (const path of ['/examples/form/', '/examples/knowledge-base/']) {
+const tokens = JSON.parse(readFileSync(new URL('../../packages/tokens/tokens.json', import.meta.url)));
+const rgb = hex => `rgb(${hex.slice(1).match(/../g).map(value => parseInt(value, 16)).join(', ')})`;
+
+for (const path of ['/examples/form/', '/examples/knowledge-base/', '/examples/variants/']) {
   for (const width of [320, 390, 768, 1440]) {
     test(`${path} bez przepełnienia przy ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -20,6 +24,20 @@ for (const path of ['/examples/form/', '/examples/knowledge-base/']) {
     expect(violations).toEqual([]);
   });
 }
+
+test('podgląd wariantów stosuje tokeny motywu jasnego i ciemnego', async ({ page }) => {
+  await page.goto('/examples/variants/');
+  const color = selector => page.locator(selector).evaluate(element => getComputedStyle(element).color);
+  const background = selector => page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
+  expect(await background('#motyw-jasny')).toBe(rgb(tokens['semantic-background-page']));
+  expect(await background('#motyw-ciemny')).toBe(rgb(tokens['theme-dark-semantic-background-page']));
+  expect(await color('#motyw-ciemny')).toBe(rgb(tokens['theme-dark-semantic-text-primary']));
+  expect(await color('#motyw-ciemny .sw-link')).toBe(rgb(tokens['theme-dark-semantic-action-primary']));
+  expect(await color('#dark-topic-error')).toBe(rgb(tokens['theme-dark-component-field-error']));
+  const primary = page.locator('#motyw-ciemny').getByRole('button', { name: 'Kontynuuj' });
+  expect(await primary.evaluate(element => getComputedStyle(element).backgroundColor)).toBe(rgb(tokens['theme-dark-component-button-background']));
+  expect(await primary.evaluate(element => getComputedStyle(element).color)).toBe(rgb(tokens['theme-dark-component-button-foreground']));
+});
 
 test('formularz waliduje, pokazuje tekst i umożliwia edycję i czyszczenie', async ({ page }) => {
   await page.goto('/examples/form/');
