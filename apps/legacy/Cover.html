@@ -1,0 +1,77 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="historical-tokens.css"><meta charset="utf-8"><title>Sędzia Wanda Design System</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--canvas); color:var(--structure); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:320px; overflow:hidden; }
+  .band { position:absolute; top:0; left:0; width:960px; height:112px; }
+  .band svg { display:block; width:960px; height:112px; }
+  .plum { fill:var(--structure); }
+  .tint { fill:var(--bubble-user); }
+  .coral { fill:var(--warm); }
+  .deep { fill:var(--warm-text); }
+  .blk { rx:var(--radius-lg); }
+  .disc { rx:48px; }
+  .pill { rx:4px; }
+  .dot-light { fill:var(--surface); }
+  .dot-warm { fill:var(--warm); }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-5); }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:700; letter-spacing:-.02em; color:var(--structure); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--text-secondary); max-width:440px; }
+</style><style>
+    @media (max-width: 700px) {
+      .wrap, .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important; }
+      .row, .have, .legend { flex-wrap: wrap; }
+      .frames { flex-wrap: wrap; }
+      .page { padding: 16px; grid-template-columns: minmax(0, 1fr); }
+      .page > *, .right, .card { min-width: 0; }
+      table { table-layout: fixed; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      .name { font-size: clamp(32px, 9vw, 64px); }
+    }
+  </style></head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      structure 320×136 bled off the top (the brand plum, largest) · bubble-user 240×96 (the cream-peach tint) · warm 96×96 disc (coral, the human accent) · warm-text 280×136 bled off top and right, about 30% of 960×320
+  arrangement top band (name too wide for the 440 zone at 64px): one tall plum slab with satellites, bottoms on the band edge, space-4 gutters
+  pattern     the coral path from the W sygnet ("ścieżka", Wanda prowadzi krok po kroku): 20 space-2-tall pills at a 44px pitch along one gentle S, in surface over the dark blocks and in warm over the light ones
+  scales      gutters space-4 (16); corners radius-lg (24); disc rx half of 96; pills 24×8, rx half of space-2
+-->
+<rect class="plum blk" x="0" y="-24" width="320" height="136" rx="24"/>
+<rect class="tint blk" x="336" y="16" width="240" height="96" rx="24"/>
+<rect class="coral disc" x="592" y="16" width="96" height="96" rx="48"/>
+<rect class="deep blk" x="704" y="-24" width="280" height="136" rx="24"/>
+<rect class="pill dot-light" x="40" y="52" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="84" y="66" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="128" y="75" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="172" y="78" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="216" y="73" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="260" y="62" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="304" y="48" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="348" y="35" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="392" y="27" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="436" y="27" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="480" y="34" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="524" y="46" width="24" height="8" rx="4"/>
+<rect class="pill dot-warm" x="568" y="60" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="612" y="72" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="656" y="78" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="700" y="76" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="744" y="67" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="788" y="54" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="832" y="40" width="24" height="8" rx="4"/>
+<rect class="pill dot-light" x="876" y="30" width="24" height="8" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Sędzia Wanda<br>Design System</h1>
+<p class="tag">Jesteś wśród przyjaciół.</p>
+</div>
+</div>
+</body>
+</html>
