@@ -10,5 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run qa
-      - run: git diff --exit-code -- packages/tokens/tokens.css packages/tokens/tokens.json apps/legacy
+      - run: git diff --exit-code -- packages/tokens/tokens.css packages/tokens/tokens.json packages/tokens/tokens.ts packages/tokens/tokens.d.ts apps/legacy
