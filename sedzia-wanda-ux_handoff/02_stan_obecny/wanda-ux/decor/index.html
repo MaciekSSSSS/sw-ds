@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sędzia Wanda: assety dekoracyjne</title>
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(../mockups/assets/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(../mockups/assets/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#F4EFE6;--sf:#FCFAF6;--ink:#3D2B3E;--ink2:#6B5A6C;--co:#A84330;--co2:#C9614B;--ln:rgba(61,43,62,.14);--tint:rgba(61,43,62,.05)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;padding:32px max(4vw,16px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}a{color:var(--co)}.note{color:var(--ink2);font-size:13px}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--tint);white-space:nowrap}
+.decor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.dc{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.alt .dc{background:var(--bg)}
+.dc .pv{aspect-ratio:4/3;display:grid;place-items:center;background:#F4EFE6;padding:14px}
+.dc .pv img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.dc figcaption{padding:12px 14px 14px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:6px;flex:1}
+.dc p{margin:0}.dc .dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dc .pill.an{background:var(--co2);color:#fff}
+.dc .da{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.dc .da a{font-size:13px}
+.rp{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform 120ms cubic-bezier(.22,1,.36,1)}
+.rp:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<h1>Assety dekoracyjne Wandy</h1>
+<p style="max-width:70ch;color:var(--ink2)">20 elementów SVG w stylu grafik z landingu: kredkowa faktura, plamy śliwkowe i koralowe, raster kropek, iskry, gwiazdki. Animacje używają tokenów z DESIGN.md (tylko <code>transform</code> i <code>opacity</code>) i zatrzymują się przy ograniczonym ruchu. Do landingu, pustych stanów i arkusza „Jak działa Wanda”, nigdy w trybie bezpieczeństwa.</p>
+<div class="decor">
+<figure class="dc">
+ <div class="pv"><img src="01-plama-sliwkowa.svg" alt="Plama śliwkowa" loading="lazy"></div>
+ <figcaption><div class="dh"><b>01 · Plama śliwkowa</b><span class="pill">statyczny</span></div>
+ <p>Tło pod ilustracją lub kartą na landingu, kotwica kompozycji.</p>
+ <div class="da"><a href="01-plama-sliwkowa.svg">01-plama-sliwkowa.svg · 4 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="02-plama-koralowa.svg" alt="Plama koralowa" loading="lazy"></div>
+ <figcaption><div class="dh"><b>02 · Plama koralowa</b><span class="pill">statyczny</span></div>
+ <p>Akcent ciepła; maks. jedna na sekcję.</p>
+ <div class="da"><a href="02-plama-koralowa.svg">02-plama-koralowa.svg · 4 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="03-raster-kropki.svg" alt="Raster z kropek" loading="lazy"></div>
+ <figcaption><div class="dh"><b>03 · Raster z kropek</b><span class="pill">statyczny</span></div>
+ <p>Faktura pod plamą lub zdjęciem. Na jasnym tle maks. 40% krycia.</p>
+ <div class="da"><a href="03-raster-kropki.svg">03-raster-kropki.svg · 10 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="04-kolo-kreskowane.svg" alt="Koło kreskowane" loading="lazy"></div>
+ <figcaption><div class="dh"><b>04 · Koło kreskowane</b><span class="pill">statyczny</span></div>
+ <p>Drugi plan w ilustracjach i na kartach z ikoną.</p>
+ <div class="da"><a href="04-kolo-kreskowane.svg">04-kolo-kreskowane.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="05-akcent-iskry.svg" alt="Akcent „iskry”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>05 · Akcent „iskry”</b><span class="pill">statyczny</span></div>
+ <p>Podkreśla nagłówek albo ważny element ilustracji. Nie przy treściach trudnych.</p>
+ <div class="da"><a href="05-akcent-iskry.svg">05-akcent-iskry.svg · 1 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="06-gwiazdka.svg" alt="Gwiazdka" loading="lazy"></div>
+ <figcaption><div class="dh"><b>06 · Gwiazdka</b><span class="pill">statyczny</span></div>
+ <p>Drobny akcent w rogu ilustracji lub nagłówka.</p>
+ <div class="da"><a href="06-gwiazdka.svg">06-gwiazdka.svg · 1 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="07-tlo-naklejki.svg" alt="Tło naklejki" loading="lazy"></div>
+ <figcaption><div class="dh"><b>07 · Tło naklejki</b><span class="pill">statyczny</span></div>
+ <p>Baza do nowych ikon w stylu landingu (tarcza, droga, młotek).</p>
+ <div class="da"><a href="07-tlo-naklejki.svg">07-tlo-naklejki.svg · 5 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv" style="background:url(08-wzor-tla.svg) 0 0/160px,#F4EFE6"></div>
+ <figcaption><div class="dh"><b>08 · Wzór tła</b><span class="pill">statyczny</span></div>
+ <p>Kafel do powtarzania jako tło sekcji: <code>background: url(08-wzor-tla.svg) 0 0/160px</code>.</p>
+ <div class="da"><a href="08-wzor-tla.svg">08-wzor-tla.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="09-separator.svg" alt="Separator sekcji" loading="lazy"></div>
+ <figcaption><div class="dh"><b>09 · Separator sekcji</b><span class="pill">statyczny</span></div>
+ <p>Między sekcjami landingu i w arkuszu „Jak działa Wanda”.</p>
+ <div class="da"><a href="09-separator.svg">09-separator.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="10-ikona-dokument.svg" alt="Ikona „dokument”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>10 · Ikona „dokument”</b><span class="pill">statyczny</span></div>
+ <p>Nowa ikona w stylu landingu: wyrok, tytuł wykonawczy, „co przygotować”.</p>
+ <div class="da"><a href="10-ikona-dokument.svg">10-ikona-dokument.svg · 6 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="11-gwiazdki-migocza.svg" alt="Gwiazdki migoczą" loading="lazy"></div>
+ <figcaption><div class="dh"><b>11 · Gwiazdki migoczą</b><span class="pill an">animowany</span></div>
+ <p>Pusty stan historii, sukces zapisu planu. Ruch 0,4 s, potem pauza.</p><p class="note">Pętla z pauzą dłuższą niż ruch.</p>
+ <div class="da"><a href="11-gwiazdki-migocza.svg">11-gwiazdki-migocza.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="12-iskry-pop.svg" alt="Iskry „pop”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>12 · Iskry „pop”</b><span class="pill an">animowany</span></div>
+ <p>Przy pojawieniu się nagłówka lub CTA na landingu.</p><p class="note">3 powtórzenia, potem stan statyczny.</p>
+ <div class="da"><a href="12-iskry-pop.svg">12-iskry-pop.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="13-strzalka-rysowana.svg" alt="Strzałka rysowana" loading="lazy"></div>
+ <figcaption><div class="dh"><b>13 · Strzałka rysowana</b><span class="pill an">animowany</span></div>
+ <p>Prowadzi wzrok od nagłówka do pola „Zapytaj Wandę” na landingu.</p><p class="note">Raz, po wczytaniu. Odsłanianie maską przez <code>transform</code>.</p>
+ <div class="da"><a href="13-strzalka-rysowana.svg">13-strzalka-rysowana.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="14-sciezka-krokow.svg" alt="Ścieżka krok po kroku" loading="lazy"></div>
+ <figcaption><div class="dh"><b>14 · Ścieżka krok po kroku</b><span class="pill an">animowany</span></div>
+ <p>Sekcja „Jak to działa”, pusty stan planu działań.</p><p class="note">Kamienie pojawiają się co 120 ms, 3 cykle.</p>
+ <div class="da"><a href="14-sciezka-krokow.svg">14-sciezka-krokow.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="15-waga-rownowaga.svg" alt="Waga w równowadze" loading="lazy"></div>
+ <figcaption><div class="dh"><b>15 · Waga w równowadze</b><span class="pill an">animowany</span></div>
+ <p>Sekcja o prawie i sprawiedliwości na landingu, „O Wandzie”. Nie jako wskaźnik ładowania w czacie.</p><p class="note">3 wahnięcia, kończy w poziomie.</p>
+ <div class="da"><a href="15-waga-rownowaga.svg">15-waga-rownowaga.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="16-checklista-odhacz.svg" alt="Checklista odhacza się" loading="lazy"></div>
+ <figcaption><div class="dh"><b>16 · Checklista odhacza się</b><span class="pill an">animowany</span></div>
+ <p>Ilustracja funkcji „Co przygotować” na landingu i w onboardingu.</p><p class="note">Odhaczenia co 0,9 s, 3 cykle.</p>
+ <div class="da"><a href="16-checklista-odhacz.svg">16-checklista-odhacz.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="17-ikona-rozmowa.svg" alt="Ikona „rozmowa”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>17 · Ikona „rozmowa”</b><span class="pill an">animowany</span></div>
+ <p>Karta „Zapytaj Wandę” na landingu, przycisk otwierający czat w widżecie.</p><p class="note">4 cykle kropek, potem spokój. W samym czacie nie używamy kropek.</p>
+ <div class="da"><a href="17-ikona-rozmowa.svg">17-ikona-rozmowa.svg · 6 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="18-pieczec-klauzula.svg" alt="Pieczęć „klauzula”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>18 · Pieczęć „klauzula”</b><span class="pill an">animowany</span></div>
+ <p>Objaśnienie pojęcia „klauzula wykonalności” na landingu lub w materiałach edukacyjnych.</p><p class="note">Raz, po wczytaniu.</p>
+ <div class="da"><a href="18-pieczec-klauzula.svg">18-pieczec-klauzula.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="19-wanda-status.svg" alt="Wanda: status „myśli”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>19 · Wanda: status „myśli”</b><span class="pill an">animowany</span></div>
+ <p>Jedyna pętla dopuszczona w czacie: tylko podczas generowania, obok tekstu statusu.</p><p class="note">Przy ograniczonym ruchu pierścień stoi.</p>
+ <div class="da"><a href="19-wanda-status.svg">19-wanda-status.svg · 12 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="20-wanda-hero.svg" alt="Scena hero z Wandą" loading="lazy"></div>
+ <figcaption><div class="dh"><b>20 · Scena hero z Wandą</b><span class="pill an">animowany</span></div>
+ <p>Hero landingu i arkusz „O Wandzie”. Nie na ekranie startowym czatu (tam statyczne popiersie).</p><p class="note">Wejście 420 ms, tło dryfuje 3 razy i staje.</p>
+ <div class="da"><a href="20-wanda-hero.svg">20-wanda-hero.svg · 97 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+</div>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.rp');if(!b)return;const i=b.closest('.dc').querySelector('img');const s=i.src.split('#')[0];i.src='';requestAnimationFrame(()=>{i.src=s+'#'+Date.now()})});</script>
+</body></html>

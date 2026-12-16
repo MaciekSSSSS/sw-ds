@@ -1,0 +1,407 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-16T04:22:25Z"
+ },
+ "title": "Sędzia Wanda Design System",
+ "namespace": "SedziaWanda",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Wanda",
+  "Ilustracje",
+  "Logo",
+  "Ikony",
+  "Dekoracje"
+ ],
+ "assetGroups": {
+  "Wanda": {
+   "name": "Wanda",
+   "tile": "m",
+   "order": [
+    "wanda-a-awatar.webp",
+    "wanda-b-awatar.webp",
+    "wanda-a-stojaca.webp",
+    "wanda-b-rozmowa.webp",
+    "wanda-a-popiersie.webp",
+    "wanda-b-popiersie.webp",
+    "wanda-a-glowa.webp",
+    "wanda-b-glowa.webp",
+    "wanda-a-stojaca-naklejka.webp",
+    "wanda-b-rozmowa-naklejka.webp",
+    "wanda-a-sylwetka.webp",
+    "wanda-b-sylwetka.webp",
+    "wanda-a-stojaca-lustro.webp",
+    "wanda-b-rozmowa-lustro.webp",
+    "wanda-c-sedzia-kadr.webp"
+   ],
+   "files": {
+    "wanda-a-awatar.webp": {
+     "name": "wanda-a-awatar.webp",
+     "blob": "53446905d7b57fe3ef3c23e18e8f57d3",
+     "size": 42550,
+     "type": "image/webp"
+    },
+    "wanda-b-awatar.webp": {
+     "name": "wanda-b-awatar.webp",
+     "blob": "40c451a9cf0e5dced93e7795ed74020c",
+     "size": 38436,
+     "type": "image/webp"
+    },
+    "wanda-a-stojaca.webp": {
+     "name": "wanda-a-stojaca.webp",
+     "blob": "704926c823986a903cc08024dcc1eb23",
+     "size": 153154,
+     "type": "image/webp"
+    },
+    "wanda-b-rozmowa.webp": {
+     "name": "wanda-b-rozmowa.webp",
+     "blob": "9261a20ca662d8a5f5d155d6e30b3764",
+     "size": 118036,
+     "type": "image/webp"
+    },
+    "wanda-a-popiersie.webp": {
+     "name": "wanda-a-popiersie.webp",
+     "blob": "d5c3f92ddee6c53d74df058e86c6260c",
+     "size": 71850,
+     "type": "image/webp"
+    },
+    "wanda-b-popiersie.webp": {
+     "name": "wanda-b-popiersie.webp",
+     "blob": "e242f9356afa72a912449fd0ffcb7c37",
+     "size": 57240,
+     "type": "image/webp"
+    },
+    "wanda-a-glowa.webp": {
+     "name": "wanda-a-glowa.webp",
+     "blob": "67b1e5e5e66acfa38ef890a83892f7c7",
+     "size": 60080,
+     "type": "image/webp"
+    },
+    "wanda-b-glowa.webp": {
+     "name": "wanda-b-glowa.webp",
+     "blob": "378a2dbc07bcd822237f76da024dce23",
+     "size": 45850,
+     "type": "image/webp"
+    },
+    "wanda-a-stojaca-naklejka.webp": {
+     "name": "wanda-a-stojaca-naklejka.webp",
+     "blob": "3f98c33f9670ae13872c553c1996165e",
+     "size": 190852,
+     "type": "image/webp"
+    },
+    "wanda-b-rozmowa-naklejka.webp": {
+     "name": "wanda-b-rozmowa-naklejka.webp",
+     "blob": "f831af0a4f8c92d623142c9913a4ebe4",
+     "size": 125380,
+     "type": "image/webp"
+    },
+    "wanda-a-sylwetka.webp": {
+     "name": "wanda-a-sylwetka.webp",
+     "blob": "71cbb63be9e7172e5cf9ad567b1a7026",
+     "size": 13380,
+     "type": "image/webp"
+    },
+    "wanda-b-sylwetka.webp": {
+     "name": "wanda-b-sylwetka.webp",
+     "blob": "f889fe31dd31253bfd7b0d35ea6e99a6",
+     "size": 9228,
+     "type": "image/webp"
+    },
+    "wanda-a-stojaca-lustro.webp": {
+     "name": "wanda-a-stojaca-lustro.webp",
+     "blob": "ad5fb87300b74d92590f504b6c6354a9",
+     "size": 150632,
+     "type": "image/webp"
+    },
+    "wanda-b-rozmowa-lustro.webp": {
+     "name": "wanda-b-rozmowa-lustro.webp",
+     "blob": "71b69f9ef168281a53cbb6fdfb144f60",
+     "size": 117744,
+     "type": "image/webp"
+    },
+    "wanda-c-sedzia-kadr.webp": {
+     "name": "wanda-c-sedzia-kadr.webp",
+     "blob": "5ad668d898f9fd818634b71f58e73450",
+     "size": 58472,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Ilustracje": {
+   "name": "Ilustracje",
+   "tile": "l",
+   "order": [
+    "wanda-hero-rozmowa.webp",
+    "wanda-obok-uzytkowniczki.webp",
+    "wanda-grabinska-historia.webp",
+    "wanda-avatar-chat.webp"
+   ],
+   "files": {
+    "wanda-hero-rozmowa.webp": {
+     "name": "wanda-hero-rozmowa.webp",
+     "blob": "ff6cb497f2fdb792c296d05b0371724f",
+     "size": 187932,
+     "type": "image/webp"
+    },
+    "wanda-obok-uzytkowniczki.webp": {
+     "name": "wanda-obok-uzytkowniczki.webp",
+     "blob": "f29843f8d91fc9ff80f3f22af3b39ff6",
+     "size": 187814,
+     "type": "image/webp"
+    },
+    "wanda-grabinska-historia.webp": {
+     "name": "wanda-grabinska-historia.webp",
+     "blob": "7dd144027c0e68eeeef48926324b23b8",
+     "size": 188886,
+     "type": "image/webp"
+    },
+    "wanda-avatar-chat.webp": {
+     "name": "wanda-avatar-chat.webp",
+     "blob": "91f14cdc38d760b7768a567a4c8b2ac3",
+     "size": 19668,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Logo": {
+   "name": "Logo",
+   "tile": "s",
+   "order": [
+    "wanda-logotype-horizontal.svg",
+    "wanda-monogram-dark.svg",
+    "wanda-monogram-light.svg",
+    "wanda-sygnet.webp",
+    "apple-touch-icon.png",
+    "favicon-32.png"
+   ],
+   "files": {
+    "wanda-logotype-horizontal.svg": {
+     "name": "wanda-logotype-horizontal.svg",
+     "blob": "9060321a50cc1a89e8a9ace29c1172f3",
+     "size": 879,
+     "type": "image/svg+xml"
+    },
+    "wanda-monogram-dark.svg": {
+     "name": "wanda-monogram-dark.svg",
+     "blob": "c30490a251a2a4ea21253cce49e7eca0",
+     "size": 453,
+     "type": "image/svg+xml"
+    },
+    "wanda-monogram-light.svg": {
+     "name": "wanda-monogram-light.svg",
+     "blob": "2eca0bd7603c45e775082a9bf418cfdb",
+     "size": 436,
+     "type": "image/svg+xml"
+    },
+    "wanda-sygnet.webp": {
+     "name": "wanda-sygnet.webp",
+     "blob": "7dc97461f78c295f7b8178388ec6f192",
+     "size": 24176,
+     "type": "image/webp"
+    },
+    "apple-touch-icon.png": {
+     "name": "apple-touch-icon.png",
+     "blob": "039f75c684b8e097994ce674bf8c8a06",
+     "size": 9005,
+     "type": "image/png"
+    },
+    "favicon-32.png": {
+     "name": "favicon-32.png",
+     "blob": "bd011756976afe82f530b01220c2a667",
+     "size": 1557,
+     "type": "image/png"
+    }
+   }
+  },
+  "Ikony": {
+   "name": "Ikony",
+   "tile": "s",
+   "order": [
+    "icon-tarcza-waga.webp",
+    "icon-droga-strzalka.webp",
+    "icon-mlotek.webp"
+   ],
+   "files": {
+    "icon-tarcza-waga.webp": {
+     "name": "icon-tarcza-waga.webp",
+     "blob": "c82dcaa1fb0c32a19d0ae2e13da7212d",
+     "size": 15116,
+     "type": "image/webp"
+    },
+    "icon-droga-strzalka.webp": {
+     "name": "icon-droga-strzalka.webp",
+     "blob": "d0d8492008c04c09527be8d1512c4824",
+     "size": 14856,
+     "type": "image/webp"
+    },
+    "icon-mlotek.webp": {
+     "name": "icon-mlotek.webp",
+     "blob": "0cd8ef6bbc2467b7f720f7ae72a54ff1",
+     "size": 16710,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Dekoracje": {
+   "name": "Dekoracje",
+   "tile": "s",
+   "order": [
+    "01-plama-sliwkowa.webp",
+    "02-plama-koralowa.webp",
+    "03-raster-kropki.webp",
+    "04-kolo-kreskowane.webp",
+    "05-akcent-iskry.webp",
+    "06-gwiazdka.webp",
+    "07-tlo-naklejki.webp",
+    "08-wzor-tla.webp",
+    "09-separator.webp",
+    "10-ikona-dokument.webp",
+    "11-gwiazdki-migocza.webp",
+    "12-iskry-pop.webp",
+    "13-strzalka-rysowana.webp",
+    "14-sciezka-krokow.webp",
+    "15-waga-rownowaga.webp",
+    "16-checklista-odhacz.webp",
+    "17-ikona-rozmowa.webp",
+    "18-pieczec-klauzula.webp",
+    "19-wanda-status.webp",
+    "20-wanda-hero.webp"
+   ],
+   "files": {
+    "01-plama-sliwkowa.webp": {
+     "name": "01-plama-sliwkowa.webp",
+     "blob": "e8306ee19670b6991c42b8e338cea470",
+     "size": 50884,
+     "type": "image/webp"
+    },
+    "02-plama-koralowa.webp": {
+     "name": "02-plama-koralowa.webp",
+     "blob": "d7dc454ca30900029c884ced832e6bbc",
+     "size": 39288,
+     "type": "image/webp"
+    },
+    "03-raster-kropki.webp": {
+     "name": "03-raster-kropki.webp",
+     "blob": "dc60ce3a1182a8b0cc6b90c49560dba3",
+     "size": 20508,
+     "type": "image/webp"
+    },
+    "04-kolo-kreskowane.webp": {
+     "name": "04-kolo-kreskowane.webp",
+     "blob": "6736a4db6419996534f3cb39acca5e49",
+     "size": 11620,
+     "type": "image/webp"
+    },
+    "05-akcent-iskry.webp": {
+     "name": "05-akcent-iskry.webp",
+     "blob": "397ffd3899f62c22f69cac998b26d964",
+     "size": 2160,
+     "type": "image/webp"
+    },
+    "06-gwiazdka.webp": {
+     "name": "06-gwiazdka.webp",
+     "blob": "70a2e2829c38dace3a78dcdf2f8d4ba8",
+     "size": 2744,
+     "type": "image/webp"
+    },
+    "07-tlo-naklejki.webp": {
+     "name": "07-tlo-naklejki.webp",
+     "blob": "729364356097313fa12538d6a6522d9f",
+     "size": 116544,
+     "type": "image/webp"
+    },
+    "08-wzor-tla.webp": {
+     "name": "08-wzor-tla.webp",
+     "blob": "e983e02365038484850fea085c33b247",
+     "size": 3746,
+     "type": "image/webp"
+    },
+    "09-separator.webp": {
+     "name": "09-separator.webp",
+     "blob": "741262ca9e241cafd102dfbca54ae57d",
+     "size": 6918,
+     "type": "image/webp"
+    },
+    "10-ikona-dokument.webp": {
+     "name": "10-ikona-dokument.webp",
+     "blob": "80253d2ecb1f7ec8cef4412a01dc0906",
+     "size": 128956,
+     "type": "image/webp"
+    },
+    "11-gwiazdki-migocza.webp": {
+     "name": "11-gwiazdki-migocza.webp",
+     "blob": "b52666311ec5cb0b9b3894f1af8ea5dd",
+     "size": 1778,
+     "type": "image/webp"
+    },
+    "12-iskry-pop.webp": {
+     "name": "12-iskry-pop.webp",
+     "blob": "2bbebd3306e5109809e3071a9b782de4",
+     "size": 2170,
+     "type": "image/webp"
+    },
+    "13-strzalka-rysowana.webp": {
+     "name": "13-strzalka-rysowana.webp",
+     "blob": "fbf3a5cce60a1c05c39b34dc25c08eda",
+     "size": 6656,
+     "type": "image/webp"
+    },
+    "14-sciezka-krokow.webp": {
+     "name": "14-sciezka-krokow.webp",
+     "blob": "a18967a03ce7865be0a63ecb68af3951",
+     "size": 78808,
+     "type": "image/webp"
+    },
+    "15-waga-rownowaga.webp": {
+     "name": "15-waga-rownowaga.webp",
+     "blob": "7f9a85688879637fd221d61c08b28582",
+     "size": 39512,
+     "type": "image/webp"
+    },
+    "16-checklista-odhacz.webp": {
+     "name": "16-checklista-odhacz.webp",
+     "blob": "b10f7483433753f5784729e4e899daf6",
+     "size": 18598,
+     "type": "image/webp"
+    },
+    "17-ikona-rozmowa.webp": {
+     "name": "17-ikona-rozmowa.webp",
+     "blob": "7c522badbf3d1a4d01df47366d164575",
+     "size": 168346,
+     "type": "image/webp"
+    },
+    "18-pieczec-klauzula.webp": {
+     "name": "18-pieczec-klauzula.webp",
+     "blob": "caed841c4e4b82f8545407204940da8d",
+     "size": 26214,
+     "type": "image/webp"
+    },
+    "19-wanda-status.webp": {
+     "name": "19-wanda-status.webp",
+     "blob": "239ec149246d0c53b676df5182faeae9",
+     "size": 27048,
+     "type": "image/webp"
+    },
+    "20-wanda-hero.webp": {
+     "name": "20-wanda-hero.webp",
+     "blob": "6c1f007a4691bee40a241b0121623c3b",
+     "size": 198908,
+     "type": "image/webp"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-16T04:25:45Z",
+  "via": "Claude Code",
+  "note": "Brief dla ilustratora dodany jako komponent BriefIlustratora."
+ }
+}

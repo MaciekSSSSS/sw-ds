@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DESIGN.md: Sędzia Wanda</title>
+<style>@font-face{font-family:"Source Sans 3";font-weight:400 700;src:url(mockups/assets/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}@font-face{font-family:"Source Sans 3";font-weight:400 700;src:url(mockups/assets/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#F4EFE6,#1E1620);--ink:light-dark(#3D2B3E,#F1E9EE);--ln:light-dark(rgba(61,43,62,.15),rgba(241,233,238,.16));--co:light-dark(#A84330,#F0947F)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;padding:32px max(5vw,16px)}main{max-width:900px;margin:0 auto}a{color:var(--co);overflow-wrap:anywhere}
+h1{font-size:36px;line-height:1.1}h2{margin-top:36px}table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}td,th{border-bottom:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:top}
+code{font-size:.9em}pre{overflow-x:auto;background:rgba(61,43,62,.06);padding:12px;border-radius:10px;font-size:13px}</style></head>
+<body><main><p><a href="index.html">← Raport</a></p><h1>DESIGN.md · Sędzia Wanda (czat)</h1>
+<blockquote>
+<p>Szkic do repozytorium aplikacji. Plik czytają ludzie i agenci kodujący (Claude Code, Cursor, Codex) przed każdą zmianą UI.
+Zasada: każda ręczna poprawka wyglądu kończy się nową regułą w sekcji 5 („Dziennik korekt”).
+Wersja robocza 0.1 · grudzień 2026 · źródła: <code>docs/brand/*</code>, <code>design-system/tokens.css</code>, analiza UX czatu.</p>
+</blockquote>
+<h2>1. Tożsamość i ton</h2>
+<ul>
+<li>Produkt: edukacja prawna o alimentach dla osób 18+. Użytkownik jest zwykle w stresie, wstydzi się sytuacji i nie zna języka prawa.</li>
+<li>Wanda to przewodniczka, nie bohaterka ekranu. Bohaterem jest problem użytkownika.</li>
+<li>Charakter wizualny: spokój aplikacji dobrostanowej, powaga instytucji, ciepło rozmowy. Płaskie powierzchnie, jeden krój, dużo powietrza.</li>
+<li>Claim „Jesteś wśród przyjaciół.” pojawia się raz: na ekranie startowym.</li>
+</ul>
+<h3>Czego nie robimy (anti-patterns)</h3>
+<ul>
+<li>Gradienty, cienie pod kartami, glassmorphism, neon, ciemny motyw jako domyślny.</li>
+<li>Animowanie każdej sekcji przy przewijaniu. Animacje zapętlone dłużej niż 5 s (oprócz wskaźnika generowania).</li>
+<li>Maskotka: pełna postać Wandy w wątku, naklejki, emocjonalne miny, konfetti, „brawo!”.</li>
+<li>Emoji jako ikony. Mieszanie zestawów ikon.</li>
+<li>Koral <code>#C9614B</code> pod zwykłym tekstem. Kolor kryzysowy <code>#3E6B63</code> gdziekolwiek poza aktywnym trybem bezpieczeństwa.</li>
+<li>Toga, sala sądowa, młotek, stos akt jako motyw w czacie.</li>
+<li>Tiki czatbotowe w copy: „Świetne pytanie!”, „Oczywiście!”, „Mam nadzieję, że pomogłam!”.</li>
+<li>Formy nacechowane płcią w zwrotach do użytkownika („zrobiłeś”, „jesteś sam”). Używamy form neutralnych.</li>
+<li>Pauza „—” w tekstach interfejsu.</li>
+<li>Placeholdery typu „Lorem ipsum”, „[numer]”. Brak treści oznaczamy wprost: „numer potwierdzi zespół merytoryczny”.</li>
+</ul>
+<h2>2. Tokeny i hierarchia</h2>
+<p>Źródło prawdy: <code>design-system/tokens.json</code> (format DTCG) → generowane <code>tokens.css</code>. Wartości wpisane „z palca” w komponencie są błędem.</p>
+<table>
+<thead>
+<tr>
+<th>Rola</th>
+<th>Token</th>
+<th>Wartość</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Płótno</td>
+<td><code>--color-canvas</code></td>
+<td><code>#F4EFE6</code></td>
+</tr>
+<tr>
+<td>Powierzchnia</td>
+<td><code>--color-surface</code></td>
+<td><code>#FCFAF6</code></td>
+</tr>
+<tr>
+<td>Tekst, struktura</td>
+<td><code>--color-structure</code></td>
+<td><code>#3D2B3E</code> (11,36:1 na płótnie)</td>
+</tr>
+<tr>
+<td>Tekst drugorzędny</td>
+<td><code>--text-secondary</code></td>
+<td><code>#6B5A6C</code> (5,55:1)</td>
+</tr>
+<tr>
+<td>Akcja, link, akcent tekstowy</td>
+<td><code>--color-warm-text</code></td>
+<td><code>#A84330</code> (5,74:1 z białym)</td>
+</tr>
+<tr>
+<td>Akcent dekoracyjny, duże elementy</td>
+<td><code>--color-warm</code></td>
+<td><code>#C9614B</code> (tylko UI ≥ 3:1)</td>
+</tr>
+<tr>
+<td>Tryb bezpieczeństwa</td>
+<td><code>--color-crisis</code></td>
+<td><code>#3E6B63</code></td>
+</tr>
+<tr>
+<td>Dymek użytkownika (propozycja)</td>
+<td><code>--bubble-user</code></td>
+<td><code>#EFE0D6</code>, tekst śliwkowy 10,1:1</td>
+</tr>
+<tr>
+<td>Karta kroku, aktywny krok (propozycja)</td>
+<td><code>--surface-warm</code></td>
+<td><code>#F7E6DF</code></td>
+</tr>
+<tr>
+<td>Obrysy</td>
+<td><code>--line</code> / <code>--line-strong</code></td>
+<td><code>rgba(61,43,62,.12)</code> / <code>.20</code></td>
+</tr>
+</tbody>
+</table>
+<p>Typografia: Source Sans 3 (self-hosted, 400–700).
+- Treść odpowiedzi 17 px / 1.55 na wszystkich szerokościach (propozycja: +1 px wobec DS dla czytania w stresie). Minimum 16 px dla treści i pól tekstowych (iOS nie powiększa wtedy strony).
+- Odpowiedź wprost: 19 px / 600. H1 startu: 30 px mobile, 40 px desktop, 600, <code>letter-spacing:-.02em</code>.
+- Metadane i podpisy: 14 px. Teksty prawne i przypisy: 13 px, nigdy mniej.
+- Kolumna rozmowy: max 680 px (ok. 65–70 znaków).</p>
+<p>Kształt: promienie 8 / 16 / 20 / 24 px, przyciski wyboru jako pigułki. Promienie koncentryczne: wewnętrzny = zewnętrzny − padding (karta 18 px z paddingiem 14 px → cytat w środku 8 px, nie 18 px).</p>
+<p>Głębia: tylko kontrast powierzchni (płótno → powierzchnia) i obrysy <code>rgba</code>. Zero cieni pod kartami. Jedyny wyjątek: arkusz i dialog dostają przyciemnienie tła <code>rgba(61,43,62,.32)</code>.</p>
+<p>Cele dotykowe: min. 44 × 44 px, także dla przypisów i ikon w pasku działań (obszar przez padding, ikona może mieć 18 px).</p>
+<h2>3. Ruch i interakcja</h2>
+<p>Ruch służy orientacji i potwierdzeniu akcji. Nie jest „kinowy”. Każda wartość poniżej to token; agent nie wpisuje czasów ani krzywych z palca.</p>
+<h3>Krzywe</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Wartość</th>
+<th>Kiedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ease-out</code></td>
+<td><code>cubic-bezier(.22,1,.36,1)</code></td>
+<td>Wejście elementu: szybki start, miękkie wyhamowanie</td>
+</tr>
+<tr>
+<td><code>--ease-in</code></td>
+<td><code>cubic-bezier(.4,0,1,1)</code></td>
+<td>Wyjście: element ustępuje szybko i dyskretnie (często wystarczy samo <code>opacity</code>)</td>
+</tr>
+<tr>
+<td><code>--ease-io</code></td>
+<td><code>cubic-bezier(.45,0,.55,1)</code></td>
+<td>Zmiana w miejscu: przesunięcie, przełącznik, zmiana stanu</td>
+</tr>
+<tr>
+<td>sprężyna „wskaźnik”</td>
+<td><code>stiffness 480, damping 38, mass .8</code></td>
+<td><code>layoutId</code>: wskaźnik przełącznika Zwykła / Prostsza, portret → awatar</td>
+</tr>
+<tr>
+<td>sprężyna „panel”</td>
+<td><code>stiffness 420, damping 36</code></td>
+<td>Arkusz źródeł, historia, panel boczny, przeciąganie</td>
+</tr>
+</tbody>
+</table>
+<p>Sprężyny są niemal krytycznie tłumione: bez odbić „jak zabawka”.</p>
+<h3>Czasy</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Wartość</th>
+<th>Kiedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dur-micro</code></td>
+<td>120 ms (zakres 90–160)</td>
+<td>Naciśnięcie, przełącznik, pole wyboru, kciuk oceny</td>
+</tr>
+<tr>
+<td><code>--dur-pop</code></td>
+<td>160 ms (120–180)</td>
+<td>Objaśnienie pojęcia, tooltip, menu, tło arkusza</td>
+</tr>
+<tr>
+<td><code>--dur-exit</code></td>
+<td>110 ms</td>
+<td>Każde zamknięcie: ok. 0,7 czasu wejścia, <code>--ease-in</code></td>
+</tr>
+<tr>
+<td><code>--dur-panel</code></td>
+<td>240 ms (180–280)</td>
+<td>Arkusz, panel boczny, panel bezpieczeństwa, zmiana widoku</td>
+</tr>
+<tr>
+<td><code>--dur-page</code></td>
+<td>320 ms (maks. 400)</td>
+<td>Pierwsze wejście na start, start → rozmowa</td>
+</tr>
+<tr>
+<td><code>--stagger</code></td>
+<td>30 ms (25–40)</td>
+<td>Kaskada elementów startu; maks. 5 kroków, łącznie do 150 ms opóźnienia</td>
+</tr>
+</tbody>
+</table>
+<p>Powyżej 200 ms mikrointerakcja wydaje się ospała. Panele powyżej 280 ms tylko jako sprężyna sterowana gestem.</p>
+<h3>Reguły dla agenta</h3>
+<ol>
+<li><strong>Zero <code>transition: all</code>.</strong> Zawsze jawna lista właściwości, np. <code>transition: transform 120ms var(--ease-out), background-color 140ms var(--ease-out)</code>.</li>
+<li><strong>Tylko <code>transform</code> i <code>opacity</code> na ścieżce krytycznej.</strong> Nie animujemy <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code>, <code>padding</code>. Rozwijanie źródeł i zmiana wysokości przez Motion <code>layout</code>, nie przez <code>height</code>.</li>
+<li><strong>Przerywalność.</strong> Zamknięcie w trakcie otwierania przejmuje bieżący stan. Arkusz puszczony w połowie gestu wraca albo zamyka się według położenia i prędkości (np. przesunięcie &gt; 120 px lub prędkość &gt; 600 px/s).</li>
+<li><strong>Brak ruchu tam, gdzie liczy się natychmiastowość:</strong> skróty klawiszowe, przejście między sąsiednimi tooltipami, przełączanie wersji odpowiedzi z klawiatury, przewijanie do nowej wiadomości.</li>
+<li><strong>Obowiązkowe <code>prefers-reduced-motion</code>:</strong> w CSS <code>@media (prefers-reduced-motion: reduce)</code> (bez przesunięć i skalowania, zostaje krótkie <code>opacity</code> 80 ms), w React <code>&lt;MotionConfig reducedMotion="user"&gt;</code>.</li>
+<li><strong>Strumień tekstu bez animacji słów.</strong> Wskaźnik generowania to tekst statusu z SSE i obracający się pierścień przy awatarze (jedyna pętla w czacie, tylko podczas generowania).</li>
+<li><strong>Ozdobne assety animowane</strong> (<code>decor/</code>) tylko na landingu, w pustych stanach i w arkuszu „Jak działa Wanda”. Nigdy w trakcie odpowiedzi i nigdy w trybie bezpieczeństwa. Pętla maks. 3 powtórzenia albo pauza dłuższa niż ruch.</li>
+<li>Hover tylko w <code>@media (hover:hover)</code>. Naciśnięcie: <code>scale(.97)</code> przez 120 ms.</li>
+<li>Wysokość aplikacji <code>100dvh</code>, dolny pasek z <code>env(safe-area-inset-bottom)</code>, viewport <code>interactive-widget=resizes-content</code>.</li>
+</ol>
+<h3>Wzorce</h3>
+<pre><code class="language-css">.action-btn{transition:transform 120ms var(--ease-out),background-color 140ms var(--ease-out)}
+.action-btn:active{transform:scale(.97)}
+.popover[data-state=&quot;open&quot;]{animation:pop 160ms var(--ease-out) both}
+.popover[data-state=&quot;closed&quot;]{opacity:0;transform:translate3d(0,-4px,0) scale(.98);
+  transition:transform 110ms var(--ease-in),opacity 110ms var(--ease-in)}
+@keyframes pop{from{opacity:0;transform:translate3d(0,-4px,0) scale(.98)}}
+@media (prefers-reduced-motion:reduce){
+  .action-btn{transition:background-color 100ms linear}.action-btn:active{transform:none}
+  .popover{animation:none;transform:none;transition:opacity 80ms linear}}
+</code></pre>
+<pre><code class="language-tsx">// Przełącznik Zwykła / Prostsza
+&lt;MotionConfig reducedMotion=&quot;user&quot;&gt;
+  {active &amp;&amp; &lt;motion.span layoutId=&quot;versionPill&quot;
+    transition={{ type: &quot;spring&quot;, stiffness: 480, damping: 38, mass: 0.8 }} /&gt;}
+&lt;/MotionConfig&gt;
+
+// Arkusz źródeł (mobile: oś y, desktop: oś x)
+&lt;motion.aside role=&quot;dialog&quot; aria-modal=&quot;true&quot; drag=&quot;y&quot;
+  initial={{ y: &quot;100%&quot; }} animate={{ y: 0 }} exit={{ y: &quot;100%&quot; }}
+  transition={{ type: &quot;spring&quot;, stiffness: 420, damping: 36 }}
+  dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.45 }}
+  onDragEnd={(_, i) =&gt; (i.offset.y &gt; 120 || i.velocity.y &gt; 600) &amp;&amp; onClose()} /&gt;
+</code></pre>
+<h2>4. Zasady rozmowy w UI</h2>
+<ul>
+<li>Odpowiedź Wandy: otwarta typografia bez dymka. Użytkownik: dymek <code>--bubble-user</code>, wyrównany do prawej, max 85% szerokości.</li>
+<li>Awatar Wandy 26 px raz na turę, z podpisem „Wanda · asystentka AI”. Portret tylko na ekranie startowym.</li>
+<li>Kolejność bloków odpowiedzi: zrozumienie (opcjonalne) → odpowiedź wprost → wyjaśnienie → karta kroku → źródła → dalsze pytania → działania.</li>
+<li>Na odpowiedź przypada jedna akcja główna (koral). Maks. 3 propozycje dalszych pytań.</li>
+<li>Podstawa prawna nigdy w pierwszym zdaniu. Źródła to dosłowny cytat z korpusu, nazwa aktu, artykuł, data „stan prawny na”.</li>
+<li>Po wysłaniu pytania jego dymek przewija się na górę ekranu; strumień nie ciągnie widoku w dół.</li>
+<li>Tryb bezpieczeństwa przerywa zwykłą odpowiedź, nie blokuje pola wiadomości i dodaje w nagłówku „Szybkie wyjście”.</li>
+</ul>
+<h2>5. Zachowanie czatu (design i frontend)</h2>
+<p>Reguły z researchu wzorców czatów AI (grudzień 2026). Każda ma kryterium, które da się sprawdzić testem.</p>
+<h3>Pole wiadomości</h3>
+<ul>
+<li>Desktop: Enter wysyła, Shift+Enter dodaje linię. Telefon: Enter dodaje linię, wysyła przycisk.</li>
+<li>Pole rośnie do 5 linii, potem przewija się w środku: <code>field-sizing: content</code> + <code>max-height</code>, z JS jako zapasem (wsparcie w Firefoksie niepewne).</li>
+<li>Treść pola znika dopiero po potwierdzeniu przez serwer. Przy błędzie pytanie zostaje w polu albo wraca do niego.</li>
+<li>W trakcie generowania można pisać kolejne pytanie, ale przycisk wysyłania jest „Zatrzymaj”. Enter niczego nie wysyła, dopóki odpowiedź trwa.</li>
+<li>Czcionka pola min. 16 px (u nas 17 px), żeby iOS nie powiększał strony.</li>
+</ul>
+<h3>Wysłanie, strumień, zatrzymanie</h3>
+<ul>
+<li>Dymek pytania pojawia się od razu (optymistycznie). Jednocześnie powstaje pusta wiadomość Wandy ze stabilnym ID, a kolejne fragmenty dopisujemy po tym ID.</li>
+<li>Zamiast samego spinnera pokazujemy status z etapem z backendu (<code>status</code> w SSE).</li>
+<li>Strumień czytamy przez <code>fetch</code> + parser SSE, bo endpoint to POST (<code>EventSource</code> obsługuje tylko GET).</li>
+<li>„Zatrzymaj” zmienia stan, a nie tylko przerywa połączenie: wiadomość zostaje zamrożona, późne zdarzenia są ignorowane, <code>AbortController</code> przerywa <code>fetch</code>, a backend przerywa wywołanie modelu (inaczej płacimy za tokeny, których nikt nie przeczyta). Częściowy tekst zostaje z dopiskiem „Zatrzymano”.</li>
+<li>Błąd w trakcie: częściowy tekst zostaje oznaczony, przy tej turze pojawia się „Spróbuj ponownie”. Ponowienie zastępuje wiadomość, nie dokleja drugiej. Wznowienie od miejsca przerwania (<code>Last-Event-ID</code>) tylko wtedy, gdy serwer buforuje odpowiedź; w MVP ponawiamy całość.</li>
+<li>Komunikat błędu mówi, co się stało i co zrobić.</li>
+<li>Edycja pytania i ponowna odpowiedź obcinają wątek po tej wiadomości i wymagają stabilnych ID. Poprzednia wersja dostępna jako „1 z 2”.</li>
+<li>Gdy model jest niedostępny, pokazujemy gotowe odpowiedzi z bazy treści (pytania ALI), a nie pusty błąd.</li>
+</ul>
+<h3>Przewijanie</h3>
+<ul>
+<li>Po wysłaniu pytanie przewija się na górę widoku, a odpowiedź rośnie pod nim. Widok nie podąża za strumieniem (świadomy wybór zamiast „przyklejania do dołu”: osoba w stresie czyta od początku).</li>
+<li>Przewinięcie przez użytkownika (kółko, dotyk, klawiatura) nigdy nie jest nadpisywane. Gest powiększania (pinch, <code>ctrlKey</code>) nie zmienia trybu przewijania.</li>
+<li>Gdy dół wątku jest poza widokiem, pokazujemy „Najnowsza wiadomość”. Progi z histerezą (np. 24 px, żeby uznać „jestem na dole”, i 160 px, żeby to utrzymać), co zapobiega migotaniu.</li>
+<li>Bez <code>flex-direction: column-reverse</code> i ręcznego <code>scrollTop += delta</code>. Klucze wiadomości to ID, nigdy indeksy.</li>
+<li>Wirtualizacja listy niepotrzebna w MVP (rozmowy są krótkie). Po ok. 6 turach proponujemy podsumowanie.</li>
+</ul>
+<h3>Renderowanie</h3>
+<ul>
+<li>Treść rośnie tylko w dół; nic nad strumieniem się nie przesuwa. Blok strukturalny (karta kroku, źródła) dostaje miejsce z <code>min-height</code>, gdy przychodzi jego zdarzenie, a nie na końcu.</li>
+<li>Markdown: ukończone bloki są memoizowane, parsujemy tylko ostatni, aktualizacje paczkujemy do <code>requestAnimationFrame</code>. Parser przyrostowy tylko po pomiarze.</li>
+<li>HTML od modelu zawsze przez sanitizer. Linki do przepisów pochodzą z metadanych korpusu, nigdy z tekstu wygenerowanego przez model.</li>
+</ul>
+<h3>Dostępność</h3>
+<ul>
+<li>Wątek to <code>role="log"</code> dla ukończonych wiadomości. Wiadomość w trakcie generowania ma <code>aria-busy="true"</code> i jest poza strefą <code>aria-live</code>.</li>
+<li>Osobny <code>role="status"</code> ogłasza stan: „Wanda sprawdza przepisy”, „Odpowiedź gotowa”, „Zatrzymano”, „Błąd, pytanie zostało w polu”. Treść odpowiedzi ogłaszamy raz, po zakończeniu.</li>
+<li>Fokus zostaje w polu wiadomości. Nie przenosimy go przy zmianach statusu. Esc w polu w trakcie generowania = Zatrzymaj.</li>
+<li>Każda tura ma ukryty nagłówek („Twoje pytanie”, „Odpowiedź Wandy”), żeby nawigować nagłówkami.</li>
+<li>Zachowanie czytników różni się (VoiceOver, NVDA, TalkBack). Test na prawdziwych czytnikach przed pilotażem.</li>
+</ul>
+<h3>Telefon i klawiatura</h3>
+<ul>
+<li><code>interactive-widget=resizes-content</code> działa w Chrome na Androidzie. iOS go ignoruje, więc układ to kolumna flex o wysokości <code>100dvh</code>, z polem jako ostatnim dzieckiem.</li>
+<li>Bez ręcznego śledzenia <code>visualViewport</code> w JS; VirtualKeyboard API tylko jako ulepszenie.</li>
+<li>Test na prawdziwych urządzeniach: iPhone z Safari i Android z Chrome.</li>
+</ul>
+<h2>6. Dziennik korekt</h2>
+<p>Format: data · reguła · dlaczego.</p>
+<ul>
+<li>2026-12 · Fonty ładujemy przez <code>@font-face</code> z <code>design-system/fonts</code>. · Pierwsza makieta renderowała się systemowym krojem, bo nie miała deklaracji.</li>
+<li>2026-12 · Dymek użytkownika ma jasne tło <code>#EFE0D6</code>, nie koral. · Pełny koral dawał słowom użytkownika większą wagę niż odpowiedzi.</li>
+<li>2026-12 · Etykieta „AI, edukacja, nie porada” stoi w stałym wierszu pod polem wiadomości, nie nad każdą odpowiedzią. · Powtarzana przy każdej wiadomości staje się szumem.</li>
+<li>2026-12 · Przypis źródła to <code>&lt;button&gt;</code> z obszarem 44 px. · <code>span role="button"</code> 24 px był za mały i bez obsługi klawiszem Spacja.</li>
+<li>2026-12 · Nagłówek trybu bezpieczeństwa bez form męskich („Nie jesteś z tym sam” → „Twoje bezpieczeństwo jest teraz najważniejsze”). · Użytkowniczki stanowią dużą część grupy docelowej.</li>
+<li>2026-12 · Usunięty „oddech” awatara w pętli. · Ruch zapętlony rozprasza i łamie WCAG 2.2.2 przy dłuższym czasie.</li>
+<li>2026-12 · Na 375 × 667 ilustracja kierunku B spycha tematy pod zgięcie. · Portret na starcie maks. 132 px wysokości na telefonach.</li>
+<li>2026-12 · Krzywa <code>.2,.8,.2,1</code> i czas 360 ms dla arkusza zastąpione tokenami <code>--ease-out</code> (<code>.22,1,.36,1</code>), <code>--ease-in</code>, <code>--ease-io</code> i 240 ms. · Arkusz przy 360 ms był ospały, a wyjście z tą samą krzywą co wejście „ciągnęło się”.</li>
+<li>2026-12 · Panel kryzysowy po pojawieniu się przewija się do góry ekranu. · Na małym telefonie jego treść była pod polem wiadomości.</li>
+</ul>
+<h2>7. Weryfikacja przed oddaniem zmiany</h2>
+<ol>
+<li>Zrzuty w Playwright: 390, 768, 1440 px (i 375 × 667 dla startu).</li>
+<li>Test „na złamanie”: wiadomość 600 znaków, słowo 35 znaków bez spacji, tekst powiększony do 200%, pusty stan, wolne łącze (3G w DevTools).</li>
+<li><code>node --test tests/contrast.test.mjs tests/motion.test.mjs</code> oraz axe-core na każdym ekranie.</li>
+<li>Brak przewijania w bok (<code>scrollWidth &lt;= innerWidth</code>).</li>
+<li>Testy zachowania czatu (Playwright, SSE z MSW): przewinięcie w górę w trakcie strumienia nie jest nadpisane; po „Zatrzymaj” nie przybywa znaków; błąd sieci zostawia pytanie w polu; ponowienie nie tworzy drugiej wiadomości; Enter w trakcie generowania nic nie wysyła; jedno ogłoszenie <code>role="status"</code> na odpowiedź.</li>
+<li>Nowa poprawka wizualna = nowy wpis w sekcji 6.</li>
+</ol></main></body></html>

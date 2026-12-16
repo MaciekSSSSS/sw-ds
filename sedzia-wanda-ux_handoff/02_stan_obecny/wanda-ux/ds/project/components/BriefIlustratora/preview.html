@@ -1,0 +1,119 @@
+<!-- @dsCard group="Postać" height=900 width=960 subtitle="Zamówienie na nowe pozy Wandy: styl, pozy, pliki, odbiór" -->
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><title>Brief dla ilustratora</title>
+<style>
+  body { margin:0; font-family:var(--font-sans); color:var(--structure); background:var(--canvas); }
+  .page { padding:var(--space-5); display:grid; grid-template-columns: 300px 1fr; gap:var(--space-4); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:var(--space-4); }
+  h1 { font-size:22px; line-height:1.3; font-weight:600; margin:0 0 var(--space-1); }
+  h2 { font-size:15px; line-height:1.35; font-weight:600; margin:0 0 var(--space-2); }
+  p, li, td, th { font-size:13px; line-height:1.45; }
+  p { margin:0 0 var(--space-3); color:var(--text-secondary); }
+  ul { margin:0; padding-left:18px; }
+  li { margin-bottom:2px; }
+  .refs { display:flex; gap:var(--space-2); align-items:flex-end; margin-bottom:var(--space-3); }
+  .refs img { height:150px; display:block; }
+  .refs .av { height:64px; width:64px; border-radius:var(--radius-pill); box-shadow:0 0 0 1px var(--line); background:var(--canvas); }
+  .sw { display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--space-2); margin-bottom:var(--space-3); }
+  .sw div { font-size:11px; line-height:1.3; color:var(--text-secondary); }
+  .sw i { display:block; height:28px; border-radius:var(--radius-sm); box-shadow:inset 0 0 0 1px var(--line); margin-bottom:2px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-weight:600; color:var(--text-secondary); padding:0 var(--space-2) var(--space-1) 0; border-bottom:1px solid var(--line-strong); }
+  td { padding:5px var(--space-2) 5px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-weight:700; width:24px; }
+  .pri { font-size:11px; font-weight:600; line-height:18px; padding:0 6px; border-radius:var(--radius-pill); white-space:nowrap; }
+  .p1 { background:var(--structure); color:var(--surface); }
+  .p2 { box-shadow:inset 0 0 0 1.5px var(--structure); }
+  .p3 { box-shadow:inset 0 0 0 1px var(--line-strong); color:var(--text-secondary); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); margin-top:var(--space-4); }
+  .no li::marker { content:"× "; color:var(--warm-text); }
+  .ok li::marker { content:"☐ "; }
+  code { font-size:12px; }
+  .right { display:flex; flex-direction:column; gap:var(--space-4); }
+</style></head>
+<body><div class="page">
+<div class="card">
+  <h1>Brief dla ilustratora</h1>
+  <p>Nowe pozy Wandy w stylu istniejących ilustracji. Pełny tekst: sekcja „Brief dla ilustratora”.</p>
+  <h2>Referencje</h2>
+  <div class="refs">
+    <img src="/_blob/704926c823986a903cc08024dcc1eb23" alt="">
+    <img src="/_blob/9261a20ca662d8a5f5d155d6e30b3764" alt="">
+  </div>
+  <h2>Styl</h2>
+  <ul style="margin-bottom:var(--space-3)">
+    <li>Kredka, widoczne kreskowanie, faktura papieru</li>
+    <li>Cienki ciemnośliwkowy kontur</li>
+    <li>Przezroczyste tło, bez sceny i tekstu</li>
+    <li>Siwe pasmo, broszka z ametystem, stójka, śliwkowy żakiet zawsze takie same</li>
+  </ul>
+  <h2>Paleta ilustracji</h2>
+  <div class="sw">
+    <div><i style="background:var(--ill-plum)"></i>ill-plum</div>
+    <div><i style="background:var(--ill-plum-2)"></i>ill-plum-2</div>
+    <div><i style="background:var(--ill-plum-deep)"></i>ill-plum-deep</div>
+    <div><i style="background:var(--ill-cream)"></i>ill-cream</div>
+    <div><i style="background:var(--ill-cream-2)"></i>ill-cream-2</div>
+    <div><i style="background:var(--ill-peach)"></i>ill-peach</div>
+    <div><i style="background:var(--ill-coral)"></i>ill-coral</div>
+    <div><i style="background:var(--ill-coral-2)"></i>ill-coral-2</div>
+    <div><i style="background:var(--ill-rim)"></i>ill-rim</div>
+  </div>
+  <h2>Pliki</h2>
+  <ul>
+    <li>PSD z warstwami, sRGB</li>
+    <li>Półpostać min. 3000 px, popiersie min. 2048 px</li>
+    <li>PNG z alfą: bez obwódki i <code>-naklejka</code></li>
+    <li>Kadry: awatar, głowa, popiersie 1:1, półpostać 2:3</li>
+    <li><code>wanda-05-wskazuje-prawo-polpostac.png</code></li>
+  </ul>
+</div>
+<div class="right">
+<div class="card">
+  <h2>Pozy</h2>
+  <table>
+    <tr><th>Nr</th><th>Poza</th><th>Kadr</th><th>Gdzie trafi</th><th></th></tr>
+    <tr><td>01</td><td>Arkusz postaci, 5 wyrazów twarzy</td><td>Głowa, popiersie</td><td>Wzorzec dla kolejnych póz</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>02</td><td>Awatar do małych rozmiarów</td><td>Awatar 1:1</td><td>Wątek rozmowy</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>03</td><td>Powitanie, dłoń lekko uniesiona</td><td>Półpostać</td><td>Ekran startowy, hero</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>04</td><td>Słucha, głowa przechylona</td><td>Popiersie</td><td>Pusty stan, onboarding</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>05</td><td>Wskazuje treść, w prawo i w lewo</td><td>Półpostać</td><td>Karty „Od czego zacząć”</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>06</td><td>Spokojna powaga, dłonie złożone</td><td>Popiersie</td><td>Granice, prywatność</td><td><span class="pri p1">P1</span></td></tr>
+    <tr><td>07</td><td>Z jedną kartką</td><td>Półpostać</td><td>„Co przygotować”</td><td><span class="pri p2">P2</span></td></tr>
+    <tr><td>08</td><td>Prowadzi, gest „tędy”</td><td>Półpostać</td><td>Krok po kroku</td><td><span class="pri p2">P2</span></td></tr>
+    <tr><td>09</td><td>Sprawdza w książce</td><td>Popiersie</td><td>„Skąd Wanda wie”</td><td><span class="pri p3">P3</span></td></tr>
+    <tr><td>10</td><td>Pełna postać (warunkowo)</td><td>Cała postać</td><td>Landing, druk</td><td><span class="pri p3">P3</span></td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h2>Nie rysujemy</h2>
+      <ul class="no">
+        <li>Toga, sala sądowa, biurko, młotek, stos akt, aureola</li>
+        <li>Smutek, złość, karcący palec, skrzyżowane ręce</li>
+        <li>Mrugnięcie, kciuk w górę, konfetti, serduszka</li>
+        <li>Dzieci, rodzice, inne postaci</li>
+        <li>Odbicia lustrzane jako nowa poza</li>
+        <li>Podobizna historycznej Wandy Grabińskiej</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Odbiór</h2>
+      <ul class="ok">
+        <li>Siwe pasmo po prawej stronie postaci</li>
+        <li>Broszka, kolczyki, stójka, przeszycia jak w A i B</li>
+        <li>Proporcje głowy zgodne z A i B</li>
+        <li>Kolory w palecie ill-*</li>
+        <li>Linia oczu według siatki kadrów</li>
+        <li>Awatar czytelny w 32 px</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h2>Etapy</h2>
+  <p style="margin:0">1. Szkice: arkusz postaci i pozy 02–06 · 2. Kolor P1 · 3. Pozy 07–10 · 4. Eksport i sprawdzenie w makietach. Terminy, budżet i licencję ustalamy przed startem. Otwarte decyzje: pełna postać, przerysowanie A i B, prawa, tryb bezpieczeństwa bez postaci, animacja, kto zatwierdza personę.</p>
+</div>
+</div>
+</div></body>
+</html>

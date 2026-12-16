@@ -1,0 +1,67 @@
+<!-- @dsCard group="Postać" height=340 width=960 subtitle="Kadry, w których dostarczamy postać" -->
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><title>Siatka kadrów</title>
+<style>
+  body { margin:0; font-family:var(--font-sans); color:var(--structure); background:var(--canvas); }
+  .page { padding:var(--space-5); }
+  .row { display:flex; gap:var(--space-4); align-items:flex-start; }
+  section { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:var(--space-4); }
+  h3 { font-size:16px; font-weight:600; margin:0 0 var(--space-3); }
+  h3 span { font-weight:400; font-size:13px; color:var(--text-secondary); margin-left:var(--space-1); }
+  .frames { display:flex; gap:var(--space-2); }
+  .frame { position:relative; height:140px; background:var(--canvas); box-shadow:inset 0 0 0 1px var(--line-strong); }
+  .frame img { display:block; width:100%; height:100%; object-fit:contain; }
+  .frame i { position:absolute; left:0; right:0; height:0; }
+  .target { border-top:2px dashed var(--warm); }
+  .tag { position:absolute; left:4px; bottom:4px; font-size:12px; line-height:18px; padding:0 6px; border-radius:var(--radius-pill); background:var(--surface); color:var(--structure); }
+  section p { font-size:13px; line-height:1.4; color:var(--text-secondary); margin:var(--space-3) 0 0; width:0; min-width:100%; }
+  .legend { display:flex; gap:var(--space-5); font-size:13px; color:var(--text-secondary); margin-top:var(--space-4); }
+  .legend b { display:inline-block; width:28px; vertical-align:middle; margin-right:var(--space-2); }
+  .lt { border-top:2px dashed var(--warm); }
+</style></head>
+<body><div class="page">
+<div class="row">
+<section>
+  <h3>Awatar <span>1:1 · linia oczu 50%</span></h3>
+  <div class="frames"><div class="frame" style="width:140px">
+  <img src="/_blob/53446905d7b57fe3ef3c23e18e8f57d3" alt="">
+  <i class="target" style="top:50%"></i>
+  <span class="tag">A</span>
+</div><div class="frame" style="width:140px">
+  <img src="/_blob/40c451a9cf0e5dced93e7795ed74020c" alt="">
+  <i class="target" style="top:50%"></i>
+  <span class="tag">B</span>
+</div></div>
+  <p>Głowa z włosami wypełnia ok. 80% szerokości. Kółko w UI tnie rogi.</p>
+</section>
+<section>
+  <h3>Popiersie <span>1:1 · linia oczu 45%</span></h3>
+  <div class="frames"><div class="frame" style="width:140px">
+  <img src="/_blob/d5c3f92ddee6c53d74df058e86c6260c" alt="">
+  <i class="target" style="top:45%"></i>
+  <span class="tag">A</span>
+</div><div class="frame" style="width:140px">
+  <img src="/_blob/e242f9356afa72a912449fd0ffcb7c37" alt="">
+  <i class="target" style="top:45%"></i>
+  <span class="tag">B</span>
+</div></div>
+  <p>Do linii pod broszką. Też jako kadr „głowa”.</p>
+</section>
+<section>
+  <h3>Półpostać <span>2:3 · linia oczu 22%</span></h3>
+  <div class="frames"><div class="frame" style="width:94px">
+  <img src="/_blob/704926c823986a903cc08024dcc1eb23" alt="">
+  <i class="target" style="top:22%"></i>
+  <span class="tag">A</span>
+</div><div class="frame" style="width:94px">
+  <img src="/_blob/9261a20ca662d8a5f5d155d6e30b3764" alt="">
+  <i class="target" style="top:22%"></i>
+  <span class="tag">B</span>
+</div></div>
+  <p>Do połowy ud, jak poza A. Dłonie w całości w kadrze.</p>
+</section>
+</div>
+<div class="legend"><span><b class="lt"></b>Cel: linia oczu w nowych pozach</span><span>Obecne kadry A i B mają różne linie oczu (np. awatar ok. 55% i 62%). Nowe pozy dostarczamy według celu.</span></div>
+</div></body>
+</html>

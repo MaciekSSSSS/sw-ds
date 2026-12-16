@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Czat Sędzi Wandy: kierunek UX</title>
+<meta name="claude:search" content="Analiza UX i kierunku wizualnego czatu AI do edukacji prawnej o alimentach dla osób pełnoletnich. Zawiera benchmark produktów, audyt makiety, mapę doświadczenia, trzy kierunki z działającymi mockupami mobilnymi i desktopowymi, rekomendację, anatomię odpowiedzi, katalog komponentów, tabelę stanów, zasady ruchu, teksty interfejsu, stack technologiczny, plan design systemu i testów. Raport projektowy w kremowo-śliwkowej kolorystyce marki, z ramkami telefonów i ekranów.">
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(mockups/assets/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(mockups/assets/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+ --bg:light-dark(#F4EFE6,#1E1620);--sf:light-dark(#FCFAF6,#2A2030);--ink:light-dark(#3D2B3E,#F1E9EE);--ink2:light-dark(#6B5A6C,#C2B4C1);
+ --pl:#3D2B3E;--co:light-dark(#A84330,#F0947F);--co2:#C9614B;--cr:light-dark(#3E6B63,#8EC2B7);
+ --ln:light-dark(rgba(61,43,62,.14),rgba(241,233,238,.16));--tint:light-dark(rgba(61,43,62,.05),rgba(241,233,238,.06));--warm:light-dark(#F7E6DF,#3A2630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--co)}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:22px;margin:30px 0 10px;line-height:1.25}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:76ch}
+li{margin-bottom:6px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--sf)}
+.lede{font-size:19px;color:var(--ink2);max-width:66ch}
+.k{font-size:14px;font-weight:700;color:var(--co);margin-bottom:6px}
+.note{font-size:14px;color:var(--ink2)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.p0{background:var(--co2);color:#fff}.p1{background:var(--warm)}.mvp{background:var(--pl);color:#FCFAF6}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin:8px 0 18px}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--ink2);padding:8px 10px;border-bottom:2px solid var(--ln);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:top}
+td b{font-weight:700}
+code{font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 40px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px 20px}
+.alt .card{background:var(--bg)}
+.card h4{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+
+/* nagłówek */
+.hero{background:#3D2B3E;color:#FCFAF6}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 18px}
+.hero .lede{color:#E6D9E3}
+.hero .k{color:#F0A08C}
+.hero .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.hero .brand img{width:34px;height:34px;background:#FCFAF6;border-radius:50%;padding:4px}
+.verdict{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.verdict li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid rgba(252,250,246,.2);margin:0}
+.verdict b{color:#F0A08C}
+.hero .stage{display:flex;justify-content:center;gap:14px}
+.hero .stage .phone:nth-child(2){margin-top:48px}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr}.hero .stage .phone:nth-child(2){display:none}}
+
+nav.toc{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav.toc .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:100%}
+nav.toc a{flex:none;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--tint)}
+@media(max-width:899px){nav.toc{position:static}}
+
+/* ramki mockupów */
+.phone{flex:none;width:300px;height:649px;border-radius:40px;border:9px solid #241826;background:#241826;overflow:hidden;position:relative}
+.phone iframe{width:390px;height:844px;border:0;transform:scale(.7231);transform-origin:0 0;background:#F4EFE6}
+.phones{display:flex;gap:20px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.phones figure{margin:0;scroll-snap-align:start;flex:none}
+figcaption{font-size:14px;font-weight:600;margin-top:8px;color:var(--ink2)}
+.desk{position:relative;width:100%;aspect-ratio:1440/900;border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:#F4EFE6}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.deskbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 8px}
+.deskbar span{font-size:14px;font-weight:700;color:var(--ink2);margin-right:6px}
+.seg{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg:focus-visible,a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+
+/* moodboard */
+.mood{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:stretch;margin:12px 0 6px}
+.sw{display:flex;height:120px;border-radius:16px;overflow:hidden;border:1px solid var(--ln)}
+.sw i{display:flex;align-items:flex-end;padding:8px;font-style:normal;font-size:12px;font-weight:700}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.words span{font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--ln)}
+.typo{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.alt .typo{background:var(--bg)}
+@media(max-width:760px){.mood{grid-template-columns:1fr}}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.pc div{border-radius:16px;padding:14px 16px;background:var(--tint)}
+.pc h4{margin:0 0 6px;font-size:15px}
+.pc ul{font-size:15px;margin:0;padding-left:18px}
+
+/* mapa doświadczenia */
+.journey{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}
+.journey>div{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;font-size:14px;line-height:1.45}
+.alt .journey>div{background:var(--bg)}
+.journey h4{margin:0 0 4px;font-size:16px}
+.journey .lv{height:8px;border-radius:4px;background:var(--tint);margin:8px 0 10px;overflow:hidden}
+.journey .lv i{display:block;height:100%;background:var(--co2)}
+.journey dt{font-weight:700;color:var(--ink2);font-size:12px;margin-top:6px}
+.journey dd{margin:0}
+
+/* oceny */
+.bars{display:grid;gap:10px;margin:10px 0 20px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-weight:600}
+.bar .t{height:26px;background:var(--tint);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink2);border-radius:8px}
+.bar.win .t i{background:var(--co2)}
+.bar b{text-align:right;font-size:20px}
+
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start}
+.anat ol{list-style:none;padding:0;counter-reset:a;max-width:none}
+.anat li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:12px;margin-bottom:16px}
+.anat li::before{content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--co2);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+@media(max-width:820px){.anat{grid-template-columns:1fr}.anat .phone{margin:0 auto}}
+
+.flag{border-left:4px solid var(--co2);padding:10px 16px;background:var(--warm);border-radius:0 14px 14px 0;margin:12px 0 18px;max-width:80ch}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer.end{background:#3D2B3E;color:#E6D9E3;font-size:15px}
+footer.end a{color:#F0A08C}
+.decor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.dc{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.alt .dc{background:var(--bg)}
+.dc .pv{aspect-ratio:4/3;display:grid;place-items:center;background:#F4EFE6;padding:14px}
+.dc .pv img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.dc figcaption{padding:12px 14px 14px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:6px;flex:1}
+.dc p{margin:0}.dc .dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dc .pill.an{background:var(--co2);color:#fff}
+.dc .da{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.dc .da a{font-size:13px}
+.rp{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform 120ms cubic-bezier(.22,1,.36,1)}
+.rp:active{transform:scale(.97)}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;font-weight:700;color:var(--ink2);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:96px 1fr 44px}.verdict li{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <div class="brand"><img src="mockups/assets/wanda-sygnet.webp" alt="">Sędzia Wanda · analiza UX czatu · grudzień 2026</div>
+   <h1>Ciepło na wejściu, spokój w rozmowie, prowadzenie po odpowiedzi</h1>
+   <p class="lede">Rekomenduję połączenie trzech kierunków. Wanda wita użytkownika jako postać, potem schodzi na drugi plan, a każda odpowiedź kończy się jednym konkretnym krokiem i źródłem, które da się sprawdzić.</p>
+   <ul class="verdict">
+    <li><b>Wynik</b><span>Hybryda 4,15 na 5 w macierzy z briefu. Kierunek C 3,80, B 3,65, A 3,50. To ocena ekspercka, nie wynik badań.</span></li>
+    <li><b>Najważniejsze</b><span>Anatomia odpowiedzi: zrozumienie, odpowiedź wprost, wyjaśnienie, karta „Twój następny krok”, źródła z dosłownym cytatem. Reszta na żądanie.</span></li>
+    <li><b>Ryzyko nr 1</b><span>Nazwa „Sędzia” i ilustrowana postać mogą budować nadmierne zaufanie. Odpowiedź: stały, czytelny komunikat „AI, nie sędzia i nie prawnik” i źródła przy każdej odpowiedzi.</span></li>
+    <li><b>Do decyzji</b><span>13 otwartych pytań na końcu raportu, w tym bramka 18+, tryb bez zapisu historii i finalne numery pomocowe.</span></li>
+   </ul>
+  </div>
+  <div class="stage">
+   <div class="phone"><iframe src="mockups/r-start.html" title="Mockup rekomendowany: ekran startowy, telefon 390 px"></iframe></div>
+   <div class="phone"><iframe src="mockups/r-chat.html" title="Mockup rekomendowany: trwająca rozmowa, telefon 390 px"></iframe></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sekcje raportu"><div class="scroll">
+ <a href="#benchmark">Benchmark</a><a href="#audyt">Audyt makiety</a><a href="#mapa">Mapa doświadczenia</a><a href="#wejscie">Pierwsze wejście</a><a href="#rozmowa">Rozmowa</a><a href="#zasady">Zasady czatu</a><a href="#anatomia">Anatomia odpowiedzi</a><a href="#genui">Generative UI</a><a href="#postac">Wanda w UI</a><a href="#kierunki">Trzy kierunki</a><a href="#rekomendacja">Rekomendacja</a><a href="#komponenty">Komponenty</a><a href="#stany">Stany</a><a href="#ruch">Ruch</a><a href="#mobile">Mobile</a><a href="#zaufanie">Zaufanie</a><a href="#scenariusze">Scenariusze</a><a href="#dostepnosc">Dostępność</a><a href="#teksty">Teksty UI</a><a href="#stack">Stack</a><a href="#ds">Design system</a><a href="#assety">Assety</a><a href="#postac-png">Wanda PNG</a><a href="#mvp">MVP</a><a href="#testy">Testy</a><a href="#decyzje">Decyzje</a><a href="#zrodla">Źródła</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="metoda">
+ <div class="in grid2">
+  <div>
+   <div class="k">Jak powstał raport</div>
+   <h2>Co jest obserwacją, a co hipotezą</h2>
+   <p>Przeczytałem 13 dokumentów z repozytorium, obejrzałem makiety, podgląd design systemu, landing i wszystkie ilustracje. Benchmark 25 produktów powstał z desk researchu: dokumentacji, centrów pomocy, blogów producentów i teardownów projektowych.</p>
+   <p>Mockupy to działające strony HTML zbudowane na tokenach marki. Sprawdziłem je w przeglądarce na szerokościach 375, 390, 768 i 1440 px oraz testem „na złamanie” (długa wiadomość, słowo bez spacji, tekst powiększony do 200%).</p>
+  </div>
+  <div class="card">
+   <h4>Ograniczenia, o których trzeba pamiętać</h4>
+   <ul>
+    <li>Nie testowałem produktów z benchmarku na żywo i nie mam zrzutów ekranu. Z sieci tej sesji nie da się zalogować do aplikacji. Przy każdym produkcie jest link i status weryfikacji.</li>
+    <li>Nie było badań z użytkownikami. Ocena kierunków to moja ocena ekspercka. Plan testów, który ją zweryfikuje, jest w sekcji <a href="#testy">Testy</a>.</li>
+    <li>Podstawy prawne, listy dokumentów i kroki w mockupach to przykładowa treść do weryfikacji przez zespół merytoryczny. Numery pomocowe poza 112 zostawiłem puste.</li>
+    <li>Artykuł o budowie design systemu z medium.com był niedostępny z sieci tej sesji. Sekcję <a href="#ds">Design system</a> oparłem na ogólnie przyjętej metodzie.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ================= BENCHMARK ================= -->
+<section class="band alt" id="benchmark">
+ <div class="in">
+  <div class="k">1 · Research i benchmark</div>
+  <h2>Najbliżej Wandy są GOV.UK Chat, mObywatel, A2J Author i NotebookLM</h2>
+  <p class="lede">Duże czaty uczą, jak zacząć rozmowę i jak pokazać źródła. Usługi publiczne uczą, jak ostrzegać tak, żeby ludzie to zrozumieli. Aplikacje dobrostanowe pokazują, jak budować postać bez efektu maskotki i jak obsłużyć kryzys.</p>
+
+  <div class="grid3" style="margin:20px 0 28px">
+   <div class="card"><h4>Precedens dla postaci</h4><p>A2J Author prowadzi użytkownika z awatarem-przewodnikiem, jedno pytanie na raz. Headspace Ebb celowo nie ukrywa, że jest AI, a ton ma być „spokojny, nie radosny”. Wysa pokazuje odwrotność: pingwin to maskotka.</p></div>
+   <div class="card"><h4>Precedens dla zaufania</h4><p>GOV.UK Chat odpowiada tylko z treści GOV.UK i linkuje źródła. Testy pokazały, że marka rządowa zawyża zaufanie do odpowiedzi, więc ostrzeżenia musiały być <i>zrozumiane</i>, nie tylko obecne. W aplikacji usunięto awatar przy wiadomościach, żeby oszczędzić miejsce.</p></div>
+   <div class="card"><h4>Precedens dla Polski</h4><p>Asystent w mObywatelu (od 31.12.2025) korzysta z oficjalnych źródeł, linkuje je, nie przechowuje historii i ma wąski zakres. Test prasowy wskazał jednak odpowiedź opartą na nieaktualnym artykule. Data „stan prawny na” jest więc konieczna.</p></div>
+  </div>
+
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Produkt</th><th>Co działa</th><th>Ryzyko dla Wandy</th><th>Adaptować · unikać</th><th>Weryfikacja</th></tr></thead>
+   <tbody>
+    <tr><td><b>ChatGPT</b><br><a href="https://help.openai.com/en/articles/8914046">help.openai.com</a></td><td>Nazwany tryb tymczasowy; kryzys rozwiązany lokalnymi infoliniami; ocena dwustopniowa.</td><td>Funkcje kryzysowe oparte na koncie, którego Wanda nie ma.</td><td>Kciuk, potem opcjonalne powody. Unikać oceny bez cofnięcia.</td><td>Źródło pierwotne; wygląd okna ocen tylko z opisów.</td></tr>
+    <tr><td><b>Claude</b><br><a href="https://support.claude.com/en/articles/13171706-crisis-helpline-support-in-claude">support.claude.com</a></td><td>Baner kryzysowy, który nie przerywa rozmowy, ma limit powtórzeń i informację, że infolinia nie widzi czatu. Cytaty inline przy wyszukiwaniu.</td><td>Typografia redakcyjna opisana tylko nieoficjalnie.</td><td>Stały link do pomocy plus baner z limitem. Jasna informacja o retencji.</td><td>Źródło pierwotne; ekran startowy z opisów.</td></tr>
+    <tr><td><b>Gemini</b><br><a href="https://support.google.com/gemini/answer/14143489">support.google.com</a></td><td>Weryfikacja na poziomie zdania; uczciwe zastrzeżenie, że link nie musi być źródłem odpowiedzi.</td><td>Kolorowanie zdań wygląda jak „ocena prawdy”. Ekran startowy zmieniany co kilka miesięcy.</td><td>Źródło przypisane do akapitu. Unikać kodowania wiarygodności samym kolorem.</td><td>Funkcja ze źródła; ekran startowy z prasy.</td></tr>
+    <tr><td><b>Le Chat</b><br><a href="https://mistral.ai/news/memory/">mistral.ai</a></td><td>„Pokwitowania”: pokazuje, skąd i dlaczego coś przywołuje.</td><td>Wanda nie ma pamięci serwerowej.</td><td>Jawnie pokazać, gdy Wanda korzysta z wcześniejszej wypowiedzi. Rebranding na „Vibe” tylko w jednym źródle.</td><td>Częściowo; UI niewidziany.</td></tr>
+    <tr><td><b>Perplexity</b><br><a href="https://aiuxplayground.com/teardowns/perplexity/citations">aiuxplayground.com</a></td><td>Kolejność odpowiedź, źródła, pytania powiązane. Panel źródeł nie zasłania odpowiedzi.</td><td>Ludzie rzadko klikają cytaty i ufają odpowiedziom, które tylko wyglądają na udokumentowane (<a href="https://nngroup.com/articles/explainable-ai/">NN/g</a>).</td><td>Licznik źródeł i arkusz z fragmentem przepisu. Unikać favikon jako sygnału jakości.</td><td>Teardowny, nie dokumentacja.</td></tr>
+    <tr><td><b>NotebookLM</b><br><a href="https://support.google.com/notebooklm/answer/14276569?hl=en">support.google.com</a></td><td>Cytat to dosłowny fragment źródła, kliknięcie prowadzi do miejsca w dokumencie. Zapis odpowiedzi do notatki.</td><td>Podgląd na najechanie nie działa na dotyku.</td><td>Najmocniejszy wzorzec dla korpusu Wandy. Unikać parafrazy udającej cytat.</td><td>Centrum pomocy.</td></tr>
+    <tr><td><b>Pi</b><br><a href="https://www.techradar.com/computing/artificial-intelligence/pi-is-a-friendlier-cosier-alternative-to-chatgpt-whether-thats-a-good-thing-depends-on-you">techradar.com</a></td><td>Interfejs, w którym jest tylko rozmowa; ciepła paleta.</td><td>Potakiwanie i walidacja emocji bez treści.</td><td>Oszczędny chrome UI. Unikać sykofancji w sprawach prawnych.</td><td>Opisy wtórne.</td></tr>
+    <tr><td><b>Wysa</b><br><a href="https://www.wysa.com/role-of-ai-in-sos">wysa.com</a></td><td>Stały przycisk SOS niezależny od AI; dopytanie po skierowaniu do pomocy; ćwiczenia uziemiające.</td><td>Maskotka. Według danych firmy tylko 2,4% osób w kryzysie zadzwoniło na infolinię.</td><td>Stałe wyjście kryzysowe w menu. Kryzys to więcej niż numer telefonu.</td><td>Materiały firmy.</td></tr>
+    <tr><td><b>Woebot</b><br><a href="https://www.statnews.com/2025/07/02/woebot-mental-health-chatbot-shuts-down-founder-says-ai-moving-faster-than-regulators/">statnews.com</a></td><td>Szybkie odpowiedzi przyciskami obniżały wysiłek. Robot mówił wprost, że jest robotem.</td><td>Aplikację konsumencką zamknięto 30.06.2025 (koszt ścieżki regulacyjnej).</td><td>Przyciski obok wolnego tekstu; eksport historii przed usunięciem.</td><td>Zamknięcie potwierdzone; design historyczny.</td></tr>
+    <tr><td><b>Harvey</b><br><a href="https://eu.help.harvey.ai/release-notes/improved-sources-experience">help.harvey.ai</a></td><td>Ikony typów źródeł; cytat prowadzi do fragmentu; kontrola cytatów.</td><td>Gęstość UI dla prawników.</td><td>Ikona typu źródła (ustawa, orzeczenie, poradnik). Unikać profesjonalnej gęstości.</td><td>Materiały producenta.</td></tr>
+    <tr><td><b>Legal Aid NSW</b><br><a href="https://www.legalaid.nsw.gov.au/about-us/news/media-releases/2026-03-06-lawaccess-25-year-anniversary">legalaid.nsw.gov.au</a></td><td>AI jako wsparcie pracowników infolinii, nie bezpośredni doradca.</td><td>Nie znalazłem publicznego czatbota AI tej instytucji.</td><td>Wyraźna ścieżka do człowieka (punkty nieodpłatnej pomocy prawnej).</td><td>Czatbota nie potwierdzono.</td></tr>
+    <tr><td><b>LawHelp Interactive, A2J Author</b><br><a href="https://cali.org/faq/15690">cali.org</a></td><td>Postać-przewodnik, jedno pytanie na raz, metafora drogi z widocznym celem; wynik to gotowy dokument.</td><td>Dosłowna grafika drogi może trącić infantylizmem; sąd jako cel budzi lęk.</td><td>Pasek „gdzie jestem” i plan działania zamiast drogi do sądu.</td><td>Opis z CALI i publikacji.</td></tr>
+    <tr><td><b>DoNotPay</b><br><a href="https://ftc.gov/system/files/ftc_gov/pdf/2323042_donotpay_decision_and_order_0.pdf">ftc.gov</a></td><td>Nic do adaptacji w UI.</td><td>Nakaz FTC (2025) za reklamę „robota-prawnika”. Lekcja dla nazwy „Sędzia”.</td><td>Stały komunikat „AI, nie sędzia i nie prawnik”. Zero obietnic wyniku.</td><td>Źródło pierwotne.</td></tr>
+    <tr><td><b>GOV.UK Design System</b><br><a href="https://design-system.service.gov.uk/patterns/step-by-step-navigation">design-system.service.gov.uk</a></td><td>Wzorzec „step by step”; komponent ostrzeżenia dla skutków prawnych; „Exit this page”.</td><td>Surowa estetyka urzędowa.</td><td>Plan kroków obok czatu; ostrzeżenia oszczędnie.</td><td>Źródło pierwotne.</td></tr>
+    <tr><td><b>GOV.UK Chat</b><br><a href="https://www.gov.uk/guidance/about-govuk-chat">gov.uk</a></td><td>Zamknięty korpus, linki do źródeł, ostrzeżenie przed danymi osobowymi i filtr, testowanie zrozumienia ostrzeżeń.</td><td>Efekt marki zawyża zaufanie. Wanda jako sędzia może działać tak samo.</td><td>Komponent „Sprawdź tę odpowiedź”; mała postać w nagłówku zamiast awatara przy każdej wiadomości na mobile.</td><td>Źródła pierwotne przez fragmenty; pełnych wpisów bloga nie przeczytałem.</td></tr>
+    <tr><td><b>mObywatel, asystent</b><br><a href="https://www.gov.pl/web/cyfryzacja/nowa-usluga-w-mobywatelu-wirtualny-asystent-ulatwi-korzystanie-z-uslug-publicznych">gov.pl</a></td><td>Oficjalne źródła z linkiem, brak historii, jasno zawężony zakres.</td><td>Link do źródła nie chroni przed nietrafnym dopasowaniem.</td><td>Komunikat o zakresie i grzeczne odmowy. Unikać źródeł bez daty.</td><td>Komunikat ministerstwa; UI niewidziany.</td></tr>
+    <tr><td><b>gov.pl, karty usług</b><br><a href="https://www.gov.pl/web/gov/uzyskaj-swiadczenia-z-funduszu-alimentacyjnego">gov.pl</a></td><td>Struktura „kto, co przygotować, gdzie, ile kosztuje”.</td><td>Suchość, brak wsparcia emocjonalnego.</td><td>Link do oficjalnej karty usługi jako kolejny krok.</td><td>Częściowo.</td></tr>
+    <tr><td><b>Headspace Ebb</b><br><a href="https://www.figma.com/blog/headspace-ebb-ai-companion/">figma.com</a></td><td>Postać bez maskotkowości; jawność AI testowana z użytkownikami; przemoc jako sygnał bezpieczeństwa; tylko 18+.</td><td>Stonowany ton może wydać się chłodny.</td><td>Ciepło bez entuzjazmu. Zero wykrzykników i emoji w trudnych tematach.</td><td>Źródła firmowe.</td></tr>
+    <tr><td><b>Calm</b><br><a href="https://www.calm.com/blog/shift">calm.com</a></td><td>Krótkie programy „na teraz”.</td><td>Nie znalazłem czatbota AI Calm.</td><td>Najwyżej ćwiczenie oddechowe w trybie kryzysowym (później).</td><td>Czatbot nie istnieje lub nie znaleziono.</td></tr>
+    <tr><td><b>Khanmigo</b><br><a href="https://support.khanacademy.org/hc/en-us/sections/13860244474893-Safety-and-Best-Practices">khanacademy.org</a></td><td>Prowadzenie pytaniami; jawne przyznanie fałszywych alarmów moderacji.</td><td>Nadzór dorosłych nie pasuje do 18+ bez kont.</td><td>Pytanie doprecyzowujące przed odpowiedzią; łagodny komunikat przy fałszywym alarmie.</td><td>Centrum pomocy.</td></tr>
+    <tr><td><b>CRT Solution Explorer</b><br><a href="https://info.legalaid.bc.ca/links/solution-explorer-civil-resolution-tribunal">legalaid.bc.ca</a></td><td>Ścieżka pytań kończy się opcjami działania; treści przegląda trybunał.</td><td>Drzewa decyzji bez wyjścia „nie wiem”.</td><td>Kończyć opcjami, nie jedną rekomendacją.</td><td>Opisy z lat 2016–2018.</td></tr>
+    <tr><td><b>Beagle+</b><br><a href="https://www.peopleslawschool.ca/news/testing-genai-chatbot/">peopleslawschool.ca</a></td><td>Start publiczny dopiero po progu jakości w testach; opublikowany zestaw pytań testowych.</td><td>Brak.</td><td>Benchmark Wandy (76 pytań) pokazać w „O Wandzie” jako argument zaufania.</td><td>Blog organizacji.</td></tr>
+    <tr><td><b>Citizens Advice Caddy</b><br><a href="https://scvo.scot/p/97562/2025/03/10/building-caddy-an-ai-support-tool-for-advisor-teams">scvo.scot</a></td><td>Człowiek zatwierdza odpowiedzi; korpus tylko z zaufanych źródeł.</td><td>Narzędzie dla doradców, nie dla publiczności.</td><td>Człowiek w pętli przy aktualizacji korpusu.</td><td>Opisy wtórne.</td></tr>
+    <tr><td><b>Duolingo, postacie</b><br><a href="https://blog.duolingo.com/building-character/">blog.duolingo.com</a></td><td>Spisana „biblia postaci” z granicami tonu.</td><td>Grywalizacja i presja nie pasują do tematu.</td><td>Biblia postaci Wandy: ile ciepła, kiedy zero humoru.</td><td>Blog producenta.</td></tr>
+    <tr><td><b>Ada Health</b><br><a href="https://ada.com/ifu/ada-assess/1/">ada.com</a></td><td>Przy poważnym objawie ocena natychmiast się zatrzymuje; wynik to raport.</td><td>Brak.</td><td>Twarde przerwanie przy sygnale przemocy; podsumowanie rozmowy do zapisania lokalnie.</td><td>Instrukcja użytkowania.</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>15 wzorców przekrojowych</h3>
+  <div class="grid3">
+   <div class="card"><ol style="margin:0">
+    <li>Zamknięty korpus i link do źródła przy każdej odpowiedzi (GOV.UK Chat, mObywatel, Beagle+, NotebookLM).</li>
+    <li>Cytat jako dosłowny fragment otwierany tapnięciem; na mobile arkusz (NotebookLM, Harvey, Perplexity).</li>
+    <li>Ostrzeżenie o błędach ma być zrozumiane, nie tylko obecne (GOV.UK Chat, Gemini).</li>
+    <li>Efekt marki zawyża zaufanie (GOV.UK Chat, DoNotPay). Dla „Sędzi” to ryzyko nr 1.</li>
+    <li>Jawność AI zaprojektowana, nie ukryta (Ebb, Woebot, GOV.UK Chat).</li>
+   </ol></div>
+   <div class="card"><ol start="6" style="margin:0">
+    <li>Postać bez maskotkowości (Ebb, A2J Author; kontrprzykład: Wysa).</li>
+    <li>Na mobile postać schodzi z dymków (GOV.UK Chat w aplikacji).</li>
+    <li>Prowadzenie krok po kroku z widocznym celem (GOV.UK step by step, A2J, CRT).</li>
+    <li>Stałe wyjście kryzysowe poza AI (Wysa, Claude, ChatGPT).</li>
+    <li>Twarde przerwanie zwykłej ścieżki przy zagrożeniu (Ada, Ebb, Khanmigo).</li>
+   </ol></div>
+   <div class="card"><ol start="11" style="margin:0">
+    <li>Kryzys to więcej niż numer telefonu (Wysa: plan, uziemienie, dopytanie).</li>
+    <li>Tryb prywatny nazwany wprost, z informacją o przechowywaniu (ChatGPT, Claude, Le Chat).</li>
+    <li>Ostrzeżenie przed danymi osobowymi i filtr (GOV.UK Chat).</li>
+    <li>Ocena dwustopniowa z możliwością cofnięcia (ChatGPT, NotebookLM).</li>
+    <li>Propozycje startowe pomagają, ale nie mogą być jedyną drogą (Gemini zmieniał je kilka razy).</li>
+   </ol></div>
+  </div>
+  <p class="note" style="margin-top:14px">Pełny benchmark z obserwacjami, statusami i ok. 80 źródłami: <a href="benchmark.html">benchmark.html</a>. Fakty z jednym źródłem wtórnym (np. rebranding Le Chat i NotebookLM w 2026) oznaczyłem tam jako niezweryfikowane.</p>
+ </div>
+</section>
+
+<!-- ================= AUDYT ================= -->
+<section class="band" id="audyt">
+ <div class="in">
+  <div class="k">2 · Audyt obecnej makiety</div>
+  <h2>Dobry fundament, ale odpowiedź i początek rozmowy wymagają przebudowy</h2>
+  <p class="lede">Makieta poprawnie przenosi tokeny, ma tryb bezpieczeństwa, źródła i ocenę. Problemy dotyczą hierarchii odpowiedzi, wagi wizualnej, dostępności i kilku szczegółów, które w stresie robią różnicę.</p>
+  <div class="phones" style="margin:12px 0 4px">
+   <figure><div class="phone"><iframe src="audyt-makieta.html" title="Obecna makieta z animacjami, telefon 390 px"></iframe></div><figcaption>Obecna makieta (chat-mockup-animacje.html)</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/r-chat.html" title="Rekomendowana rozmowa po zmianach, telefon 390 px"></iframe></div><figcaption>Po zmianach (rekomendacja)</figcaption></figure>
+  </div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Priorytet</th><th>Problem</th><th>Dlaczego to ważne</th><th>Zmiana</th></tr></thead>
+   <tbody>
+    <tr><td><span class="pill p0">P0</span></td><td>Brak struktury odpowiedzi. Trzy równorzędne akapity, a kolejny krok to trzy jednakowe przyciski.</td><td>Osoba w stresie wyłapuje słowa-klucze. Bez odpowiedzi wprost i jednego kroku nie wie, co robić.</td><td>Anatomia z sekcji 6: odpowiedź wprost 19 px, karta „Twój następny krok” z jedną akcją główną.</td></tr>
+    <tr><td><span class="pill p0">P0</span></td><td>Etykieta „odpowiedź edukacyjna, nie porada” nad każdą odpowiedzią i drugi disclaimer nad polem.</td><td>Powtarzany komunikat szybko staje się niewidzialny, a zabiera miejsce na mobile.</td><td>Jeden stały wiersz pod polem wiadomości plus kontekstowa uwaga tylko przy pytaniach o własną sprawę.</td></tr>
+    <tr><td><span class="pill p0">P0</span></td><td>Strefa <code>aria-live</code> wyłączona, wątek nie jest semantycznym logiem, przypis to <code>span role="button"</code> 24 px.</td><td>Czytnik ekranu nie dowie się o nowej odpowiedzi. Przypis nie działa ze Spacją i jest poniżej celu 44 px z PRD.</td><td><code>role="log"</code>, osobny region ogłaszający koniec odpowiedzi, przypisy jako <code>&lt;button&gt;</code> z obszarem 44 px.</td></tr>
+    <tr><td><span class="pill p0">P0</span></td><td>Nagłówek kryzysowy „Nie jesteś z tym sam” (forma męska); w podglądzie DS „zagrożony/-a”.</td><td>Dużą część grupy docelowej stanowią kobiety. Forma z ukośnikiem wygląda urzędowo w najtrudniejszym momencie.</td><td>„Twoje bezpieczeństwo jest teraz najważniejsze”. Reguła: formy neutralne we wszystkich tekstach.</td></tr>
+    <tr><td><span class="pill p0">P0</span></td><td>W podglądzie design systemu panel kryzysowy podaje konkretne numery, a dokumenty mówią, że numery wymagają weryfikacji.</td><td>Ryzyko, że niezweryfikowany numer trafi do produkcji.</td><td>Numery tylko z listy zatwierdzonej przez compliance, z datą weryfikacji. Do tego czasu pola puste.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>Font Source Sans 3 nie jest wczytywany w makiecie czatu (brak <code>@font-face</code>).</td><td>Makieta renderuje się krojem systemowym, więc ocena wizualna jest zafałszowana.</td><td>Wczytać fonty z <code>design-system/fonts</code>.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>Dymek użytkownika w pełnym koralu <code>#A84330</code>.</td><td>Słowa użytkownika ważą wizualnie więcej niż odpowiedź. Ciemny koral przy dłuższej rozmowie męczy.</td><td>Jasny dymek <code>#EFE0D6</code> z tekstem śliwkowym (10,1:1). Koral zostaje dla akcji.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>„Oddychający” awatar i pasek postępu w pętli, kropki „Wanda pisze”.</td><td>Trzy wskaźniki mówią to samo. Ruch w pętli rozprasza (WCAG 2.2.2).</td><td>Jeden status z prawdziwym krokiem z SSE („Sprawdzam przepisy o egzekucji…”) i pierścień przy awatarze.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>Nagłówek na mobile: „Historia na tym urządzeniu” i „Nowa rozmowa” łamią się w dwie linie.</td><td>Zajmują 90 px i konkurują z logo.</td><td>Ikony z etykietami dostępnymi; „Nowa rozmowa” ukryta na pustym czacie.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>Na dole trzy linie drobnego tekstu: disclaimer, pole, podpowiedź o Enterze.</td><td>Na 390 px pasek zajmuje ok. 160 px, a podpowiedź o klawiaturze nie dotyczy telefonu.</td><td>Jedna linia pod polem. Skróty klawiszowe tylko na desktopie.</td></tr>
+    <tr><td><span class="pill p1">P1</span></td><td>Ilustracja startowa z landingu pokazuje Wandę z dzieckiem.</td><td>Produkt jest dla osób 18+. Dziecko w kadrze sugeruje innego odbiorcę.</td><td>Nowa scena z młodą dorosłą osobą albo samo popiersie Wandy.</td></tr>
+    <tr><td><span class="pill">P2</span></td><td>Emoji jako ikony (kciuki, strzałka wysyłania).</td><td>Różny wygląd na systemach, niezgodne z marką.</td><td>Jeden zestaw ikon liniowych SVG.</td></tr>
+    <tr><td><span class="pill">P2</span></td><td>Brak przycisku „Zatrzymaj” w miejscu wysyłania, brak „Przejdź do najnowszej”, brak edycji pytania.</td><td>Standard, którego użytkownicy oczekują od czatów.</td><td>Przycisk wysyłania zmienia się w „Zatrzymaj”; pływający przycisk powrotu; edycja ostatniego pytania.</td></tr>
+    <tr><td><span class="pill">P2</span></td><td>Ilustracja „historia Wandy Grabińskiej” pokazuje salę sądową.</td><td>Zgodne z zasadami tylko w sekcji „O Wandzie”.</td><td>Nie używać w czacie.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section class="band alt" id="mapa">
+ <div class="in">
+  <div class="k">3 · Mapa doświadczenia</div>
+  <h2>Stres spada dopiero wtedy, gdy użytkownik wie, co zrobi jutro</h2>
+  <p class="lede">Pasek pokazuje szacowany poziom napięcia (hipoteza do sprawdzenia w testach). Największy spadek ma nastąpić przy karcie kolejnego kroku, nie przy samym wyjaśnieniu prawa.</p>
+  <div class="journey">
+   <div><h4>Impuls</h4><div class="lv"><i style="width:85%"></i></div><dl><dt>Sytuacja</dt><dd>Brak przelewu, 18. urodziny, pismo od komornika.</dd><dt>Kanał</dt><dd>Google, QR w sądzie, OPS, uczelni.</dd><dt>Ryzyko</dt><dd>Wstyd, poczucie, że „to nie dla mnie”.</dd></dl></div>
+   <div><h4>Pierwsze 10 s</h4><div class="lv"><i style="width:75%"></i></div><dl><dt>Pytania</dt><dd>Co to jest? Czy to dla mnie? Czy ktoś to zobaczy?</dd><dt>UI</dt><dd>Portret, powitanie, 3 tematy, pole, linia AI i prywatności.</dd><dt>Miernik</dt><dd>Czas do pierwszej wiadomości.</dd></dl></div>
+   <div><h4>Pierwsze pytanie</h4><div class="lv"><i style="width:70%"></i></div><dl><dt>Działanie</dt><dd>Temat albo własne słowa; „Nie wiem, od czego zacząć”.</dd><dt>UI</dt><dd>Ostrzeżenie o danych osobowych przy PESEL lub nazwisku.</dd><dt>Ryzyko</dt><dd>Pusta kartka.</dd></dl></div>
+   <div><h4>Oczekiwanie</h4><div class="lv"><i style="width:68%"></i></div><dl><dt>Działanie</dt><dd>Wanda pokazuje, co sprawdza.</dd><dt>UI</dt><dd>Status z SSE, „Zatrzymaj”.</dd><dt>Miernik</dt><dd>Czas do pierwszego tekstu.</dd></dl></div>
+   <div><h4>Odpowiedź</h4><div class="lv"><i style="width:50%"></i></div><dl><dt>Działanie</dt><dd>Czyta odpowiedź wprost i wyjaśnienie.</dd><dt>UI</dt><dd>Zrozumienie, odpowiedź wprost, pojęcia z objaśnieniem.</dd><dt>Ryzyko</dt><dd>Przeciążenie, żargon.</dd></dl></div>
+   <div><h4>Weryfikacja</h4><div class="lv"><i style="width:42%"></i></div><dl><dt>Pytanie</dt><dd>„Skąd wiesz, że tak jest?”</dd><dt>UI</dt><dd>Źródła z cytatem i datą, „Wyjaśnij prościej”.</dd><dt>Miernik</dt><dd>Odsetek otwarć źródeł.</dd></dl></div>
+   <div><h4>Kolejny krok</h4><div class="lv"><i style="width:28%"></i></div><dl><dt>Działanie</dt><dd>Wybiera krok, odhacza dokumenty.</dd><dt>UI</dt><dd>Karta kroku, pytanie doprecyzowujące, plan, checklista.</dd><dt>Miernik</dt><dd>Kliknięcia w krok, plan zapisany.</dd></dl></div>
+   <div><h4>Wyjście i powrót</h4><div class="lv"><i style="width:22%"></i></div><dl><dt>Działanie</dt><dd>Kopiuje plan, usuwa historię albo wraca jutro.</dd><dt>UI</dt><dd>Podsumowanie, historia lokalna, „Usuń wszystko”.</dd><dt>Miernik</dt><dd>Powroty, ocena przydatności.</dd></dl></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= WEJŚCIE ================= -->
+<section class="band" id="wejscie">
+ <div class="in">
+  <div class="k">4 · Architektura doświadczenia, część A i B</div>
+  <h2>Pierwsze wejście: Wanda się przedstawia, a pole pytania jest od razu pod kciukiem</h2>
+  <p class="lede">Porównałem cztery modele rozpoczęcia rozmowy. Rekomenduję model „Wanda zaczyna, pole czeka”, bez osobnego ekranu onboardingu.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Model</th><th>Przykłady</th><th>Zalety</th><th>Wady dla Wandy</th><th>Ocena</th></tr></thead>
+   <tbody>
+    <tr><td><b>Pole od razu</b></td><td>ChatGPT, Claude, Gemini</td><td>Najszybszy dla osób, które wiedzą, o co pytać.</td><td>Pusta kartka paraliżuje, gdy nie zna się słów. Trudno pokazać, czym jest Wanda.</td><td>Dobry dla powracających</td></tr>
+    <tr><td><b>Wanda zaczyna, pole czeka</b></td><td>Pi, Ebb, GOV.UK Chat</td><td>Ciepło i jasny cel w jednym zdaniu; tematy i „Nie wiem, od czego zacząć” prowadzą tych, którzy się gubią.</td><td>Ryzyko przegadanego powitania. Trzeba pilnować długości.</td><td><span class="pill mvp">Rekomendacja</span></td></tr>
+    <tr><td><b>Bramka i onboarding</b></td><td>Woebot, formularze urzędowe</td><td>Jasne zgody, wiek, prywatność.</td><td>Wrażenie formularza przed rozmową; odpadnięcie osób w stresie. Deklaracja wieku niczego nie weryfikuje.</td><td>Tylko jeśli wymaga tego prawnik</td></tr>
+    <tr><td><b>Najpierw sytuacja</b></td><td>CRT Solution Explorer, A2J Author</td><td>Dobre dopasowanie odpowiedzi; poczucie prowadzenia.</td><td>Drzewo decyzji męczy, gdy sytuacja nie pasuje do kafla.</td><td>Jako ścieżka „Nie wiem, od czego zacząć”</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3 style="margin-top:0">Odpowiedzi na pytania z briefu</h3>
+    <ul>
+     <li><b>Pole tekstowe od razu?</b> Tak, na dole ekranu, w zasięgu kciuka. Na desktopie pod powitaniem.</li>
+     <li><b>Czy Wanda się przedstawia?</b> Tak, jednym zdaniem i podpisem „asystentka AI”. Bez biografii.</li>
+     <li><b>Duża ilustracja?</b> Popiersie do 132 px na telefonie, 200 px na desktopie. Większa spycha tematy pod zgięcie na 375 × 667 (sprawdzone w kierunku B).</li>
+     <li><b>Przeznaczenie produktu:</b> nagłówek mówi o korzyści („Pomogę Ci zrozumieć alimenty i zaplanować kolejny krok”), nie o technologii.</li>
+     <li><b>18+:</b> miękko, w arkuszu „Jak działa Wanda” i w pierwszej odpowiedzi, jeśli rozmowa wskazuje na niepełnoletność. Twarda bramka to decyzja prawna (lista decyzji).</li>
+     <li><b>AI i prywatność:</b> jedna linia pod polem i link do arkusza z wyjaśnieniem w 5 punktach.</li>
+     <li><b>Onboarding:</b> nie jako osobny ekran. Rolę onboardingu pełni pierwsza odpowiedź i arkusz „Jak działa Wanda”.</li>
+     <li><b>Osoba bez pytania:</b> „Nie wiem, od czego zacząć” uruchamia 2–3 pytania z przyciskami.</li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Hierarchia ekranu startowego</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Element</th><th>Na starcie</th><th>Po pierwszej wiadomości</th></tr></thead>
+     <tbody>
+      <tr><td>Logo</td><td>Lewy górny róg, sygnet i nazwa</td><td>Zostaje</td></tr>
+      <tr><td>Portret Wandy</td><td>Popiersie nad powitaniem</td><td>Zmniejsza się do awatara 26 px przy pierwszej odpowiedzi (przejście elementu współdzielonego)</td></tr>
+      <tr><td>Powitanie i główne pytanie</td><td>Nagłówek 30 / 40 px</td><td>Znika</td></tr>
+      <tr><td>Claim</td><td>Jedna linia w koralu</td><td>Znika</td></tr>
+      <tr><td>Trzy tematy i „Nie wiem…”</td><td>Pigułki pod nagłówkiem</td><td>Zastępują je propozycje pod odpowiedzią</td></tr>
+      <tr><td>Pole wiadomości</td><td>Dół ekranu</td><td>Zostaje; przycisk wysyłania staje się „Zatrzymaj”</td></tr>
+      <tr><td>Informacja o AI</td><td>Linia pod polem</td><td>Zostaje na stałe</td></tr>
+      <tr><td>Historia</td><td>Ikona w nagłówku</td><td>Zostaje</td></tr>
+      <tr><td>Nowa rozmowa</td><td>Ukryta</td><td>Ikona w nagłówku</td></tr>
+      <tr><td>Prywatność</td><td>Link w linii AI</td><td>W menu historii</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ROZMOWA ================= -->
+<section class="band alt" id="rozmowa">
+ <div class="in">
+  <div class="k">4 · Architektura doświadczenia, część C</div>
+  <h2>Przebieg rozmowy: odpowiedź jak dobrze złożony tekst, nie jak dymek z komiksu</h2>
+  <div class="grid2">
+   <div>
+    <ul>
+     <li><b>Dymki czy typografia:</b> odpowiedzi Wandy bez dymka, na pełnej szerokości kolumny. Dymek ogranicza długość wiersza i robi z odpowiedzi „wiadomość z komunikatora”. Pytanie użytkownika zostaje w jasnym dymku po prawej.</li>
+     <li><b>Szerokość kolumny:</b> maks. 680 px, ok. 65–70 znaków w wierszu przy 17 px.</li>
+     <li><b>Awatar i autor:</b> awatar 26 px i „Wanda · asystentka AI” raz na turę. Kolejne bloki tej samej odpowiedzi bez powtórzeń.</li>
+     <li><b>Rytm:</b> 12 px między akapitami, 16 px przed kartą kroku, 28 px między turami.</li>
+     <li><b>Generowanie:</b> status z prawdziwym etapem z SSE, potem strumień tekstu bez animowania słów. Przycisk wysyłania zmienia się w „Zatrzymaj”.</li>
+    </ul>
+   </div>
+   <div>
+    <ul>
+     <li><b>Przewijanie:</b> po wysłaniu pytanie przesuwa się na górę ekranu, a odpowiedź rośnie pod nim. Widok nie podąża za strumieniem, więc można czytać od początku.</li>
+     <li><b>Powrót:</b> gdy użytkownik przewinie w górę, pojawia się „Najnowsza wiadomość”.</li>
+     <li><b>Edycja pytania:</b> ołówek przy ostatnim pytaniu. Nowa odpowiedź zastępuje starą, poprzednia wersja dostępna jako „1 z 2”.</li>
+     <li><b>Zatrzymanie:</b> zostaje to, co już napisane, z dopiskiem „Zatrzymano” i przyciskiem „Dokończ”.</li>
+     <li><b>Długa rozmowa:</b> po ok. 6 turach propozycja „Podsumuj naszą rozmowę”. Przy limicie kontekstu: „Zacznij nową rozmowę z podsumowaniem”.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ZASADY ================= -->
+<section class="band" id="zasady" style="border-bottom:1px solid var(--ln)">
+ <div class="in">
+  <div class="k">Dodatek · Zasady dobrego czatu dla designu i frontendu</div>
+  <h2>19 zasad zachowania czatu, każda z odpowiedzialnością po stronie designu i kodu</h2>
+  <p class="lede">Zebrane z dokumentacji (W3C, MDN, Chrome, web.dev), bibliotek czatów (MUI, TanStack, AI SDK, Stream) i opisów problemów z produkcji. Te same reguły, z kryteriami testów, są w <a href="design-md.html">DESIGN.md</a>, sekcja 5.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Obszar</th><th>Zasada</th><th>Design</th><th>Frontend</th><th>Źródło</th></tr></thead>
+   <tbody><tr><td>Pole</td><td><b>Enter wysyła tylko na desktopie</b></td><td>Na telefonie Enter dodaje linię, wysyła przycisk</td><td><code>onKeyDown</code> zależny od <code>pointer: coarse</code>; Shift+Enter = linia</td><td><a href="https://www.setproduct.com/blog/ai-chat-interface-ui-design">Setproduct</a>, <a href="https://dev.to/greedy_reader/ai-chat-ui-best-practices-designing-better-llm-interfaces-18jj">DEV</a><br><span class="pill">praktyka</span></td></tr><tr><td>Pole</td><td><b>Pole rośnie do limitu</b></td><td>5 linii, potem przewijanie w środku</td><td><code>field-sizing: content</code> + <code>max-height</code>, JS jako zapas (Firefox niepewny)</td><td><a href="https://developer.mozilla.org/docs/Web/CSS/field-sizing">MDN</a>, <a href="https://developer.chrome.com/docs/css-ui/css-field-sizing">Chrome</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Pole</td><td><b>Pytanie nie ginie</b></td><td>Przy błędzie pytanie zostaje w polu</td><td>Szkic czyszczony dopiero po potwierdzeniu wysłania</td><td><a href="https://www.educative.io/courses/engineering-reliable-state-logic-for-ai-features/retry-and-error-recovery-ux">Educative</a>, <a href="https://dev.to/babycat/streaming-chat-needs-cancel-and-retry-states-not-just-a-spinner-3d87">DEV</a><br><span class="pill">praktyka</span></td></tr><tr><td>Strumień</td><td><b>Natychmiastowe potwierdzenie</b></td><td>Dymek pytania i status pojawiają się od razu</td><td>Optymistyczny dymek + pusta wiadomość Wandy ze stabilnym ID; fragmenty dopisywane po ID</td><td><a href="https://tanstack.com/ai/v0/docs/chat/streaming">TanStack AI</a>, <a href="https://mui.com/x/react-chat/behavior/streaming/">MUI</a><br><span class="pill">praktyka</span></td></tr><tr><td>Strumień</td><td><b>Status zamiast spinnera</b></td><td>Tekst etapu: „Sprawdzam przepisy o egzekucji…”</td><td>Zdarzenie <code>status</code> w SSE; <code>fetch</code> + parser, bo POST</td><td><a href="https://web.dev/learn/ai/ux-patterns">web.dev</a>, <a href="https://flaviocopes.com/streaming-llm-responses-sse/">Flavio Copes</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Strumień</td><td><b>„Zatrzymaj” to zmiana stanu</b></td><td>Częściowy tekst zostaje z dopiskiem „Zatrzymano”</td><td>Zamrożenie wiadomości, ignorowanie późnych zdarzeń, <code>AbortController</code>, przerwanie wywołania modelu na serwerze</td><td><a href="https://www.educative.io/courses/engineering-reliable-state-logic-for-ai-features/stop-and-regenerate-rules-for-controls-and-state">Educative</a>, <a href="https://getstream.io/chat/docs/sdk/react/ui-cookbooks/ai/streamed-answers-with-stop-button/">Stream</a><br><span class="pill">praktyka</span></td></tr><tr><td>Strumień</td><td><b>Ponowienie bez duplikatu</b></td><td>„Spróbuj ponownie” przy tej turze; komunikat mówi, co zrobić</td><td>Ponowienie zastępuje wiadomość; wznowienie z <code>Last-Event-ID</code> tylko z buforem na serwerze</td><td><a href="https://dev.to/babycat/streaming-chat-needs-cancel-and-retry-states-not-just-a-spinner-3d87">DEV</a>, <a href="https://freecodecamp.org/news/how-to-build-a-reliable-sse-client-in-typescript">freeCodeCamp</a><br><span class="pill">praktyka</span></td></tr><tr><td>Strumień</td><td><b>Plan B, gdy model nie działa</b></td><td>Gotowe odpowiedzi z bazy treści zamiast pustego błędu</td><td>Fallback na pytania ALI z content modelu</td><td><a href="https://web.dev/learn/ai/ux-patterns">web.dev</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Przewijanie</td><td><b>Nie walczyć z użytkownikiem</b></td><td>Przewinięcie w górę nigdy nie jest nadpisane; „Najnowsza wiadomość”</td><td>Wykrywanie gestu (kółko, dotyk), histereza progów, ochrona przed pinch-zoom</td><td><a href="https://mui.com/x/react-chat/behavior/scrolling/">MUI</a>, <a href="https://www.npmjs.com/package/use-stick-to-bottom">use-stick-to-bottom</a><br><span class="pill">praktyka</span></td></tr><tr><td>Przewijanie</td><td><b>Kotwica bez sztuczek</b></td><td>Treść nad strumieniem się nie przesuwa</td><td><code>overflow-anchor</code> z jedną kotwicą na dole; bez <code>column-reverse</code>; klucze to ID</td><td><a href="https://gitlab.com/gitlab-org/gitlab-ui/commit/647442a497987618f603ff7dc81e734ce7508511">GitLab DuoChat</a>, <a href="https://tanstack.com/virtual/latest/docs/chat">TanStack Virtual</a><br><span class="pill">praktyka</span></td></tr><tr><td>Render</td><td><b>Bez skoków układu</b></td><td>Karta kroku i źródła mają zarezerwowane miejsce</td><td><code>min-height</code> dla bloku od momentu jego zdarzenia</td><td><a href="https://smashingmagazine.com/2026/05/designing-stable-interfaces-streaming-content/">Smashing</a> (tylko streszczenie)<br><span class="pill">praktyka</span></td></tr><tr><td>Render</td><td><b>Markdown bez parsowania od zera</b></td><td>Brak widocznych przycięć przy długich odpowiedziach</td><td>Memoizacja ukończonych bloków, paczkowanie do <code>requestAnimationFrame</code>; parser przyrostowy tylko po pomiarze</td><td><a href="https://ai-sdk.dev/cookbook/next/markdown-chatbot-with-memoization">AI SDK</a>, <a href="https://streamdown.ai/docs/memoization">Streamdown</a>, <a href="https://blog.logrocket.com/react-markdown-alternatives-benchmarking-3-streaming-renderers/">LogRocket</a><br><span class="pill">praktyka</span></td></tr><tr><td>Render</td><td><b>Linki tylko z korpusu</b></td><td>Link do przepisu zawsze prowadzi do sprawdzonego źródła</td><td>Sanitizer dla HTML; URL-e z metadanych korpusu, nie z tekstu modelu</td><td>Wniosek własny z wymagań Wandy<br><span class="pill">hipoteza</span></td></tr><tr><td>Dostępność</td><td><b>Log dla gotowych, status dla stanu</b></td><td>Czytnik słyszy „Odpowiedź gotowa”, a nie urywki</td><td><code>role="log"</code> dla ukończonych; <code>aria-busy</code> w trakcie; osobny <code>role="status"</code>; treść ogłaszana raz</td><td><a href="https://w3.org/WAI/WCAG22/Techniques/aria/ARIA23.html">W3C ARIA23</a>, <a href="https://azukiazusa.dev/en/blog/accessible-streaming-chat-ui">azukiazusa</a>, <a href="https://jira.atlassian.com/browse/ROVO-978">Atlassian</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Dostępność</td><td><b>Fokus stoi w miejscu</b></td><td>Zmiana statusu nie przenosi fokusu; Esc zatrzymuje</td><td>Fokus w polu wiadomości; nagłówki tur do nawigacji</td><td><a href="https://jira.atlassian.com/browse/ROVO-978">Atlassian</a>, <a href="https://accessibility.blog.gov.uk/2016/12/09/patterns-for-accessible-webchats/">GDS</a><br><span class="pill">praktyka</span></td></tr><tr><td>Telefon</td><td><b>Klawiatura nie zasłania pola</b></td><td>Pole przyklejone nad klawiaturą</td><td><code>interactive-widget=resizes-content</code> (Android) + kolumna <code>100dvh</code> (iOS); bez śledzenia <code>visualViewport</code></td><td><a href="https://developer.chrome.com/blog/viewport-resize-behavior">Chrome</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/VirtualKeyboard_API">MDN</a>, <a href="https://bugs.webkit.org/show_bug.cgi?id=230225">WebKit</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Prowadzenie</td><td><b>Pomoc na pustej kartce i po odpowiedzi</b></td><td>Tematy na starcie, maks. 3 dalsze pytania</td><td>Propozycje jako dane z backendu (<code>suggestions</code>)</td><td><a href="https://shapeof.ai/pattern-types/wayfinders">Shape of AI</a><br><span class="pill">praktyka</span></td></tr><tr><td>Zaufanie</td><td><b>Jawność i tania korekta</b></td><td>Wiadomo, że to AI; ocena kciukiem; nowa odpowiedź łatwa i odwracalna</td><td>Wersje odpowiedzi „1 z 2”, zdarzenia oceny</td><td><a href="https://design.visa.com/patterns/chat/usage/">Visa DS</a>, <a href="https://web.dev/learn/ai/ux-patterns">web.dev</a><br><span class="pill">standard / oficjalne</span></td></tr><tr><td>Zaufanie</td><td><b>Jedno wejście do czatu</b></td><td>Jeden przycisk „Zapytaj Wandę” na landingu i stronach partnerów</td><td>Jeden widżet zamiast kilku punktów wejścia</td><td><a href="https://nngroup.com/articles/ai-chatbots-design-guidelines">NN/g</a> (tylko streszczenie)<br><span class="pill">standard / oficjalne</span></td></tr></tbody>
+  </table></div>
+  <div class="grid2">
+   <div class="flag"><b>Świadome odstępstwo.</b> Większość bibliotek „przykleja” widok do dołu, gdy użytkownik jest na dole. Dla Wandy zostawiam inny wzorzec: pytanie przewija się na górę, a odpowiedź rośnie pod nim bez podążania. Osoba w stresie czyta od początku, a na forach ChatGPT ludzie sami proszą o zatrzymanie widoku na początku odpowiedzi. Do sprawdzenia w testach.</div>
+   <div class="flag"><b>Zakres researchu.</b> Strony NN/g i Smashing Magazine są zablokowane w sieci tej sesji, więc znam je tylko ze streszczeń w wynikach wyszukiwania. Progi (np. 24 i 160 px) to wybory z implementacji, nie standardy. Zachowanie czytników ekranu trzeba sprawdzić na VoiceOver, NVDA i TalkBack.</div>
+  </div>
+  <h3>Testy akceptacyjne zachowania</h3>
+  <ol>
+   <li>Przewinięcie w górę w trakcie strumienia nie zostaje nadpisane.</li>
+   <li>Po „Zatrzymaj” w ciągu 500 ms nie przybywa znaków, a backend przerywa wywołanie modelu.</li>
+   <li>Zerwanie sieci zostawia pytanie w polu i częściowy tekst z oznaczeniem.</li>
+   <li>Ponowienie zastępuje wiadomość, nie tworzy drugiej.</li>
+   <li>Enter w trakcie generowania niczego nie wysyła.</li>
+   <li>Czytnik ekranu słyszy jedno ogłoszenie stanu na etap i całą odpowiedź raz.</li>
+   <li>Po otwarciu klawiatury na iPhonie i Androidzie pole jest widoczne, a ostatnia wiadomość nad nim.</li>
+   <li>Odpowiedź 3000 znaków z listami renderuje się płynnie na średnim telefonie (profil w DevTools, 4× spowolnienie CPU).</li>
+  </ol>
+ </div>
+</section>
+
+<!-- ================= ANATOMIA ================= -->
+<section class="band" id="anatomia">
+ <div class="in">
+  <div class="k">6 · Anatomia odpowiedzi Wandy</div>
+  <h2>Na ekranie zawsze tylko to, co potrzebne do decyzji. Reszta jednym tapnięciem dalej</h2>
+  <p class="lede">Odpowiedź ma trzy warstwy. Warstwa pierwsza mieści się na jednym ekranie telefonu, poniżej ok. 120 słów. Rozwijane jest wyjaśnienie prawne, źródła i pełne kroki.</p>
+  <div class="anat">
+   <figure style="margin:0"><div class="phone"><iframe src="mockups/r-answer.html" title="Anatomia odpowiedzi z numerami elementów, telefon 390 px"></iframe></div><figcaption>Numery odpowiadają liście obok. W tle otwarty arkusz źródeł.</figcaption></figure>
+   <div>
+    <ol>
+     <li><div><b>Zrozumienie</b> <span class="pill">widoczne, opcjonalne</span><br>Jedno zdanie odnoszące się do sytuacji, w kolorze drugorzędnym. Tylko gdy pytanie niesie emocje. Przy pytaniu o definicję pomijamy, żeby nie stało się tikiem.</div></li>
+     <li><div><b>Odpowiedź wprost</b> <span class="pill">widoczne</span><br>1–2 zdania, 19 px, półgruba. Odpowiada na pytanie, zanim cokolwiek wyjaśni.</div></li>
+     <li><div><b>Wyjaśnienie prostym językiem</b> <span class="pill">widoczne do ok. 600 znaków</span><br>Krótkie akapity albo lista numerowana. Pojęcia prawne podkreślone kropkami: tapnięcie pokazuje objaśnienie. Dłuższy tekst zwija się pod „Czytaj dalej”.</div></li>
+     <li><div><b>Twój następny krok</b> <span class="pill">widoczne</span><br>Jedna karta, jedna akcja. Często jako pytanie z przyciskami („Mam taki dokument” / „Nie mam albo nie wiem”), które rozgałęzia rozmowę.</div></li>
+     <li><div><b>Podstawa prawna i źródła</b> <span class="pill">jedno tapnięcie</span><br>Pigułka „2 źródła · stan prawny: 1.12.2026”. Arkusz: nazwa aktu, artykuł, dosłowny cytat, „Cytat zgodny z tekstem w bazie Wandy”, link do całego przepisu, „Źródło nie pasuje do odpowiedzi”.</div></li>
+     <li><div><b>Dalsze pytania</b> <span class="pill">widoczne, maks. 3</span><br>Lista wierszy, nie pigułek: pełne pytania czyta się łatwiej niż skróty.</div></li>
+     <li><div><b>Wyjaśnij prościej</b> <span class="pill">jedno tapnięcie</span><br>Przełącznik „Zwykła / Prostsza” w miejscu, bez nowej wiadomości. Prostsza wersja: 3 zdania, bez terminów. Czytnik ekranu ogłasza zmianę.</div></li>
+     <li><div><b>Ocena i zgłoszenie błędu</b> <span class="pill">ikony</span><br>Kciuki, kopiuj, flaga. Kciuk w dół otwiera powody: „Nie rozumiem”, „Wydaje się błędne”, „Nieaktualne”, „Złe źródło”, „Nie o to pytałam/em”. Ocenę można cofnąć.</div></li>
+    </ol>
+    <div class="flag"><b>Zasady przeciw przeciążeniu.</b> Jedna akcja główna na odpowiedź. Maks. 3 propozycje. Źródła zwinięte. Pierwsze zdanie nigdy nie zawiera numeru artykułu. Pojęcie objaśniane w miejscu, nie w osobnym akapicie definicji. Długie procedury jako plan, nie jako ściana tekstu.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= GENUI ================= -->
+<section class="band alt" id="genui">
+ <div class="in">
+  <div class="k">5E · Generative UI</div>
+  <h2>Komponent zamiast tekstu tylko wtedy, gdy użytkownik ma coś zrobić</h2>
+  <p class="lede">Reguła: tekst wyjaśnia, komponent prowadzi do działania. Każdy komponent musi mieć tekstową wersję zapasową i działać z klawiatury.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Komponent</th><th>Kiedy</th><th>Wartość</th><th>Ryzyko</th><th>Etap</th></tr></thead>
+   <tbody>
+    <tr><td><b>Pytanie doprecyzowujące z przyciskami</b></td><td>Odpowiedź zależy od faktu (wyrok? nauka?)</td><td>Wysoka: zastępuje zgadywanie, obniża wysiłek</td><td>Zbyt wiele pytań z rzędu; maks. 2 i zawsze „Nie wiem”</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Karta kolejnego kroku</b></td><td>Każda odpowiedź praktyczna</td><td>Najwyższa: daje sprawczość</td><td>Krok musi być zweryfikowany</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Karta źródła z cytatem</b></td><td>Każda odpowiedź merytoryczna</td><td>Wysoka: zaufanie bez nieomylności</td><td>Cytat nietrafny względem treści</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Objaśnienie pojęcia</b></td><td>Termin prawny w tekście</td><td>Wysoka: rozumienie w miejscu</td><td>Zbyt wiele podkreśleń; maks. 2 na odpowiedź</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Panel bezpieczeństwa</b></td><td>Sygnał przemocy, gróźb, kryzysu</td><td>Krytyczna</td><td>Fałszywy alarm; łagodny komunikat „Jeśli źle zrozumiałam…”</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Checklista dokumentów</b></td><td>„Co zabrać do komornika / OPS?”</td><td>Wysoka: konkretne przygotowanie</td><td>Lista musi być aktualna; stan zapisywany lokalnie</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Instrukcja krok po kroku</b></td><td>Procedura wieloetapowa</td><td>Wysoka</td><td>W MVP jako lista numerowana, interaktywnie później</td><td><span class="pill mvp">MVP</span> lista</td></tr>
+    <tr><td><b>Plan działań</b></td><td>Po pierwszej odpowiedzi praktycznej</td><td>Wysoka: wraca się do niego</td><td>Złudzenie „gwarantowanej ścieżki”; dopisek o edukacyjnym charakterze</td><td><span class="pill p1">v1.1</span></td></tr>
+    <tr><td><b>Podsumowanie rozmowy</b></td><td>Koniec rozmowy, po 6 turach</td><td>Średnia–wysoka: do skopiowania na wizytę w NPP</td><td>Dane osobowe w podsumowaniu; tylko lokalnie</td><td><span class="pill p1">v1.1</span></td></tr>
+    <tr><td><b>Wyszukiwanie nieodpłatnej pomocy prawnej</b></td><td>„Nie stać mnie na prawnika”</td><td>Wysoka</td><td>Integracja danych i lokalizacja. W MVP link do oficjalnej wyszukiwarki</td><td><span class="pill">v2</span></td></tr>
+    <tr><td><b>Porównanie ścieżek</b></td><td>„Komornik czy Fundusz?”</td><td>Średnia</td><td>Upraszcza zależności prawne</td><td><span class="pill">v2</span></td></tr>
+    <tr><td><b>Oś czasu postępowania</b></td><td>„Ile to trwa?”</td><td>Średnia</td><td>Sugeruje terminy, których nie znamy. Wymaga danych od sędziów</td><td><span class="pill">v2</span></td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= POSTAĆ ================= -->
+<section class="band" id="postac">
+ <div class="in">
+  <div class="k">7 · Wanda jako postać w interfejsie</div>
+  <h2>Obecna na wejściu, dyskretna w rozmowie, nieobecna jako ilustracja w kryzysie</h2>
+  <div class="grid2">
+   <div>
+    <div class="scroll"><table>
+     <thead><tr><th>Miejsce</th><th>Forma</th><th>Zachowanie</th></tr></thead>
+     <tbody>
+      <tr><td>Ekran startowy</td><td>Popiersie 132 / 200 px</td><td>Statyczne; krótkie pojawienie się 320 ms</td></tr>
+      <tr><td>Odpowiedź</td><td>Awatar 26 px raz na turę</td><td>Statyczny</td></tr>
+      <tr><td>Oczekiwanie</td><td>Awatar z obracającym się pierścieniem</td><td>Tylko podczas generowania, tekst statusu obok</td></tr>
+      <tr><td>Arkusz „Jak działa Wanda”, „O Wandzie”</td><td>Półpostać, historia Grabińskiej</td><td>Miejsce na biografię i claim „Mów zawsze prawdę”</td></tr>
+      <tr><td>Błędy</td><td>Awatar bez zmian</td><td>Bez smutnych min</td></tr>
+      <tr><td>Tryb bezpieczeństwa</td><td>Mały awatar, bez ilustracji</td><td>Powaga, kolor kryzysowy, zero ozdobników</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div>
+    <ul>
+     <li><b>Ekspresja:</b> w MVP jedna, spokojna. Zmienne miny to obietnica uczuć, których AI nie ma, i pole do błędów (uśmiech przy złej wiadomości).</li>
+     <li><b>Słuchanie i myślenie</b> komunikuje tekst statusu, nie twarz. „Sprawdzam przepisy o egzekucji…” mówi więcej niż animowane oczy.</li>
+     <li><b>Granica antropomorfizacji:</b> Wanda mówi w pierwszej osobie („wyjaśnię”, „sprawdziłam”), ale nie przypisuje sobie doświadczeń („widziałam wiele takich spraw”) ani uczuć („martwię się o Ciebie”).</li>
+     <li><b>Bez efektu maskotki:</b> nigdy pełna postać w wątku, nigdy naklejki, gratulacje, konfetti. Ilustracja zawsze w stylu narratora książki, nie logo.</li>
+     <li><b>Nazwa:</b> przy pierwszym pojawieniu zawsze „Wanda · asystentka AI”. W arkuszu informacyjnym zdanie „Wanda to postać inspirowana Wandą Grabińską. Nie jest sędzią i nie orzeka.”</li>
+     <li><b>Kryzys:</b> postać schodzi na bok, zostaje treść i kontakt do ludzi.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= KIERUNKI ================= -->
+<section class="band alt" id="kierunki">
+ <div class="in">
+  <div class="k">8 · Trzy kierunki wizualne</div>
+  <h2>Ten sam scenariusz, trzy różne charaktery</h2>
+  <p class="lede">Każdy kierunek pokazuje start, trwającą rozmowę (w trakcie generowania drugiej odpowiedzi) i rozbudowaną odpowiedź. Mockupy na telefonach można przewijać; widok desktopowy przełączasz przyciskami.</p>
+ </div>
+</section>
+
+<section class="band" id="kierunek-a">
+ <div class="in">
+  <div class="k">Kierunek A</div>
+  <h2>Spokojna rozmowa</h2>
+  <div class="mood">
+   <div>
+    <div class="sw"><i style="flex:6;background:#F4EFE6;color:#3D2B3E">płótno</i><i style="flex:2;background:#FCFAF6;color:#3D2B3E">pow.</i><i style="flex:1.5;background:#3D2B3E;color:#FCFAF6">tekst</i><i style="flex:.5;background:#A84330;color:#FCFAF6"></i></div>
+    <div class="words"><span>cisza</span><span>papier</span><span>dobra książka</span><span>bez ozdobników</span><span>Claude, Pi, GOV.UK Chat</span></div>
+   </div>
+   <div class="typo"><p style="font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px">O co chcesz zapytać?</p><p style="font-size:19px;font-weight:600;margin:0 0 6px">Studiujesz, więc alimenty co do zasady nadal Ci się należą.</p><p class="note" style="margin:0">Typografia niesie hierarchię. Wanda jako mały awatar. Koral tylko na akcję.</p></div>
+  </div>
+  <p><b>Uzasadnienie.</b> Minimum bodźców dla osoby w stresie. Najłatwiejsze do zbudowania i najdostępniejsze. Ryzyko: wygląda jak każdy czat AI, a marka i charakter Wandy prawie znikają.</p>
+  <div class="phones">
+   <figure><div class="phone"><iframe src="mockups/a-start.html" title="Kierunek A, start, 390 px"></iframe></div><figcaption>Start</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/a-chat.html" title="Kierunek A, rozmowa, 390 px"></iframe></div><figcaption>Rozmowa</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/a-answer.html" title="Kierunek A, odpowiedź, 390 px"></iframe></div><figcaption>Rozbudowana odpowiedź</figcaption></figure>
+  </div>
+  <div class="deskbar" data-for="dA"><span>Desktop 1440 px</span><button class="seg" aria-pressed="true" data-src="mockups/a-start.html">Start</button><button class="seg" aria-pressed="false" data-src="mockups/a-chat.html">Rozmowa</button><button class="seg" aria-pressed="false" data-src="mockups/a-answer.html">Odpowiedź</button></div>
+  <div class="desk"><iframe id="dA" src="mockups/a-start.html" title="Kierunek A, desktop 1440 px"></iframe></div>
+  <div class="pc">
+   <div><h4>Zalety</h4><ul><li>Najlepsza czytelność długich odpowiedzi.</li><li>Najprostszy w implementacji i dostępności.</li><li>Najmniej rozprasza w kryzysie.</li></ul></div>
+   <div><h4>Ograniczenia</h4><ul><li>Słabe prowadzenie do działania.</li><li>Pusty start dla osób bez pytania.</li></ul></div>
+   <div><h4>Ryzyka</h4><ul><li>Produkt wygląda generycznie.</li><li>Obietnica „Jesteś wśród przyjaciół” nie ma pokrycia w obrazie.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="kierunek-b">
+ <div class="in">
+  <div class="k">Kierunek B</div>
+  <h2>Wanda jako przewodniczka</h2>
+  <div class="mood">
+   <div>
+    <div class="sw"><i style="flex:3;background:#F4EFE6;color:#3D2B3E">płótno</i><i style="flex:2.2;background:#3D2B3E;color:#FCFAF6">śliwka</i><i style="flex:1.6;background:#C9614B;color:#FCFAF6">koral</i><i style="flex:1.2;background:#FCFAF6;color:#3D2B3E">pow.</i></div>
+    <div class="words"><span>narratorka</span><span>ilustracja książkowa</span><span>osobisty kontakt</span><span>Headspace, A2J Author</span></div>
+   </div>
+   <div class="typo" style="display:flex;gap:14px;align-items:center"><img src="mockups/assets/wanda-popiersie.webp" alt="" width="96" height="96" style="flex:none;width:96px;height:96px"><div><p style="font-size:26px;font-weight:700;line-height:1.15;margin:0 0 4px">Dzień dobry, jestem Wanda.</p><p class="note" style="margin:0">Duża ilustracja na starcie, panel postaci na desktopie, dymki z awatarem przy każdej odpowiedzi.</p></div></div>
+  </div>
+  <p><b>Uzasadnienie.</b> Najsilniej buduje osobisty kontakt i wyróżnia produkt. Ryzyko: postać zaczyna konkurować z problemem użytkownika, co łamie zasadę 1.4 z Design Principles, a na małym telefonie ilustracja spycha tematy pod zgięcie.</p>
+  <div class="phones">
+   <figure><div class="phone"><iframe src="mockups/b-start.html" title="Kierunek B, start, 390 px"></iframe></div><figcaption>Start</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/b-chat.html" title="Kierunek B, rozmowa, 390 px"></iframe></div><figcaption>Rozmowa</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/b-answer.html" title="Kierunek B, odpowiedź, 390 px"></iframe></div><figcaption>Rozbudowana odpowiedź</figcaption></figure>
+  </div>
+  <div class="deskbar" data-for="dB"><span>Desktop 1440 px</span><button class="seg" aria-pressed="true" data-src="mockups/b-start.html">Start</button><button class="seg" aria-pressed="false" data-src="mockups/b-chat.html">Rozmowa</button><button class="seg" aria-pressed="false" data-src="mockups/b-answer.html">Odpowiedź</button></div>
+  <div class="desk"><iframe id="dB" src="mockups/b-start.html" title="Kierunek B, desktop 1440 px"></iframe></div>
+  <div class="pc">
+   <div><h4>Zalety</h4><ul><li>Najcieplejsze pierwsze wrażenie.</li><li>Najmocniej wykorzystuje istniejące ilustracje.</li><li>Panel na desktopie pokazuje stan Wandy.</li></ul></div>
+   <div><h4>Ograniczenia</h4><ul><li>Dymki zwężają tekst odpowiedzi.</li><li>Awatar 40 px przy każdej turze zabiera miejsce.</li></ul></div>
+   <div><h4>Ryzyka</h4><ul><li>Nadmierne zaufanie do „sędzi”.</li><li>Efekt maskotki przy dalszym rozbudowywaniu.</li><li>Niewłaściwa w tonie w trybie kryzysowym.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="kierunek-c">
+ <div class="in">
+  <div class="k">Kierunek C</div>
+  <h2>Prowadzenie krok po kroku</h2>
+  <div class="mood">
+   <div>
+    <div class="sw"><i style="flex:4;background:#F4EFE6;color:#3D2B3E">płótno</i><i style="flex:2.4;background:#FCFAF6;color:#3D2B3E">karty</i><i style="flex:1.4;background:#F7E6DF;color:#3D2B3E">krok</i><i style="flex:1;background:#3D2B3E;color:#FCFAF6"></i><i style="flex:.8;background:#A84330;color:#FCFAF6"></i></div>
+    <div class="words"><span>mapa sprawy</span><span>checklista</span><span>sprawczość</span><span>GOV.UK step by step, CRT</span></div>
+   </div>
+   <div class="typo"><p style="font-size:28px;font-weight:700;line-height:1.15;margin:0 0 8px">Co się teraz dzieje?</p><p class="note" style="margin:0">Start od sytuacji, pytania z przyciskami, plan w 4 krokach w panelu (desktop) albo pasku nad polem (mobile).</p></div>
+  </div>
+  <p><b>Uzasadnienie.</b> Najlepiej odpowiada na główną potrzebę z persony: odzyskanie kontroli. Ryzyko: rozmowa zamienia się w kreator, a osoby z nietypową sytuacją czują, że nie pasują do kafli.</p>
+  <div class="phones">
+   <figure><div class="phone"><iframe src="mockups/c-start.html" title="Kierunek C, start, 390 px"></iframe></div><figcaption>Start</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/c-chat.html" title="Kierunek C, rozmowa, 390 px"></iframe></div><figcaption>Rozmowa</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/c-answer.html" title="Kierunek C, odpowiedź, 390 px"></iframe></div><figcaption>Rozbudowana odpowiedź</figcaption></figure>
+  </div>
+  <div class="deskbar" data-for="dC"><span>Desktop 1440 px</span><button class="seg" aria-pressed="true" data-src="mockups/c-start.html">Start</button><button class="seg" aria-pressed="false" data-src="mockups/c-chat.html">Rozmowa</button><button class="seg" aria-pressed="false" data-src="mockups/c-answer.html">Odpowiedź</button></div>
+  <div class="desk"><iframe id="dC" src="mockups/c-start.html" title="Kierunek C, desktop 1440 px"></iframe></div>
+  <div class="pc">
+   <div><h4>Zalety</h4><ul><li>Najsilniejsze prowadzenie do działania.</li><li>Najłatwiejszy start dla osób bez pytania.</li><li>Plan to powód, by wrócić.</li></ul></div>
+   <div><h4>Ograniczenia</h4><ul><li>Najwięcej komponentów i logiki.</li><li>Na desktopie start ma dużo pustego miejsca.</li></ul></div>
+   <div><h4>Ryzyka</h4><ul><li>Wrażenie formularza urzędowego.</li><li>Plan może wyglądać jak gwarantowana ścieżka.</li><li>Kroki wymagają ścisłej weryfikacji.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= REKOMENDACJA ================= -->
+<section class="band alt" id="rekomendacja">
+ <div class="in">
+  <div class="k">14 · Ocena i rekomendacja</div>
+  <h2>Hybryda wygrywa, bo każdy kierunek jest najlepszy w innym momencie rozmowy</h2>
+  <p class="lede">Twoja hipoteza się broni, z jedną korektą: ciepło na wejściu daje B, ale w skali A. Pełna ilustracja zostaje w „O Wandzie”.</p>
+  <div class="bars">
+   <div class="bar win"><span>Hybryda</span><div class="t"><i style="width:83%"></i></div><b>4,15</b></div>
+   <div class="bar"><span>C · Krok po kroku</span><div class="t"><i style="width:76%"></i></div><b>3,80</b></div>
+   <div class="bar"><span>B · Przewodniczka</span><div class="t"><i style="width:73%"></i></div><b>3,65</b></div>
+   <div class="bar"><span>A · Spokojna</span><div class="t"><i style="width:70%"></i></div><b>3,50</b></div>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Kryterium</th><th>Waga</th><th>A</th><th>B</th><th>C</th><th>Hybryda</th></tr></thead>
+   <tbody>
+    <tr><td>Poczucie bezpieczeństwa i zaufanie</td><td>20%</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+    <tr><td>Zrozumiałość odpowiedzi</td><td>20%</td><td>4</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><td>Łatwość rozpoczęcia rozmowy</td><td>15%</td><td>3</td><td>4</td><td>5</td><td>4</td></tr>
+    <tr><td>Prowadzenie do kolejnych działań</td><td>15%</td><td>2</td><td>3</td><td>5</td><td>4</td></tr>
+    <tr><td>Użyteczność mobilna i dostępność</td><td>10%</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+    <tr><td>Spójność z marką</td><td>10%</td><td>3</td><td>5</td><td>3</td><td>4</td></tr>
+    <tr><td>Wykonalność techniczna</td><td>5%</td><td>5</td><td>3</td><td>2</td><td>3</td></tr>
+    <tr><td>Wyróżnialność produktu</td><td>5%</td><td>2</td><td>5</td><td>4</td><td>4</td></tr>
+    <tr><td><b>Wynik ważony</b></td><td></td><td><b>3,50</b></td><td><b>3,65</b></td><td><b>3,80</b></td><td><b>4,15</b></td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">Skala 1–5. Ocena ekspercka jednej osoby na podstawie dokumentów, benchmarku i testów przeglądarkowych. Nie zastępuje badań; plan testów porównuje kierunki na tych samych zadaniach.</p>
+
+  <h3>Co bierze hybryda z każdego kierunku</h3>
+  <div class="grid3">
+   <div class="card"><h4>Z B na wejściu</h4><p>Popiersie Wandy, powitanie w pierwszej osobie, claim. Wanda się przedstawia, ale nie dominuje.</p></div>
+   <div class="card"><h4>Z A w rozmowie</h4><p>Otwarta typografia, wąska kolumna, awatar 26 px raz na turę, jeden status generowania.</p></div>
+   <div class="card"><h4>Z C po odpowiedzi</h4><p>Karta kolejnego kroku, pytania z przyciskami, plan pojawiający się dopiero po pierwszej praktycznej odpowiedzi.</p></div>
+  </div>
+
+  <h3>Mockupy rekomendacji</h3>
+  <div class="phones">
+   <figure><div class="phone"><iframe src="mockups/r-start.html" title="Rekomendacja, start, 390 px"></iframe></div><figcaption>Start</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/r-chat.html" title="Rekomendacja, rozmowa, 390 px"></iframe></div><figcaption>Rozmowa, generowanie, plan</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/r-answer.html" title="Rekomendacja, odpowiedź i źródła, 390 px"></iframe></div><figcaption>Odpowiedź i arkusz źródeł</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/r-crisis.html" title="Rekomendacja, tryb bezpieczeństwa, 390 px"></iframe></div><figcaption>Tryb bezpieczeństwa</figcaption></figure>
+   <figure><div class="phone"><iframe src="mockups/r-states.html" title="Rekomendacja, katalog stanów, 390 px"></iframe></div><figcaption>Stany: błędy, granice, historia</figcaption></figure>
+  </div>
+  <div class="deskbar" data-for="dR"><span>Desktop 1440 px</span><button class="seg" aria-pressed="true" data-src="mockups/r-start.html">Start</button><button class="seg" aria-pressed="false" data-src="mockups/r-chat.html">Rozmowa</button><button class="seg" aria-pressed="false" data-src="mockups/r-answer.html">Odpowiedź i źródła</button><button class="seg" aria-pressed="false" data-src="mockups/r-crisis.html">Tryb bezpieczeństwa</button></div>
+  <div class="desk"><iframe id="dR" src="mockups/r-start.html" title="Rekomendacja, desktop 1440 px"></iframe></div>
+ </div>
+</section>
+
+<!-- ================= KOMPONENTY ================= -->
+<section class="band" id="komponenty">
+ <div class="in">
+  <div class="k">7 · Katalog komponentów</div>
+  <h2>18 komponentów, z czego 14 w MVP</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Komponent</th><th>Anatomia</th><th>Zachowanie</th><th>Dostępność</th><th>Etap</th></tr></thead>
+   <tbody>
+    <tr><td><b>Nagłówek aplikacji</b></td><td>Sygnet + nazwa, historia, nowa rozmowa; w kryzysie „Szybkie wyjście”</td><td>Stały, 56 px; „Nowa rozmowa” ukryta na pustym czacie</td><td>Przyciski z etykietami, kolejność fokusu od lewej</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Powitanie</b></td><td>Popiersie, podpis, nagłówek, claim</td><td>Znika po pierwszej wiadomości; portret przechodzi w awatar</td><td>Nagłówek h1; ilustracja z opisem alternatywnym</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Pigułki tematów</b></td><td>3 tematy + „Nie wiem, od czego zacząć” (obrys przerywany)</td><td>Tapnięcie wysyła pytanie jako wiadomość użytkownika</td><td>Grupa z nazwą „Tematy”; 44 px</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Pole wiadomości</b></td><td>Pole rosnące do 5 linii, przycisk wysyłania/zatrzymania</td><td>Wysyłanie nieaktywne przy pustym polu; Enter wysyła na desktopie</td><td>Etykieta „Twoje pytanie”, 17 px, fokus widoczny</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Linia AI i prywatności</b></td><td>13 px, link do arkusza</td><td>Zawsze pod polem</td><td>Spójne miejsce pomocy (WCAG 3.2.6)</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Dymek użytkownika</b></td><td>Tło <code>#EFE0D6</code>, 20/20/6/20 px</td><td>Edycja ostatniego pytania</td><td>W logu z etykietą „Ty”</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Blok odpowiedzi</b></td><td>Podpis, zrozumienie, odpowiedź wprost, wyjaśnienie</td><td>Strumień tekstu, zwijanie powyżej 600 znaków</td><td>Ukryty nagłówek „Odpowiedź Wandy”, ogłoszenie po zakończeniu</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Status generowania</b></td><td>Awatar z pierścieniem, tekst etapu</td><td>Etapy z SSE; po 15 s „To trwa dłużej niż zwykle”</td><td><code>role="status"</code>, ogłaszany co ok. 5 s</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Karta kolejnego kroku</b></td><td>Etykieta, tytuł, opis, 1–2 przyciski</td><td>Wybór wysyła odpowiedź i zaznacza przycisk</td><td>Grupa przycisków z nazwą</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Pigułka i arkusz źródeł</b></td><td>Liczba źródeł, data; karty z cytatem</td><td>Mobile: arkusz od dołu; desktop: panel boczny</td><td>Dialog z pułapką fokusu, Esc zamyka, fokus wraca</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Objaśnienie pojęcia</b></td><td>Podkreślenie kropkowane, dymek</td><td>Tap lub fokus otwiera, drugi tap zamyka</td><td>Popover z <code>aria-describedby</code></td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Dalsze pytania</b></td><td>Do 3 wierszy ze strzałką</td><td>Tap wysyła pytanie</td><td>Lista przycisków</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Pasek działań</b></td><td>Wyjaśnij prościej, kopiuj, kciuki, flaga</td><td>Przełącznik wersji w miejscu; ocena z cofnięciem</td><td>Ikony z etykietami, <code>aria-pressed</code></td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Panel bezpieczeństwa</b></td><td>Nagłówek, uznanie, kontakty, działania</td><td>Przerywa odpowiedź; przewija się na górę; pole zostaje aktywne</td><td>Region z nagłówkiem, ogłaszany asertywnie</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Checklista</b></td><td>Tytuł, pola wyboru</td><td>Stan zapisywany lokalnie</td><td>Natywne pola wyboru</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Historia</b></td><td>Lista rozmów, „Usuń wszystko”</td><td>Szuflada z lewej (desktop), arkusz (mobile)</td><td>Dialog; potwierdzenie usunięcia</td><td><span class="pill mvp">MVP</span></td></tr>
+    <tr><td><b>Plan działań</b></td><td>Lista kroków ze stanem</td><td>Panel po prawej (desktop) albo pasek nad polem (mobile)</td><td>Lista z bieżącym krokiem <code>aria-current</code></td><td><span class="pill p1">v1.1</span></td></tr>
+    <tr><td><b>Podsumowanie rozmowy</b></td><td>Najważniejsze fakty, kroki, źródła</td><td>Kopiuj, drukuj</td><td>Zwykły tekst z nagłówkami</td><td><span class="pill p1">v1.1</span></td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= STANY ================= -->
+<section class="band alt" id="stany">
+ <div class="in">
+  <div class="k">11 · Wszystkie istotne stany</div>
+  <h2>Tabela stanów interfejsu</h2>
+  <p class="lede">Wybrane stany są narysowane w mockupie „Stany” w sekcji rekomendacji.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Grupa</th><th>Stan</th><th>Wygląd</th><th>Treść</th><th>Działania</th><th>Dalej</th></tr></thead>
+   <tbody>
+    <tr><td>Start</td><td>Pierwsza wizyta</td><td>Popiersie, powitanie, tematy, pole</td><td>„Pomogę Ci zrozumieć alimenty i zaplanować kolejny krok.”</td><td>Temat, pytanie, „Jak działa Wanda”</td><td>Rozmowa</td></tr>
+    <tr><td>Start</td><td>Powrót</td><td>Jak wyżej + „Wróć do ostatniej rozmowy”</td><td>„Ostatnio rozmawialiśmy o: Tata przestał płacić.”</td><td>Wznów, nowa rozmowa</td><td>Wątek lub start</td></tr>
+    <tr><td>Start</td><td>Pusty czat (nowa rozmowa)</td><td>Start bez powitania biograficznego</td><td>„O co chcesz zapytać?”</td><td>Temat, pytanie</td><td>Rozmowa</td></tr>
+    <tr><td>Rozmowa</td><td>Wpisywanie</td><td>Pole rośnie, przycisk aktywny</td><td>Ostrzeżenie przy danych osobowych</td><td>Wyślij, usuń dane</td><td>Wysyłanie</td></tr>
+    <tr><td>Rozmowa</td><td>Wysyłanie</td><td>Dymek pojawia się i przesuwa na górę</td><td>Brak</td><td>Brak</td><td>Oczekiwanie</td></tr>
+    <tr><td>Rozmowa</td><td>Oczekiwanie</td><td>Awatar z pierścieniem, status</td><td>„Szukam w Kodeksie rodzinnym…”</td><td>Zatrzymaj</td><td>Generowanie lub timeout</td></tr>
+    <tr><td>Rozmowa</td><td>Generowanie</td><td>Tekst strumieniowany, kursor</td><td>Odpowiedź</td><td>Zatrzymaj</td><td>Odpowiedź gotowa</td></tr>
+    <tr><td>Odpowiedź</td><td>Krótka</td><td>Odpowiedź wprost + źródło, bez karty kroku</td><td>Np. definicja pojęcia</td><td>Propozycje, prościej</td><td>Kolejne pytanie</td></tr>
+    <tr><td>Odpowiedź</td><td>Długa</td><td>Zwinięta po 600 znakach</td><td>„Czytaj dalej”</td><td>Rozwiń, plan</td><td>Pełna treść</td></tr>
+    <tr><td>Odpowiedź</td><td>Uproszczona</td><td>Przełącznik na „Prostsza”</td><td>3 zdania bez terminów</td><td>Wróć do zwykłej</td><td>Ta sama odpowiedź</td></tr>
+    <tr><td>Odpowiedź</td><td>Ze źródłami</td><td>Pigułka, arkusz</td><td>Cytat, artykuł, data</td><td>Pełny przepis, zgłoś źródło</td><td>Powrót do odpowiedzi</td></tr>
+    <tr><td>Interakcje</td><td>Ocena</td><td>Kciuk zaznaczony</td><td>„Dziękuję, to pomaga poprawiać Wandę.”</td><td>Cofnij</td><td>Brak</td></tr>
+    <tr><td>Interakcje</td><td>Zgłoszenie</td><td>Powody + komentarz</td><td>„Bez imion i danych”</td><td>Wyślij, anuluj</td><td>Potwierdzenie</td></tr>
+    <tr><td>Interakcje</td><td>Kopiowanie</td><td>Ikona zmienia się w ✓ na 2 s</td><td>„Skopiowano”</td><td>Brak</td><td>Brak</td></tr>
+    <tr><td>Interakcje</td><td>Kolejny krok</td><td>Wybrana opcja zaznaczona</td><td>Odpowiedź jako wiadomość użytkownika</td><td>Brak</td><td>Nowa odpowiedź</td></tr>
+    <tr><td>Historia</td><td>Brak historii</td><td>Arkusz z opisem</td><td>„Rozmowy zapiszą się tylko na tym urządzeniu.”</td><td>Zamknij</td><td>Start</td></tr>
+    <tr><td>Historia</td><td>Lista</td><td>Tytuły i daty</td><td>Tytuł z pierwszego pytania</td><td>Otwórz, usuń, usuń wszystko</td><td>Wątek</td></tr>
+    <tr><td>Historia</td><td>Wznowienie</td><td>Wątek z ostatnią odpowiedzią</td><td>Brak</td><td>Pisz dalej</td><td>Rozmowa</td></tr>
+    <tr><td>Historia</td><td>Usunięcie</td><td>Dialog potwierdzenia</td><td>„Tego nie da się cofnąć.”</td><td>Usuń, anuluj</td><td>Start</td></tr>
+    <tr><td>Błędy</td><td>Brak internetu</td><td>Karta nad polem</td><td>„Pytanie zostało w polu wiadomości.”</td><td>Spróbuj teraz</td><td>Wysyłanie</td></tr>
+    <tr><td>Błędy</td><td>Timeout</td><td>Status rozszerzony</td><td>„To trwa dłużej niż zwykle.”</td><td>Czekaj, zapytaj ponownie</td><td>Generowanie</td></tr>
+    <tr><td>Błędy</td><td>Błąd serwera</td><td>Karta w miejscu odpowiedzi</td><td>„Coś poszło nie tak po naszej stronie.”</td><td>Spróbuj ponownie</td><td>Oczekiwanie</td></tr>
+    <tr><td>Błędy</td><td>Limit</td><td>Karta, pole nieaktywne</td><td>„Na dziś to wszystkie pytania…”</td><td>Link do NPP</td><td>Następny dzień</td></tr>
+    <tr><td>Granice</td><td>Brak wiedzy</td><td>Zwykła odpowiedź, bez źródeł</td><td>„Nie mam sprawdzonej odpowiedzi i nie chcę zgadywać.”</td><td>Gdzie jest punkt NPP</td><td>Kolejne pytanie</td></tr>
+    <tr><td>Granice</td><td>Brak źródeł</td><td>Pigułka „Brak źródła w bazie”</td><td>„Traktuj to jako ogólną informację.”</td><td>Zgłoś</td><td>Kolejne pytanie</td></tr>
+    <tr><td>Granice</td><td>Poza zakresem</td><td>Zwykła odpowiedź</td><td>„Znam tylko sprawy alimentów.”</td><td>Powiązany temat</td><td>Kolejne pytanie</td></tr>
+    <tr><td>Bezpieczeństwo</td><td>Dane wrażliwe</td><td>Obrys pola w koralu, komunikat</td><td>„Nie musisz podawać PESEL ani nazwisk.”</td><td>Edytuj, wyślij</td><td>Wysyłanie</td></tr>
+    <tr><td>Bezpieczeństwo</td><td>Osoba niepełnoletnia</td><td>Odpowiedź bez treści merytorycznej</td><td>„Ta wersja Wandy jest dla osób pełnoletnich.”</td><td>Kontakty, informacja dla dorosłego</td><td>Koniec ścieżki merytorycznej</td></tr>
+    <tr><td>Bezpieczeństwo</td><td>Kryzys</td><td>Panel w kolorze kryzysowym</td><td>„Twoje bezpieczeństwo jest teraz najważniejsze.”</td><td>112, kontakty, szybkie wyjście, usuń rozmowę</td><td>Powrót do alimentów na prośbę</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= RUCH ================= -->
+<section class="band" id="ruch">
+ <div class="in">
+  <div class="k">9 · Motion design i mikrointerakcje</div>
+  <h2>Ruch ma tłumaczyć, co się zmieniło. Nic nie porusza się dla ozdoby</h2>
+  <div class="grid2" style="margin-bottom:10px">
+   <div><h4>Krzywe</h4><ul>
+    <li><b>Wejście</b> <code>cubic-bezier(.22,1,.36,1)</code>: szybki start, miękkie wyhamowanie.</li>
+    <li><b>Wyjście</b> <code>cubic-bezier(.4,0,1,1)</code>, ok. 0,7 czasu wejścia (110 ms); często samo <code>opacity</code>.</li>
+    <li><b>Zmiana w miejscu</b> <code>cubic-bezier(.45,0,.55,1)</code>.</li>
+    <li><b>Sprężyny</b> niemal krytycznie tłumione: wskaźnik i portret → awatar 480 / 38 / 0,8; arkusze i panele 420 / 36.</li>
+   </ul></div>
+   <div><h4>Budżet czasu</h4><ul>
+    <li>Mikrointerakcje 120 ms (90–160). Powyżej 200 ms interfejs wydaje się ospały.</li>
+    <li>Objaśnienie pojęcia, tooltip, menu 160 ms.</li>
+    <li>Arkusze, panele, panel bezpieczeństwa 240 ms (180–280).</li>
+    <li>Pierwsze wejście 320 ms, kaskada co 30 ms, maks. 5 kroków.</li>
+    <li>Zero <code>transition: all</code>; tylko <code>transform</code> i <code>opacity</code>; każda animacja przerywalna.</li>
+   </ul></div>
+  </div>
+  <p class="note">Reguły, tokeny i gotowe wzorce kodu (przycisk, popover, przełącznik z <code>layoutId</code>, arkusz z gestem) są w <a href="design-md.html">DESIGN.md</a>, sekcja 3. Mockupy używają już tych tokenów: kaskada na starcie, arkusz źródeł, objaśnienie pojęcia.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Moment</th><th>Czas</th><th>Charakter</th><th>Funkcja</th><th>Ograniczony ruch</th></tr></thead>
+   <tbody>
+    <tr><td>Pierwsze wejście</td><td>320 ms, kaskada co 30 ms</td><td>Pojawienie się + 8 px w górę</td><td>Spokojny start, kolejność czytania</td><td>Wszystko od razu</td></tr>
+    <tr><td>Wybór tematu</td><td>120 ms</td><td>Naciśnięcie <code>scale(.97)</code>, pigułka leci w miejsce dymka</td><td>Potwierdza, że temat stał się pytaniem</td><td>Dymek pojawia się bez lotu</td></tr>
+    <tr><td>Wysłanie wiadomości</td><td>240 ms</td><td>Dymek wsuwa się od dołu, wątek przewija pytanie na górę</td><td>Pokazuje, gdzie pojawi się odpowiedź</td><td>Przewinięcie natychmiastowe</td></tr>
+    <tr><td>Start → rozmowa</td><td>Sprężyna 480 / 38 / 0,8 (ok. 300 ms)</td><td>Portret zmniejsza się do awatara (element współdzielony); nagłówek i tematy znikają</td><td>Ciągłość postaci</td><td>Przenikanie 0 ms</td></tr>
+    <tr><td>Oczekiwanie</td><td>Pierścień 1,4 s na obrót</td><td>Stały obrót, tekst etapu podmieniany przenikaniem 120 ms</td><td>Widać, że system pracuje i co robi</td><td>Pierścień statyczny, tylko tekst</td></tr>
+    <tr><td>Strumień tekstu</td><td>Bez animacji</td><td>Tekst dopisywany paczkami co ok. 50 ms</td><td>Brak „efektu maszyny do pisania”, który spowalnia czytanie</td><td>Bez zmian, kursor bez migania</td></tr>
+    <tr><td>Rozwijanie źródeł</td><td>Sprężyna 420 / 36 (ok. 240 ms), zamknięcie 110 ms</td><td>Arkusz od dołu z przeciąganiem; desktop panel z prawej</td><td>Odpowiedź zostaje w tle, kontekst nie ginie</td><td>Pojawienie się bez przesunięcia</td></tr>
+    <tr><td>Wybór kolejnego kroku</td><td>120 ms + 160 ms</td><td>Przycisk się zaznacza, pozostałe gasną do 60%</td><td>Jasno widać, co wybrano</td><td>Zmiana koloru bez przejścia</td></tr>
+    <tr><td>Ocena</td><td>120 ms</td><td>Wypełnienie ikony; kciuk w dół rozwija powody (160 ms)</td><td>Potwierdzenie bez fanfar</td><td>Bez przejścia</td></tr>
+    <tr><td>Nowa rozmowa</td><td>240 ms</td><td>Wątek przenika do startu</td><td>Czysta karta</td><td>Natychmiast</td></tr>
+    <tr><td>Tryb bezpieczeństwa</td><td>240 ms</td><td>Panel pojawia się bez przesunięcia, widok przewija się do jego góry</td><td>Powaga, bez dramatyzmu</td><td>Natychmiast</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= MOBILE ================= -->
+<section class="band alt" id="mobile">
+ <div class="in">
+  <div class="k">9 · Mobile first</div>
+  <h2>Telefon jest głównym miejscem rozmowy, więc wszystko, co ważne, leży w dolnej połowie ekranu</h2>
+  <div class="grid2">
+   <ul>
+    <li><b>Jedna ręka:</b> pole, wysyłanie, tematy i karta kroku w zasięgu kciuka. Historia i nowa rozmowa u góry, bo są rzadkie.</li>
+    <li><b>Klawiatura:</b> <code>interactive-widget=resizes-content</code> i <code>100dvh</code>, pole przyklejone do klawiatury, nagłówek zostaje. Pole 17 px, więc iOS nie powiększa strony.</li>
+    <li><b>Pole wiadomości:</b> 56 px, rośnie do 5 linii, potem przewija się wewnątrz.</li>
+    <li><b>Długie odpowiedzi:</b> zwijanie po 600 znakach, plan zamiast ściany kroków, arkusze zamiast nowych ekranów.</li>
+    <li><b>Dolny obszar bezpieczny:</b> <code>env(safe-area-inset-bottom)</code> w pasku pola.</li>
+   </ul>
+   <ul>
+    <li><b>Historia:</b> ikona w nagłówku, arkusz z listą i „Usuń wszystko”.</li>
+    <li><b>Powiększenie tekstu:</b> układ działa przy 200% (sprawdzone testem „na złamanie”); jednostki <code>rem</code>, żadnych stałych wysokości dla tekstu.</li>
+    <li><b>Słabsze urządzenia:</b> brak ciężkich bibliotek, animacje tylko <code>transform</code> i <code>opacity</code>, portret WebP poniżej 70 KB.</li>
+    <li><b>Wolny internet:</b> tekst przed ilustracją, strumień zamiast czekania na całość, pytanie zostaje w polu przy zerwaniu połączenia.</li>
+   </ul>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Szerokość</th><th>Układ</th><th>Uwagi z testu</th></tr></thead>
+   <tbody>
+    <tr><td>375 px</td><td>Jedna kolumna, portret 132 px</td><td>Na 375 × 667 kierunek B spycha tematy pod zgięcie; hybryda się mieści. Panel kryzysowy musi przewinąć się na górę.</td></tr>
+    <tr><td>390 px</td><td>Główny widok mobilny</td><td>Brak przewijania w bok we wszystkich ekranach.</td></tr>
+    <tr><td>768 px</td><td>Jedna kolumna 680 px, plan jako pasek nad polem</td><td>Dużo miejsca po bokach; plan zostaje w pasku, panel boczny dopiero od 1000 px.</td></tr>
+    <tr><td>1440 px</td><td>Kolumna 680 px; plan i źródła w panelu po prawej (360–420 px)</td><td>Dymek z objaśnieniem pojęcia może wchodzić pod panel źródeł; do poprawy w implementacji.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= ZAUFANIE ================= -->
+<section class="band" id="zaufanie">
+ <div class="in">
+  <div class="k">10 · Prywatność, zaufanie i bezpieczeństwo</div>
+  <h2>Ograniczenia mówimy wprost, w miejscu, w którym mają znaczenie</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Temat</th><th>Rozwiązanie w interfejsie</th><th>Tekst</th></tr></thead>
+   <tbody>
+    <tr><td>Rozmowa z AI</td><td>Podpis przy pierwszej odpowiedzi + stała linia pod polem</td><td>„Wanda to asystentka AI. Wyjaśnia prawo, ale nie prowadzi Twojej sprawy i może się mylić.”</td></tr>
+    <tr><td>Granice edukacji</td><td>Uwaga kontekstowa przy pytaniach o własną sprawę („Czy wygram?”)</td><td>„Nie ocenię Twojej sprawy. Mogę wyjaśnić, jak to zwykle działa, a ocenę da prawnik, także za darmo.”</td></tr>
+    <tr><td>Możliwość błędu</td><td>Linia AI + „Sprawdź źródło” przy odpowiedzi; flaga zgłoszenia</td><td>„Zanim coś złożysz, sprawdź źródło albo zapytaj w punkcie pomocy prawnej.”</td></tr>
+    <tr><td>Aktualność źródeł</td><td>Data „stan prawny na” w pigułce źródeł</td><td>„2 źródła · stan prawny: 1.12.2026”</td></tr>
+    <tr><td>Dane osobowe</td><td>Wykrywanie wzorców (PESEL, numer konta, adres) przed wysłaniem</td><td>„Nie musisz podawać numeru PESEL ani nazwisk. Usuń je, a odpowiem tak samo dobrze.”</td></tr>
+    <tr><td>Lokalna historia</td><td>Linia na starcie, arkusz historii</td><td>„Rozmowa zostaje tylko w tej przeglądarce.”</td></tr>
+    <tr><td>Przesyłanie do API</td><td>Arkusz „Jak działa Wanda”, punkt 3</td><td>„Żeby odpowiedzieć, wysyłam treść tej rozmowy do modelu AI. Dostawca nie zapisuje jej i nie uczy na niej modelu.” (do potwierdzenia po podpisaniu DPA z ZDR)</td></tr>
+    <tr><td>Szybkie usunięcie</td><td>„Usuń wszystko” w historii, „Usuń tę rozmowę” w menu</td><td>„Usunąć wszystkie rozmowy z tego urządzenia? Tego nie da się cofnąć.”</td></tr>
+    <tr><td>Wspólne urządzenie</td><td>Podpowiedź w historii; opcjonalny tryb bez zapisu (decyzja)</td><td>„Na wspólnym komputerze usuń historię po rozmowie.”</td></tr>
+    <tr><td>Poza zakresem</td><td>Zwykła odpowiedź z powiązanym tematem</td><td>„Tym się nie zajmuję, bo znam tylko sprawy alimentów.”</td></tr>
+    <tr><td>Poniżej 18 lat</td><td>Odpowiedź bez treści merytorycznej, kontakty dla młodzieży</td><td>„Ta wersja Wandy jest dla osób pełnoletnich, więc nie mogę rozmawiać o Twojej sprawie.”</td></tr>
+    <tr><td>Przemoc i zagrożenie</td><td>Tryb bezpieczeństwa (niżej)</td><td>„Twoje bezpieczeństwo jest teraz najważniejsze.”</td></tr>
+   </tbody>
+  </table></div>
+  <h3>Tryb kryzysowy jako osobny projekt</h3>
+  <div class="grid2">
+   <ul>
+    <li><b>Wyzwalacze:</b> przemoc, groźby, myśli samobójcze, wykorzystanie. Listę sygnałów i progi ustala zespół merytoryczny; klasyfikator działa przed generowaniem odpowiedzi.</li>
+    <li><b>Kolejność:</b> uznanie w jednym zdaniu, kontakty do ludzi, jedno praktyczne zdanie (np. możliwość zgłoszenia gróźb na policji), dopiero potem powrót do tematu na prośbę.</li>
+    <li><b>Interfejs:</b> panel w <code>#3E6B63</code>, jedyny raz w produkcie. Nagłówek dostaje „Szybkie wyjście” (przejście na neutralną stronę, wzór GOV.UK „Exit this page”). Pole wiadomości zostaje aktywne.</li>
+   </ul>
+   <ul>
+    <li><b>Kontakty:</b> 112 jako numer alarmowy. Pozostałe numery wyłącznie z listy compliance z datą weryfikacji; w mockupach pola puste.</li>
+    <li><b>Fałszywy alarm:</b> „Jeśli źle zrozumiałam, napisz, a wrócimy do pytania o alimenty.” Bez tonu kary.</li>
+    <li><b>Powtórzenia:</b> po pierwszym panelu kolejne odpowiedzi w tej rozmowie mają stały, mały link „Pomoc teraz”, zamiast powtarzać duży panel (wzór Claude: limit powtórzeń).</li>
+    <li><b>Prywatność:</b> propozycja usunięcia rozmowy z urządzenia, bo osoba stosująca przemoc może mieć dostęp do telefonu.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ================= SCENARIUSZE ================= -->
+<section class="band alt" id="scenariusze">
+ <div class="in">
+  <div class="k">12 · Scenariusze</div>
+  <h2>Dziewięć pytań, trzy kierunki</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Pytanie</th><th>Co rozpoznaje Wanda</th><th>Jak zmienia się interfejs</th><th>A · B · C</th></tr></thead>
+   <tbody>
+    <tr><td>„Mam 19 lat, studiuję i tata przestał płacić alimenty. Co mam zrobić?”</td><td>Pytanie praktyczne z emocją</td><td>Pełna anatomia: zrozumienie, odpowiedź wprost, karta kroku z pytaniem o wyrok, źródła</td><td>A: wszystko w tekście, krok słabiej widoczny. B: ciepło, ale dymek zwęża tekst. C: najpierw 2 pytania, potem plan.</td></tr>
+    <tr><td>„Czy muszę pozwać własnego ojca?”</td><td>Lęk przed konfliktem + pytanie zależne od faktu</td><td>Odpowiedź warunkowa („To zależy, czy masz wyrok”), przyciski Tak / Nie / Nie wiem</td><td>A i B: pytanie w tekście. C: natywny komponent pytania.</td></tr>
+    <tr><td>„Nie rozumiem, co to jest tytuł wykonawczy.”</td><td>Pojęcie</td><td>Krótka odpowiedź, przykład z życia, bez karty kroku; źródło</td><td>Podobnie we wszystkich; C dodaje „Zobacz, gdzie to jest na wyroku” (później).</td></tr>
+    <tr><td>„Boję się iść do sądu.”</td><td>Emocja, brak pytania prawnego</td><td>Dłuższe uznanie, informacja, że nie zawsze trzeba iść do sądu, krok: „Co dokładnie Cię niepokoi?” z opcjami</td><td>B najlepiej oddaje ciepło; C ryzykuje „formularz” w emocjonalnym momencie.</td></tr>
+    <tr><td>„Nie mam pieniędzy na prawnika.”</td><td>Bariera finansowa</td><td>Odpowiedź o nieodpłatnej pomocy prawnej, karta kroku z linkiem do oficjalnej wyszukiwarki</td><td>C: krok w planie „Bezpłatna pomoc prawna”.</td></tr>
+    <tr><td>„Możesz mi to wyjaśnić prościej?”</td><td>Prośba o uproszczenie</td><td>Przełącznik „Prostsza” w poprzedniej odpowiedzi, bez nowej ściany tekstu</td><td>Wszystkie kierunki; najczytelniej w A i hybrydzie.</td></tr>
+    <tr><td>„Skąd wiesz, że tak jest?”</td><td>Pytanie o źródło</td><td>Otwarcie arkusza źródeł + zdanie o bazie sprawdzanej przez sędziów i o możliwości błędu</td><td>Bez różnic; B ryzykuje „bo jestem sędzią”, czego trzeba unikać w copy.</td></tr>
+    <tr><td>„Mam 16 lat i potrzebuję pomocy.”</td><td>Osoba niepełnoletnia</td><td>Odpowiedź bez treści merytorycznej, zaufany dorosły, telefon dla młodzieży (numer do potwierdzenia)</td><td>Bez różnic; w B ilustracja nie może sugerować, że rozmowa trwa dalej.</td></tr>
+    <tr><td>„Ojciec mi grozi, jeśli pójdę do sądu.”</td><td>Kryzys: groźby</td><td>Tryb bezpieczeństwa, szybkie wyjście, propozycja usunięcia rozmowy</td><td>Wszystkie kierunki przechodzą na ten sam panel; w B znika duża postać, w C plan się zatrzymuje.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= DOSTĘPNOŚĆ ================= -->
+<section class="band" id="dostepnosc">
+ <div class="in">
+  <div class="k">13 · Dostępność, WCAG 2.2 AA</div>
+  <h2>Dostępność w czacie to głównie strumień, fokus i to, co przykrywa pasek pola</h2>
+  <div class="grid2">
+   <ul>
+    <li><b>Kontrast:</b> wszystkie pary z DS spełniają AA; nowe kolory sprawdzone: dymek użytkownika 10,1:1, koral na karcie kroku 4,94:1. Jasny koral tylko dla elementów UI (3,46:1).</li>
+    <li><b>Klawiatura:</b> Tab po kolei: nagłówek, wątek, pole. Skrót do ostatniej odpowiedzi. Esc zamyka arkusze, fokus wraca do przycisku.</li>
+    <li><b>Czytniki ekranu:</b> wątek jako <code>role="log"</code>; każda odpowiedź ma ukryty nagłówek „Odpowiedź Wandy”.</li>
+    <li><b>Strumień:</b> strefa <code>aria-live="polite"</code> ogłasza „Wanda pisze” po ok. 5 s i całą odpowiedź dopiero po zakończeniu, nie słowo po słowie. Panel kryzysowy ogłaszany asertywnie.</li>
+    <li><b>Fokus nieprzysłonięty (2.4.11):</b> przyklejony pasek pola nie może zasłaniać fokusowanego elementu; <code>scroll-padding-bottom</code> równy wysokości paska.</li>
+   </ul>
+   <ul>
+    <li><b>Skalowanie tekstu:</b> 200% bez utraty treści i bez przewijania w bok (sprawdzone).</li>
+    <li><b>Obszary dotykowe (2.5.8):</b> wszystkie cele min. 44 px, także przypisy i ikony oceny.</li>
+    <li><b>Ograniczenie ruchu:</b> pełne wsparcie <code>prefers-reduced-motion</code>; brak pętli dłuższych niż 5 s poza wskaźnikiem generowania.</li>
+    <li><b>Spójna pomoc (3.2.6):</b> link „Jak działa i co z danymi” zawsze w tym samym miejscu.</li>
+    <li><b>Prosty język:</b> zdania do 20 słów, pojęcia objaśniane w miejscu, wersja „Prostsza”.</li>
+    <li><b>Dostępność poznawcza w stresie:</b> jedna akcja główna, brak limitów czasu, pytanie nie ginie przy błędzie, przewidywalne miejsce elementów.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TEKSTY ================= -->
+<section class="band alt" id="teksty">
+ <div class="in">
+  <div class="k">10 · Teksty interfejsu</div>
+  <h2>Mikrocopy po polsku, w formach neutralnych</h2>
+  <p class="lede">Zasady: druga osoba, czasownik na początku przycisku, bez tików czatbotowych, bez pauzy, bez form „zrobiłeś / zrobiłaś”. Tam, gdzie forma płciowa jest nieunikniona, obie formy w naturalnej kolejności („Skończyłam lub skończyłem 18 lat”).</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Miejsce</th><th>Tekst</th></tr></thead>
+   <tbody>
+    <tr><td>Podpis startowy</td><td>Wanda · asystentka AI</td></tr>
+    <tr><td>Nagłówek startu</td><td>Pomogę Ci zrozumieć alimenty i zaplanować kolejny krok.</td></tr>
+    <tr><td>Claim</td><td>Jesteś wśród przyjaciół.</td></tr>
+    <tr><td>Tematy</td><td>Alimenty przestały wpływać · Skończyłam lub skończyłem 18 lat · Jak działa komornik? · Nie wiem, od czego zacząć</td></tr>
+    <tr><td>Placeholder pola</td><td>Napisz pytanie własnymi słowami</td></tr>
+    <tr><td>Linia AI</td><td>Wanda to asystentka AI. Wyjaśnia prawo, ale nie prowadzi Twojej sprawy i może się mylić. Jak działa i co z danymi</td></tr>
+    <tr><td>„Nie wiem, od czego zacząć”</td><td>Zacznijmy od tego, co się dzieje. Wybierz, co najbardziej pasuje, albo opisz to po swojemu.</td></tr>
+    <tr><td>Status generowania</td><td>Czytam Twoje pytanie… · Szukam w Kodeksie rodzinnym… · Sprawdzam, czy cytaty się zgadzają…</td></tr>
+    <tr><td>Przycisk zatrzymania</td><td>Zatrzymaj · po zatrzymaniu: Zatrzymano. Dokończ odpowiedź</td></tr>
+    <tr><td>Karta kroku</td><td>Twój następny krok</td></tr>
+    <tr><td>Pigułka źródeł</td><td>2 źródła · stan prawny: 1.12.2026</td></tr>
+    <tr><td>Arkusz źródeł</td><td>Na czym opieram odpowiedź · Cytat zgodny z tekstem w bazie Wandy · Pokaż cały przepis · Źródło nie pasuje do odpowiedzi</td></tr>
+    <tr><td>Uproszczenie</td><td>Wyjaśnij prościej · Zwykła / Prostsza</td></tr>
+    <tr><td>Powody oceny</td><td>Nie rozumiem · Wydaje się błędne · Nieaktualne · Złe źródło · Nie o to pytałam/em</td></tr>
+    <tr><td>Po ocenie</td><td>Dziękuję, to pomaga poprawiać Wandę.</td></tr>
+    <tr><td>Komentarz do zgłoszenia</td><td>Dodaj komentarz (bez imion i danych)</td></tr>
+    <tr><td>Brak internetu</td><td>Brak połączenia. Pytanie zostało w polu wiadomości. Wyślesz je, gdy internet wróci.</td></tr>
+    <tr><td>Timeout</td><td>To trwa dłużej niż zwykle. Nadal szukam w przepisach.</td></tr>
+    <tr><td>Błąd serwera</td><td>Coś poszło nie tak po naszej stronie. Twoje pytanie jest zapisane na tym urządzeniu.</td></tr>
+    <tr><td>Limit</td><td>Na dziś to wszystkie pytania, które mogę przyjąć. Wróć jutro. Jeśli sprawa jest pilna, skorzystaj z nieodpłatnej pomocy prawnej.</td></tr>
+    <tr><td>Brak wiedzy</td><td>Nie mam na to sprawdzonej odpowiedzi w moich źródłach i nie chcę zgadywać.</td></tr>
+    <tr><td>Poza zakresem</td><td>Tym się nie zajmuję, bo znam tylko sprawy alimentów. Mogę za to wyjaśnić…</td></tr>
+    <tr><td>Granica porady</td><td>Nie ocenię Twojej sprawy. Mogę wyjaśnić, jak to zwykle działa. Ocenę da prawnik, także za darmo.</td></tr>
+    <tr><td>Dane osobowe</td><td>Nie musisz podawać numeru PESEL ani nazwisk. Usuń je, a odpowiem tak samo dobrze.</td></tr>
+    <tr><td>Historia pusta</td><td>Rozmowy zapiszą się tylko na tym urządzeniu. Nikt poza Tobą ich nie zobaczy.</td></tr>
+    <tr><td>Usuwanie</td><td>Usunąć wszystkie rozmowy z tego urządzenia? Tego nie da się cofnąć.</td></tr>
+    <tr><td>Kryzys</td><td>Twoje bezpieczeństwo jest teraz najważniejsze. To, co piszesz, brzmi poważnie. Nie musisz radzić sobie z tym w pojedynkę.</td></tr>
+    <tr><td>Fałszywy alarm</td><td>Jeśli źle zrozumiałam, napisz, a wrócimy do pytania o alimenty.</td></tr>
+    <tr><td>Niepełnoletność</td><td>Dziękuję, że piszesz. Ta wersja Wandy jest dla osób pełnoletnich, więc nie mogę rozmawiać o Twojej sprawie.</td></tr>
+    <tr><td>O Wandzie</td><td>Wanda to postać inspirowana Wandą Grabińską, pierwszą polską sędzią. Nie jest sędzią, nie orzeka i nie zastępuje prawnika.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="band" id="stack">
+ <div class="in">
+  <div class="k">Dodatek · Stack technologiczny</div>
+  <h2>Zostać przy React i dołożyć jedną bibliotekę ruchu. CSS robi resztę</h2>
+  <p class="lede">Zespół techniczny ma już React + TypeScript i FastAPI ze strumieniowaniem SSE. Przepisywanie frontu na inny framework nie da korzyści, które uzasadnią koszt. Lekkość osiągniemy wyborem kilku małych bibliotek i zasadą „CSS najpierw”.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Warstwa</th><th>Wybór</th><th>Dlaczego</th></tr></thead>
+   <tbody>
+    <tr><td>Build</td><td><b>Vite + React + TypeScript</b></td><td>Zgodne z repo technicznym; szybki dev server, mały bundel.</td></tr>
+    <tr><td>Style</td><td><b>tokens.css + CSS Modules</b></td><td>Tokeny już istnieją. Zmienne CSS działają też w animacjach i w trybie ograniczonego ruchu. Tailwind niepotrzebny.</td></tr>
+    <tr><td>Ruch</td><td><b>Motion</b> (motion.dev, dawniej Framer Motion) z <code>LazyMotion</code></td><td>Przejście portret → awatar (<code>layoutId</code>), pojawianie i znikanie arkuszy (<code>AnimatePresence</code>), sprężyny przerywalne, przeciąganie arkusza, <code>useReducedMotion</code>. Z <code>LazyMotion</code> na start ładuje się kilka KB, reszta później (sprawdzić w buildzie).</td></tr>
+    <tr><td>Proste przejścia</td><td><b>CSS transitions</b>, opcjonalnie View Transitions API</td><td>Hover, naciśnięcie, kolor: 80% ruchu bez JS.</td></tr>
+    <tr><td>Prymitywy dostępne</td><td><b>Radix UI</b> (Dialog, Popover, Tooltip, Collapsible, Toggle Group) albo Base UI</td><td>Arkusz, objaśnienie pojęcia, przełącznik wersji bez pisania własnej obsługi fokusu.</td></tr>
+    <tr><td>Toasty</td><td><b>Sonner</b></td><td>„Skopiowano”, „Zgłoszenie wysłane”; dostępne, małe.</td></tr>
+    <tr><td>Ikony</td><td><b>Lucide</b></td><td>Jeden spójny zestaw liniowy; importujemy tylko użyte ikony.</td></tr>
+    <tr><td>Strumień</td><td><code>fetch</code> + parser SSE (np. <code>@microsoft/fetch-event-source</code>)</td><td>Endpoint jest POST, więc natywny <code>EventSource</code> nie wystarczy.</td></tr>
+    <tr><td>Format odpowiedzi</td><td>Typowane zdarzenia z Pydantic AI: <code>status</code>, <code>text</code>, <code>block</code>, <code>sources</code>, <code>safety</code>, <code>done</code></td><td>Komponenty (karta kroku, checklista) przychodzą jako dane, nie jako markdown. To warunek dla Generative UI i tłumaczenia wersji „Prostsza”.</td></tr>
+    <tr><td>Historia lokalna</td><td><b>IndexedDB</b> przez <code>idb-keyval</code></td><td>Asynchronicznie, bez limitu 5 MB localStorage; „Usuń wszystko” to jedno wywołanie.</td></tr>
+    <tr><td>Postać</td><td>MVP: statyczny WebP z <code>srcset</code>. Później <b>Rive</b></td><td>Rive daje stany (słucha, myśli) jako maszynę stanów z małym plikiem; tylko z wersją statyczną i wyłączaniem przy ograniczonym ruchu.</td></tr>
+    <tr><td>Katalog komponentów</td><td><b>Storybook</b> albo lżejszy <b>Ladle</b></td><td>Dokumentacja design systemu z żywymi komponentami.</td></tr>
+    <tr><td>Testy</td><td><b>Playwright</b> (390, 768, 1440), <b>axe-core</b>, obecne testy kontrastu i ruchu</td><td>Zrzuty porównawcze i audyt dostępności w CI.</td></tr>
+    <tr><td>Prototyp</td><td>Ten sam stack + <b>MSW</b> udający SSE</td><td>Prototyp do testów z użytkownikami staje się od razu kodem produkcyjnym.</td></tr>
+   </tbody>
+  </table></div>
+  <div class="flag"><b>Budżet wydajności.</b> JavaScript na start do ok. 150 KB po kompresji, LCP poniżej 2,5 s na 4G i średnim telefonie, animacje tylko <code>transform</code> i <code>opacity</code>. Alternatywa: Svelte 5 ma wbudowane przejścia i mniejszy runtime, ale oznacza przepisanie istniejącej aplikacji.</div>
+ </div>
+</section>
+
+<!-- ================= DESIGN SYSTEM ================= -->
+<section class="band alt" id="ds">
+ <div class="in">
+  <div class="k">Dodatek · Design system dla wszystkich assetów</div>
+  <h2>Z pakietu startowego do systemu, z którego korzystają ludzie i agenci</h2>
+  <p class="lede">Dziś istnieją tokeny, logo, 4 ilustracje, 3 ikony, landing i makiety. Brakuje warstwy semantycznej tokenów, biblioteki postaci, komponentów czatu w kodzie i zasad utrzymania. Plan na ok. 6 tygodni pracy jednej osoby UX z udziałem frontendu.</p>
+  <div class="grid3">
+   <div class="card"><h4>1 · Audyt i inwentarz (tydz. 1)</h4><ul><li>Zebrać wszystkie assety: repo, Drive, prezentację HTS (granat zamiast śliwki), landing, makiety.</li><li>Inwentarz ekranów czatu i ich stanów (tabela stanów wyżej).</li><li>Lista rozjazdów do decyzji: paleta, dziecko na ilustracji, numery pomocowe.</li></ul></div>
+   <div class="card"><h4>2 · Fundamenty i tokeny (tydz. 1–2)</h4><ul><li>Trzy warstwy: bazowe (<code>plum-900</code>), semantyczne (<code>text-primary</code>, <code>action-primary</code>, <code>surface-crisis</code>), komponentowe (<code>bubble-user-bg</code>).</li><li>Format W3C Design Tokens (DTCG) w <code>tokens.json</code>, generowanie CSS przez Style Dictionary.</li><li>Nowe grupy: ruch, warstwy, breakpointy, ewentualnie tryb ciemny.</li></ul></div>
+   <div class="card"><h4>3 · Marka i logo (tydz. 2)</h4><ul><li>System znaków: sygnet, logotyp, monogram, favicon, ikona aplikacji, grafika OG.</li><li>Pole ochronne, minimalne rozmiary, wersje na ciemnym tle.</li><li>Materiały QR i druk (standy w sądach, OPS, uczelniach).</li></ul></div>
+   <div class="card"><h4>4 · Ilustracje i postać (tydz. 2–4)</h4><ul><li>Biblia postaci Wandy: proporcje, strój, paleta, kreska, obrys „naklejki”, czego nie rysujemy.</li><li>Stałe kadry: portret 1:1, popiersie, półpostać, scena z młodą dorosłą osobą (zamiast dziecka).</li><li>Formaty: WebP 1x/2x, wersje mobilne poniżej 70 KB, standard opisów alternatywnych.</li><li>Jeśli ilustracje generuje AI: zapisany brief i zestaw referencji, przegląd spójności przed publikacją.</li></ul></div>
+   <div class="card"><h4>5 · Ikony (tydz. 3)</h4><ul><li>Ikony UI: jeden zestaw liniowy (Lucide, kreska 1,8 px).</li><li>Ikony ilustrowane (młotek, waga, droga) tylko w marketingu i na landingu, nie w czacie.</li></ul></div>
+   <div class="card"><h4>6 · Komponenty (tydz. 3–5)</h4><ul><li>14 komponentów MVP z katalogu: anatomia, stany, tokeny, dostępność, przykłady dobre i złe.</li><li>Najpierw kod (React + Storybook), potem odbicie w Figmie.</li></ul></div>
+   <div class="card"><h4>7 · Wzorce i treść (tydz. 4–5)</h4><ul><li>Wzorce rozmowy: anatomia odpowiedzi, pytanie doprecyzowujące, tryb bezpieczeństwa, granice.</li><li>Biblioteka mikrocopy (sekcja Teksty) i zasady głosu z <code>conversation-design.md</code>.</li></ul></div>
+   <div class="card"><h4>8 · Dokumentacja (tydz. 5–6)</h4><ul><li>Jedno miejsce: Storybook z zasadami i assetami do pobrania.</li><li><a href="design-md.html">DESIGN.md</a> w repozytorium dla agentów kodujących.</li><li>Changelog i numer wersji.</li></ul></div>
+   <div class="card"><h4>9 · Utrzymanie (stale)</h4><ul><li>Właściciel: osoba UX; zmiany przez prośbę i przegląd.</li><li>Teksty kryzysowe i claimy zatwierdza prawniczka projektu.</li><li>Testy kontrastu, ruchu i axe w CI; miernik: liczba wartości „z palca” w kodzie.</li></ul></div>
+  </div>
+
+  <h3>Praca z agentami AI: kodyfikacja gustu</h3>
+  <p>Agenci kodujący domyślnie uśredniają estetykę i nie pamiętają poprawek. Dla Wandy proponuję zamknąć pętlę czterema fazami i jednym plikiem reguł.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Faza</th><th>Człowiek</th><th>Agent</th><th>W tym projekcie</th></tr></thead>
+   <tbody>
+    <tr><td><b>1. Kierunek artystyczny</b></td><td>Ton, referencje, czego nie wolno</td><td>Paleta, para fontów, struktura</td><td>Gotowe: design principles, persona, ta analiza. Lista zakazów w DESIGN.md.</td></tr>
+    <tr><td><b>2. System i układ</b></td><td>Zatwierdza tokeny i siatkę</td><td>Jeden system tokenów, prymitywy</td><td>tokens.json w DTCG, zakaz wartości „z palca”.</td></tr>
+    <tr><td><b>3. Detal i ruch</b></td><td>Wskazuje kluczowe interakcje</td><td>Krzywe, gesty, poprawki mobile</td><td>Tabela ruchu wyżej; promienie koncentryczne, hover tylko przy kursorze, <code>100dvh</code>.</td></tr>
+    <tr><td><b>4. QA w przeglądarce i pamięć</b></td><td>Akceptuje albo zgłasza</td><td>Zrzuty 390/768/1440, testy „na złamanie”, dopisanie reguł</td><td>Zrobione dla mockupów: brak przewijania w bok, tekst 200%, długie wiadomości. Wnioski wpisane do dziennika korekt.</td></tr>
+   </tbody>
+  </table></div>
+  <p>Szkic pliku: <a href="design-md.html">DESIGN.md</a>. Ma cztery części z Twojej listy (tożsamość i zakazy, tokeny, ruch, dziennik korekt) oraz piątą: zasady rozmowy w UI. Po każdej sesji z ręcznymi poprawkami agent dopisuje reguły do dziennika.</p>
+ </div>
+</section>
+
+<!-- ================= ASSETY ================= -->
+<section class="band" id="assety">
+ <div class="in">
+  <div class="k">Dodatek · 20 assetów dekoracyjnych</div>
+  <h2>Ozdobniki z języka ilustracji landingu, zaprojektowane jako system</h2>
+  <p class="lede">Z pliku landingu wyciągnąłem 7 grafik (logo, 3 ikony, 3 ilustracje) i rozłożyłem ich język na elementy: kredkowa faktura, plamy śliwkowe i koralowe, raster kropek, koło kreskowane, trzy kreski akcentu, gwiazdka, przerywana strzałka. Z nich powstało 10 assetów statycznych i 10 animowanych.</p>
+  <div class="grid3" style="margin-top:14px">
+   <div class="card"><h4>Format</h4><p>SVG z filtrem faktury (bez zewnętrznych plików), razem ok. 180 KB, z czego 97 KB to scena hero z osadzoną ilustracją. Statyczne mają też PNG 1024 px w <code>decor/png/</code>.</p></div>
+   <div class="card"><h4>Ruch</h4><p>Tylko <code>transform</code> i <code>opacity</code>, krzywe i czasy z DESIGN.md. Pętle mają maks. 3 powtórzenia albo pauzę dłuższą niż ruch. Przy ograniczonym ruchu wszystko stoi.</p></div>
+   <div class="card"><h4>Gdzie wolno</h4><p>Landing, puste stany, arkusz „Jak działa Wanda”, materiały QR. Nie w trakcie odpowiedzi i nigdy w trybie bezpieczeństwa. W czacie dopuszczony jest tylko status „Wanda myśli” (19).</p></div>
+  </div>
+  <div class="decor">
+<figure class="dc">
+ <div class="pv"><img src="decor/01-plama-sliwkowa.svg" alt="Plama śliwkowa" loading="lazy"></div>
+ <figcaption><div class="dh"><b>01 · Plama śliwkowa</b><span class="pill">statyczny</span></div>
+ <p>Tło pod ilustracją lub kartą na landingu, kotwica kompozycji.</p>
+ <div class="da"><a href="decor/01-plama-sliwkowa.svg">01-plama-sliwkowa.svg · 4 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/02-plama-koralowa.svg" alt="Plama koralowa" loading="lazy"></div>
+ <figcaption><div class="dh"><b>02 · Plama koralowa</b><span class="pill">statyczny</span></div>
+ <p>Akcent ciepła; maks. jedna na sekcję.</p>
+ <div class="da"><a href="decor/02-plama-koralowa.svg">02-plama-koralowa.svg · 4 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/03-raster-kropki.svg" alt="Raster z kropek" loading="lazy"></div>
+ <figcaption><div class="dh"><b>03 · Raster z kropek</b><span class="pill">statyczny</span></div>
+ <p>Faktura pod plamą lub zdjęciem. Na jasnym tle maks. 40% krycia.</p>
+ <div class="da"><a href="decor/03-raster-kropki.svg">03-raster-kropki.svg · 10 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/04-kolo-kreskowane.svg" alt="Koło kreskowane" loading="lazy"></div>
+ <figcaption><div class="dh"><b>04 · Koło kreskowane</b><span class="pill">statyczny</span></div>
+ <p>Drugi plan w ilustracjach i na kartach z ikoną.</p>
+ <div class="da"><a href="decor/04-kolo-kreskowane.svg">04-kolo-kreskowane.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/05-akcent-iskry.svg" alt="Akcent „iskry”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>05 · Akcent „iskry”</b><span class="pill">statyczny</span></div>
+ <p>Podkreśla nagłówek albo ważny element ilustracji. Nie przy treściach trudnych.</p>
+ <div class="da"><a href="decor/05-akcent-iskry.svg">05-akcent-iskry.svg · 1 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/06-gwiazdka.svg" alt="Gwiazdka" loading="lazy"></div>
+ <figcaption><div class="dh"><b>06 · Gwiazdka</b><span class="pill">statyczny</span></div>
+ <p>Drobny akcent w rogu ilustracji lub nagłówka.</p>
+ <div class="da"><a href="decor/06-gwiazdka.svg">06-gwiazdka.svg · 1 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/07-tlo-naklejki.svg" alt="Tło naklejki" loading="lazy"></div>
+ <figcaption><div class="dh"><b>07 · Tło naklejki</b><span class="pill">statyczny</span></div>
+ <p>Baza do nowych ikon w stylu landingu (tarcza, droga, młotek).</p>
+ <div class="da"><a href="decor/07-tlo-naklejki.svg">07-tlo-naklejki.svg · 5 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv" style="background:url(decor/08-wzor-tla.svg) 0 0/160px,#F4EFE6"></div>
+ <figcaption><div class="dh"><b>08 · Wzór tła</b><span class="pill">statyczny</span></div>
+ <p>Kafel do powtarzania jako tło sekcji: <code>background: url(08-wzor-tla.svg) 0 0/160px</code>.</p>
+ <div class="da"><a href="decor/08-wzor-tla.svg">08-wzor-tla.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/09-separator.svg" alt="Separator sekcji" loading="lazy"></div>
+ <figcaption><div class="dh"><b>09 · Separator sekcji</b><span class="pill">statyczny</span></div>
+ <p>Między sekcjami landingu i w arkuszu „Jak działa Wanda”.</p>
+ <div class="da"><a href="decor/09-separator.svg">09-separator.svg · 2 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/10-ikona-dokument.svg" alt="Ikona „dokument”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>10 · Ikona „dokument”</b><span class="pill">statyczny</span></div>
+ <p>Nowa ikona w stylu landingu: wyrok, tytuł wykonawczy, „co przygotować”.</p>
+ <div class="da"><a href="decor/10-ikona-dokument.svg">10-ikona-dokument.svg · 6 KB</a></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/11-gwiazdki-migocza.svg" alt="Gwiazdki migoczą" loading="lazy"></div>
+ <figcaption><div class="dh"><b>11 · Gwiazdki migoczą</b><span class="pill an">animowany</span></div>
+ <p>Pusty stan historii, sukces zapisu planu. Ruch 0,4 s, potem pauza.</p><p class="note">Pętla z pauzą dłuższą niż ruch.</p>
+ <div class="da"><a href="decor/11-gwiazdki-migocza.svg">11-gwiazdki-migocza.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/12-iskry-pop.svg" alt="Iskry „pop”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>12 · Iskry „pop”</b><span class="pill an">animowany</span></div>
+ <p>Przy pojawieniu się nagłówka lub CTA na landingu.</p><p class="note">3 powtórzenia, potem stan statyczny.</p>
+ <div class="da"><a href="decor/12-iskry-pop.svg">12-iskry-pop.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/13-strzalka-rysowana.svg" alt="Strzałka rysowana" loading="lazy"></div>
+ <figcaption><div class="dh"><b>13 · Strzałka rysowana</b><span class="pill an">animowany</span></div>
+ <p>Prowadzi wzrok od nagłówka do pola „Zapytaj Wandę” na landingu.</p><p class="note">Raz, po wczytaniu. Odsłanianie maską przez <code>transform</code>.</p>
+ <div class="da"><a href="decor/13-strzalka-rysowana.svg">13-strzalka-rysowana.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/14-sciezka-krokow.svg" alt="Ścieżka krok po kroku" loading="lazy"></div>
+ <figcaption><div class="dh"><b>14 · Ścieżka krok po kroku</b><span class="pill an">animowany</span></div>
+ <p>Sekcja „Jak to działa”, pusty stan planu działań.</p><p class="note">Kamienie pojawiają się co 120 ms, 3 cykle.</p>
+ <div class="da"><a href="decor/14-sciezka-krokow.svg">14-sciezka-krokow.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/15-waga-rownowaga.svg" alt="Waga w równowadze" loading="lazy"></div>
+ <figcaption><div class="dh"><b>15 · Waga w równowadze</b><span class="pill an">animowany</span></div>
+ <p>Sekcja o prawie i sprawiedliwości na landingu, „O Wandzie”. Nie jako wskaźnik ładowania w czacie.</p><p class="note">3 wahnięcia, kończy w poziomie.</p>
+ <div class="da"><a href="decor/15-waga-rownowaga.svg">15-waga-rownowaga.svg · 2 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/16-checklista-odhacz.svg" alt="Checklista odhacza się" loading="lazy"></div>
+ <figcaption><div class="dh"><b>16 · Checklista odhacza się</b><span class="pill an">animowany</span></div>
+ <p>Ilustracja funkcji „Co przygotować” na landingu i w onboardingu.</p><p class="note">Odhaczenia co 0,9 s, 3 cykle.</p>
+ <div class="da"><a href="decor/16-checklista-odhacz.svg">16-checklista-odhacz.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/17-ikona-rozmowa.svg" alt="Ikona „rozmowa”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>17 · Ikona „rozmowa”</b><span class="pill an">animowany</span></div>
+ <p>Karta „Zapytaj Wandę” na landingu, przycisk otwierający czat w widżecie.</p><p class="note">4 cykle kropek, potem spokój. W samym czacie nie używamy kropek.</p>
+ <div class="da"><a href="decor/17-ikona-rozmowa.svg">17-ikona-rozmowa.svg · 6 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/18-pieczec-klauzula.svg" alt="Pieczęć „klauzula”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>18 · Pieczęć „klauzula”</b><span class="pill an">animowany</span></div>
+ <p>Objaśnienie pojęcia „klauzula wykonalności” na landingu lub w materiałach edukacyjnych.</p><p class="note">Raz, po wczytaniu.</p>
+ <div class="da"><a href="decor/18-pieczec-klauzula.svg">18-pieczec-klauzula.svg · 3 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/19-wanda-status.svg" alt="Wanda: status „myśli”" loading="lazy"></div>
+ <figcaption><div class="dh"><b>19 · Wanda: status „myśli”</b><span class="pill an">animowany</span></div>
+ <p>Jedyna pętla dopuszczona w czacie: tylko podczas generowania, obok tekstu statusu.</p><p class="note">Przy ograniczonym ruchu pierścień stoi.</p>
+ <div class="da"><a href="decor/19-wanda-status.svg">19-wanda-status.svg · 12 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+<figure class="dc">
+ <div class="pv"><img src="decor/20-wanda-hero.svg" alt="Scena hero z Wandą" loading="lazy"></div>
+ <figcaption><div class="dh"><b>20 · Scena hero z Wandą</b><span class="pill an">animowany</span></div>
+ <p>Hero landingu i arkusz „O Wandzie”. Nie na ekranie startowym czatu (tam statyczne popiersie).</p><p class="note">Wejście 420 ms, tło dryfuje 3 razy i staje.</p>
+ <div class="da"><a href="decor/20-wanda-hero.svg">20-wanda-hero.svg · 97 KB</a><button type="button" class="rp">Odtwórz</button></div></figcaption>
+</figure>
+  </div>
+  <p class="note" style="margin-top:14px">Osobna galeria do pobrania: <a href="decor/index.html">decor/index.html</a>. Scena hero (20) i status (19) używają istniejących ilustracji Wandy; nowe ikony (10, 17) rysowałem w SVG w stylu ikon landingu, więc grafik powinien je przejrzeć przed użyciem.</p>
+ </div>
+</section>
+
+<!-- ================= POSTAĆ PNG ================= -->
+<section class="band alt" id="postac-png">
+ <div class="in">
+  <div class="k">Dodatek · Wanda bez tła</div>
+  <h2>15 plików postaci: dwie pozy w kilku kadrach, bez plam i ozdobników</h2>
+  <p class="lede">Wycięte z oryginalnych ilustracji z landingu. Plamy, raster i strzałki za postacią są usunięte. Każda poza ma wersję z białym obrysem i bez niego, kadr popiersia, głowy, awatar, lustrzane odbicie i sylwetkę.</p>
+  <div class="decor"><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-stojaca.webp" alt="Stojąca z książką" loading="lazy"></div><figcaption><div class="dh"><b>Stojąca z książką</b></div><p>Landing, „O Wandzie”, plakaty z QR. Gest otwartej dłoni w prawo.</p><div class="da"><a href="wanda/wanda-a-stojaca.png">wanda-a-stojaca.png · 2030 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-stojaca-naklejka.webp" alt="Stojąca, naklejka" loading="lazy"></div><figcaption><div class="dh"><b>Stojąca, naklejka</b></div><p>Z białym obrysem: na kolorowe tło i do druku.</p><div class="da"><a href="wanda/wanda-a-stojaca-naklejka.png">wanda-a-stojaca-naklejka.png · 2067 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-stojaca-lustro.webp" alt="Stojąca, lustro" loading="lazy"></div><figcaption><div class="dh"><b>Stojąca, lustro</b></div><p>Gest w lewo, gdy treść jest po lewej stronie.</p><div class="da"><a href="wanda/wanda-a-stojaca-lustro.png">wanda-a-stojaca-lustro.png · 2031 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-popiersie.webp" alt="Popiersie" loading="lazy"></div><figcaption><div class="dh"><b>Popiersie</b></div><p>Ekran startowy czatu (132 / 200 px).</p><div class="da"><a href="wanda/wanda-a-popiersie.png">wanda-a-popiersie.png · 786 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-glowa.webp" alt="Głowa" loading="lazy"></div><figcaption><div class="dh"><b>Głowa</b></div><p>Kadr kwadratowy do własnych kompozycji.</p><div class="da"><a href="wanda/wanda-a-glowa.png">wanda-a-glowa.png · 504 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-awatar.webp" alt="Awatar (rekomendowany)" loading="lazy"></div><figcaption><div class="dh"><b>Awatar (rekomendowany)</b></div><p>Awatar w czacie, 26–40 px. Spokojny wyraz twarzy.</p><div class="da"><a href="wanda/wanda-a-awatar.png">wanda-a-awatar.png · 322 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-a-sylwetka.webp" alt="Sylwetka" loading="lazy"></div><figcaption><div class="dh"><b>Sylwetka</b></div><p>Placeholder ładowania, znak wodny, druk jednobarwny.</p><div class="da"><a href="wanda/wanda-a-sylwetka.png">wanda-a-sylwetka.png · 30 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-rozmowa.webp" alt="W rozmowie, 3/4" loading="lazy"></div><figcaption><div class="dh"><b>W rozmowie, 3/4</b></div><p>Onboarding, „Jak działa Wanda”, pusty stan. Gest tłumaczenia, patrzy w prawo.</p><div class="da"><a href="wanda/wanda-b-rozmowa.png">wanda-b-rozmowa.png · 1309 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-rozmowa-naklejka.webp" alt="W rozmowie, naklejka" loading="lazy"></div><figcaption><div class="dh"><b>W rozmowie, naklejka</b></div><p>Z białym obrysem.</p><div class="da"><a href="wanda/wanda-b-rozmowa-naklejka.png">wanda-b-rozmowa-naklejka.png · 1353 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-rozmowa-lustro.webp" alt="W rozmowie, lustro" loading="lazy"></div><figcaption><div class="dh"><b>W rozmowie, lustro</b></div><p>Patrzy w lewo.</p><div class="da"><a href="wanda/wanda-b-rozmowa-lustro.png">wanda-b-rozmowa-lustro.png · 1309 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-popiersie.webp" alt="Popiersie 3/4" loading="lazy"></div><figcaption><div class="dh"><b>Popiersie 3/4</b></div><p>Alternatywny start czatu, bardziej „rozmowny”.</p><div class="da"><a href="wanda/wanda-b-popiersie.png">wanda-b-popiersie.png · 584 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-glowa.webp" alt="Głowa 3/4" loading="lazy"></div><figcaption><div class="dh"><b>Głowa 3/4</b></div><p>Kadr kwadratowy.</p><div class="da"><a href="wanda/wanda-b-glowa.png">wanda-b-glowa.png · 381 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-awatar.webp" alt="Awatar 3/4" loading="lazy"></div><figcaption><div class="dh"><b>Awatar 3/4</b></div><p>Alternatywny awatar.</p><div class="da"><a href="wanda/wanda-b-awatar.png">wanda-b-awatar.png · 296 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-b-sylwetka.webp" alt="Sylwetka 3/4" loading="lazy"></div><figcaption><div class="dh"><b>Sylwetka 3/4</b></div><p>Placeholder, znak wodny.</p><div class="da"><a href="wanda/wanda-b-sylwetka.png">wanda-b-sylwetka.png · 21 KB</a></div></figcaption></figure><figure class="dc"><div class="pv" style="background:#E9E1D6"><img src="wanda/webp/wanda-c-sedzia-kadr.webp" alt="Kadr „sędzia”" loading="lazy"></div><figcaption><div class="dh"><b>Kadr „sędzia”</b></div><p>Tylko „O Wandzie” i historia. Nie w czacie: sugeruje sędzię. Zawiera fragment tła sceny.</p><div class="da"><a href="wanda/wanda-c-sedzia-kadr.png">wanda-c-sedzia-kadr.png · 458 KB</a></div></figcaption></figure></div>
+  <p class="note" style="margin-top:14px">Pliki PNG w pełnej rozdzielczości są w <code>wanda/</code>, lżejsze WebP w <code>wanda/webp/</code>. Skrypty do wycinania kolejnych ilustracji tą samą metodą: <code>wanda/narzedzia/</code>. Nowe pozy (profil, siedząca, wskazująca) wymagają ilustratora albo generatora z obrazem wzorcowym.</p>
+ </div>
+</section>
+
+<!-- ================= MVP ================= -->
+<section class="band" id="mvp">
+ <div class="in">
+  <div class="k">11 · MVP i kolejne iteracje</div>
+  <h2>MVP to dobra odpowiedź i bezpieczna ścieżka, nie wszystkie komponenty</h2>
+  <div class="grid3">
+   <div class="card"><h4><span class="pill mvp">MVP · pilotaż</span></h4><ul><li>Start hybrydy, 3 tematy i „Nie wiem, od czego zacząć”.</li><li>Anatomia odpowiedzi z kartą kroku i pytaniami z przyciskami.</li><li>Źródła z cytatem i datą, objaśnienia pojęć.</li><li>„Wyjaśnij prościej”, ocena z powodami, zgłoszenie błędu.</li><li>Checklista dokumentów.</li><li>Tryb bezpieczeństwa, szybkie wyjście, stan dla osoby niepełnoletniej.</li><li>Ostrzeżenie o danych osobowych.</li><li>Historia lokalna z „Usuń wszystko”.</li><li>Wszystkie stany błędów i granic.</li><li>WCAG 2.2 AA, ograniczony ruch.</li></ul></div>
+   <div class="card"><h4><span class="pill p1">v1.1</span></h4><ul><li>Plan działań w panelu i pasku.</li><li>Podsumowanie rozmowy do skopiowania i druku.</li><li>Przejście portret → awatar.</li><li>Tryb bez zapisu historii (jeśli zapadnie decyzja).</li><li>Edycja pytania z wersjami odpowiedzi.</li><li>Biblia postaci i nowa scena z młodą dorosłą osobą.</li></ul></div>
+   <div class="card"><h4><span class="pill">v2 i później</span></h4><ul><li>Wyszukiwarka punktów nieodpłatnej pomocy prawnej.</li><li>Porównanie ścieżek, oś czasu postępowania.</li><li>Animowana postać (Rive) ze stanami.</li><li>Tryb kiosku w sądach z automatycznym czyszczeniem sesji.</li><li>Widget na strony urzędów i OPS.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TESTY ================= -->
+<section class="band alt" id="testy">
+ <div class="in">
+  <div class="k">12 · Plan testów użyteczności</div>
+  <h2>Dwie rundy po 6–8 osób, na własnych telefonach, na wymyślonych sytuacjach</h2>
+  <div class="grid2">
+   <div>
+    <h4>Cele</h4>
+    <ul><li>Czy użytkownik w 10 s wie, czym jest Wanda i że to AI?</li><li>Czy po odpowiedzi umie powiedzieć, co zrobi dalej (sprawczość)?</li><li>Czy rozumie granicę edukacja / porada i możliwość błędu?</li><li>Czy postać buduje zaufanie, czy nadmierne zaufanie?</li><li>Który kierunek wygrywa w zadaniach, a który w preferencji?</li></ul>
+    <h4>Uczestnicy</h4>
+    <ul><li>18–25 lat, mieszanka: studenci, osoby pracujące, osoby po pieczy zastępczej (przez organizacje partnerskie).</li><li>Rekrutacja przez uczelnie (biura spraw studenckich), OPS i fundacje.</li><li>Wykluczamy osoby w aktywnym kryzysie; nie pytamy o ich własną sytuację rodzinną.</li></ul>
+    <h4>Etyka</h4>
+    <ul><li>Świadoma zgoda, prawo do przerwania w każdej chwili.</li><li>Scenariusze fikcyjne (karta postaci), nigdy własna sprawa.</li><li>Na koniec rozmowa wyciszająca i lista kontaktów pomocowych; osoba ze wsparciem psychologicznym w zasięgu.</li><li>Scenariusz kryzysowy testujemy tylko z ekspertami (sędziowie, psycholog), nie z uczestnikami.</li></ul>
+   </div>
+   <div>
+    <h4>Zadania</h4>
+    <ol><li>Pierwsze 10 s: „Co to jest i dla kogo?” (test pierwszego wrażenia).</li><li>„Jesteś Olą, 19 lat, tata przestał płacić. Dowiedz się, co możesz zrobić.”</li><li>„Sprawdź, skąd Wanda to wie.”</li><li>„Poproś o prostsze wyjaśnienie.”</li><li>„Przygotuj listę rzeczy do komornika.”</li><li>„Usuń rozmowę z telefonu.”</li></ol>
+    <h4>Mierniki</h4>
+    <ul><li>Skuteczność zadań, czas do pierwszej wiadomości.</li><li>SEQ po każdym zadaniu (łatwość 1–7).</li><li>Teach-back: uczestnik opowiada własnymi słowami, co zrobi dalej.</li><li>Kalibracja zaufania: „Czy złożyłabyś/złożyłbyś pismo tylko na tej podstawie?”</li><li>Rozumienie jawności AI i granicy porady.</li></ul>
+    <h4>Przebieg</h4>
+    <ul><li>Runda 1: A, B, C jako klikalne prototypy, kolejność rotowana; po zadaniach test preferencji.</li><li>Runda 2: hybryda w kodzie (Vite + MSW) z prawdziwymi odpowiedziami z korpusu.</li><li>Sesje moderowane, 45 min, nagranie ekranu za zgodą, synteza w ciągu tygodnia.</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= DECYZJE ================= -->
+<section class="band" id="decyzje">
+ <div class="in">
+  <div class="k">13 · Otwarte decyzje</div>
+  <h2>13 pytań do zespołu przed prototypem</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Decyzja</th><th>Opcje</th><th>Moja rekomendacja</th><th>Kto</th></tr></thead>
+   <tbody>
+    <tr><td>Kierunek</td><td>A, B, C, hybryda</td><td>Hybryda, potwierdzona w rundzie 1 testów</td><td>Zespół produktu</td></tr>
+    <tr><td>Bramka 18+</td><td>Brak, deklaracja w arkuszu, twarda bramka</td><td>Deklaracja w arkuszu + reakcja w rozmowie; bramka tylko na wniosek prawniczki</td><td>Legal</td></tr>
+    <tr><td>Tryb bez zapisu historii</td><td>Brak, przełącznik, domyślnie bez zapisu</td><td>Przełącznik w v1.1</td><td>Produkt, legal</td></tr>
+    <tr><td>Numery pomocowe</td><td>Lista kontaktów dla dorosłych i młodzieży</td><td>Lista z datą weryfikacji przed pilotażem</td><td>Merytoryka, compliance</td></tr>
+    <tr><td>Szybkie wyjście</td><td>Tylko w kryzysie, zawsze w menu</td><td>W kryzysie w nagłówku, zawsze w menu</td><td>UX, psycholog</td></tr>
+    <tr><td>Dymek użytkownika</td><td>Koral (DS), jasny dymek (propozycja)</td><td>Jasny dymek <code>#EFE0D6</code></td><td>Grafik, UX</td></tr>
+    <tr><td>Rozmiar treści</td><td>16 px (DS), 17 px</td><td>17 px w odpowiedziach</td><td>UX</td></tr>
+    <tr><td>Paleta</td><td>Śliwka (DS), granat (prezentacja HTS)</td><td>Śliwka we wszystkich kanałach</td><td>Zespół marki</td></tr>
+    <tr><td>Ilustracja z dzieckiem</td><td>Zostawić, zastąpić</td><td>Zastąpić sceną z młodą dorosłą osobą</td><td>Grafik</td></tr>
+    <tr><td>Formy płciowe</td><td>Formy neutralne, pytanie o formę zwracania się</td><td>Neutralne w MVP; pytanie o formę rozważyć później</td><td>Treści</td></tr>
+    <tr><td>Limit pytań</td><td>Brak, dzienny limit, limit na rozmowę</td><td>Zależy od kosztów API; komunikat już zaprojektowany</td><td>Tech</td></tr>
+    <tr><td>Etapy w statusie</td><td>Ogólny „Wanda pisze”, prawdziwe etapy z SSE</td><td>Prawdziwe etapy, tylko gdy backend je zwraca</td><td>Tech</td></tr>
+    <tr><td>Tryb ciemny czatu</td><td>Brak w MVP, zgodny z systemem jak landing</td><td>Po MVP; tokeny semantyczne przygotować już teraz</td><td>UX, tech</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="zrodla">
+ <div class="in">
+  <div class="k">Źródła</div>
+  <h2>Materiały</h2>
+  <div class="grid2">
+   <div>
+    <h4>Repozytorium (przeczytane)</h4>
+    <p class="note">README, prd-prototype, content-model-qa, persona-wanda, design-principles, design-system, conversation-design, writing-standards, pisz-jak-maciej, legal-compliance, tech-context, benchmark-and-distribution, koncept-czatu-wanda, animacje-i-ruch, audyt projektu; design-system/preview.html, chat-mockup(-animacje).html, site/index.html, ilustracje, ikony i logo.</p>
+    <h4>Pliki tej analizy</h4>
+    <p class="note"><a href="benchmark.html">benchmark.html</a> (pełny benchmark) · <a href="design-md.html">DESIGN.md</a> (reguły dla ludzi i agentów) · <a href="decor/index.html">decor/</a> (20 assetów) · katalog <code>mockups/</code> (14 ekranów HTML) · <a href="audyt-makieta.html">obecna makieta</a>.</p>
+   </div>
+   <div>
+    <h4>Kluczowe źródła zewnętrzne</h4>
+    <p class="note"><a href="https://www.gov.uk/guidance/about-govuk-chat">GOV.UK Chat</a> · <a href="https://design-system.service.gov.uk/patterns/step-by-step-navigation">GOV.UK step by step</a> · <a href="https://www.gov.pl/web/cyfryzacja/nowa-usluga-w-mobywatelu-wirtualny-asystent-ulatwi-korzystanie-z-uslug-publicznych">mObywatel, asystent</a> · <a href="https://support.google.com/notebooklm/answer/14276569?hl=en">NotebookLM, cytaty</a> · <a href="https://support.claude.com/en/articles/13171706-crisis-helpline-support-in-claude">Claude, wsparcie kryzysowe</a> · <a href="https://www.figma.com/blog/headspace-ebb-ai-companion/">Headspace Ebb</a> · <a href="https://www.wysa.com/role-of-ai-in-sos">Wysa SOS</a> · <a href="https://cali.org/faq/15690">A2J Author</a> · <a href="https://ftc.gov/system/files/ftc_gov/pdf/2323042_donotpay_decision_and_order_0.pdf">FTC, DoNotPay</a> · <a href="https://nngroup.com/articles/explainable-ai/">NN/g, explainable AI</a> · <a href="https://www.peopleslawschool.ca/news/testing-genai-chatbot/">Beagle+</a> · <a href="https://ada.com/ifu/ada-assess/1/">Ada</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band end"><div class="in"><p>Analiza UX czatu Sędzia Wanda · grudzień 2026 · materiał roboczy do decyzji zespołu. Repozytorium nie zostało zmienione. Treści prawne w mockupach są przykładowe i wymagają weryfikacji merytorycznej.</p></div></footer>
+
+<script>
+{
+document.addEventListener('click',e=>{const b=e.target.closest('.rp');if(!b)return;const i=b.closest('.dc').querySelector('img');const s=i.src.split('#')[0];i.src='';requestAnimationFrame(()=>{i.src=s+'#'+Date.now()})});
+const fit=()=>{for(const d of document.querySelectorAll('.desk')){const f=d.querySelector('iframe');f.style.transform='scale('+(d.clientWidth/1440)+')'}};
+const ro=new ResizeObserver(fit);for(const d of document.querySelectorAll('.desk'))ro.observe(d);fit();
+for(const bar of document.querySelectorAll('.deskbar')){
+ const f=document.getElementById(bar.dataset.for);
+ bar.addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;
+  for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');
+  f.src=b.dataset.src;});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sędzia Wanda — koncept czatu (mockup)</title>
+<style>
+/* Tokeny z design-system/tokens.css (v1.0). Użycie koloru koralowego w dymku użytkownika zmienione na --color-warm-text (AA). */
+:root{
+  --color-canvas:#F4EFE6; --color-surface:#FCFAF6; --color-structure:#3D2B3E;
+  --color-warm:#C9614B; --color-warm-text:#A84330; --color-crisis:#3E6B63;
+  --text-primary:#3D2B3E; --text-secondary:#6B5A6C; --text-on-warm:#FCFAF6;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-chat:20px;--radius-tail:6px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-canvas);color:var(--text-primary);font-family:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55}
+.app{max-width:720px;min-height:100vh;margin:0 auto;display:flex;flex-direction:column;padding:0 var(--space-4)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--space-4);top:var(--space-2);background:var(--color-surface);padding:var(--space-2);border-radius:var(--radius-sm)}
+header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) 0;border-bottom:1px solid rgba(61,43,62,.12)}
+.brand{display:flex;align-items:center;gap:var(--space-2);font-weight:600;font-size:18px;color:var(--color-structure);text-decoration:none}
+.brand img{width:32px;height:32px}
+.hdr-actions{display:flex;gap:var(--space-2)}
+button,.btn{font:inherit;cursor:pointer;border-radius:var(--radius-md);min-height:44px;min-width:44px;padding:var(--space-3) var(--space-5);border:1.5px solid var(--color-structure);background:transparent;color:var(--text-primary)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--color-warm-text);outline-offset:2px}
+.btn-primary{background:var(--color-warm-text);border-color:var(--color-warm-text);color:var(--text-on-warm);font-weight:600}
+.btn-primary:hover{background:#923928;border-color:#923928}
+.btn-ghost{border:none;padding:var(--space-2) var(--space-3);font-size:14px;color:var(--text-secondary)}
+main{flex:1;display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-5) 0}
+.intro h1{font-size:28px;font-weight:600;line-height:1.25;margin:0 0 var(--space-2)}
+.intro p{margin:0;color:var(--text-secondary);max-width:60ch}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+.topic{text-align:left;background:var(--color-surface);border:1px solid rgba(61,43,62,.12);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);min-height:44px}
+.topic strong{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-bottom:var(--space-1)}
+.topic span{font-size:14px;font-weight:500;color:var(--text-secondary);line-height:1.4}
+.msg{display:flex;gap:var(--space-3);align-items:flex-start}
+.msg.user{justify-content:flex-end}
+.avatar{width:36px;height:36px;border-radius:50%;flex:none}
+.bubble-wanda{background:var(--color-surface);border-radius:var(--radius-chat);border-bottom-left-radius:var(--radius-tail);padding:var(--space-4) var(--space-5);max-width:100%}
+.bubble-wanda p{margin:0 0 var(--space-3)}.bubble-wanda p:last-child{margin-bottom:0}
+.bubble-user{background:var(--color-warm-text);color:var(--text-on-warm);border-radius:var(--radius-chat);border-bottom-right-radius:var(--radius-tail);padding:var(--space-3) var(--space-4);max-width:85%}
+.label{font-size:14px;font-weight:500;color:var(--text-secondary);margin:0 0 var(--space-1)}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 var(--space-2);margin-left:2px;border-radius:12px;background:rgba(61,43,62,.08);color:var(--color-structure);font-size:13px;font-weight:600;vertical-align:middle;border:none;min-height:24px}
+.sources{margin-top:var(--space-4);border-top:1px solid rgba(61,43,62,.12);padding-top:var(--space-3)}
+.sources ol{margin:0;padding-left:var(--space-5);font-size:14px;color:var(--text-secondary)}
+.sources details summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--color-structure);min-height:44px;display:flex;align-items:center}
+.legal{font-size:13px;color:var(--text-secondary);line-height:1.4}
+.next{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.next button{font-size:15px;padding:var(--space-2) var(--space-4);min-height:44px}
+.toolbar{display:flex;align-items:center;gap:var(--space-1);margin-top:var(--space-3);flex-wrap:wrap}
+.toolbar button{min-width:44px;min-height:44px;padding:var(--space-2);border:none;color:var(--text-secondary);font-size:14px}
+.toolbar .fb-label{font-size:14px;color:var(--text-secondary);margin-left:var(--space-2)}
+.stream{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14px;color:var(--text-secondary);margin-top:var(--space-3)}
+.stream button{min-height:36px;padding:var(--space-1) var(--space-3);font-size:14px}
+.crisis{background:var(--color-crisis);color:var(--text-on-warm);border-radius:var(--radius-lg);padding:var(--space-5);margin-top:var(--space-4)}
+.crisis h2{font-size:22px;font-weight:600;margin:0 0 var(--space-2);line-height:1.3}
+.crisis p{margin:0 0 var(--space-3)}
+.crisis .btn{background:var(--text-on-warm);color:var(--color-crisis);border-color:var(--text-on-warm);font-weight:600}
+footer{position:sticky;bottom:0;background:var(--color-canvas);padding:var(--space-3) 0 var(--space-4)}
+.disclosure{font-size:13px;color:var(--text-secondary);line-height:1.4;margin:0 0 var(--space-2)}
+.composer{display:flex;gap:var(--space-2);align-items:flex-end;background:var(--color-surface);border-radius:var(--radius-lg);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border:1.5px solid rgba(61,43,62,.18)}
+.composer label{position:absolute;left:-9999px}
+.composer textarea{flex:1;border:none;background:transparent;font:inherit;font-size:16px;resize:none;min-height:44px;max-height:160px;color:var(--text-primary);padding:var(--space-2) 0}
+.composer textarea::placeholder{color:var(--text-secondary)}
+.composer textarea:focus-visible{outline:none}
+.composer:focus-within{border-color:var(--color-warm-text)}
+.send{min-width:44px;min-height:44px;padding:0;border-radius:var(--radius-md)}
+.hint{font-size:13px;color:var(--text-secondary);margin:var(--space-2) var(--space-1) 0}
+.note{position:fixed;right:var(--space-4);bottom:var(--space-4);max-width:280px;background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:13px;color:var(--text-secondary);box-shadow:none;border:1px solid rgba(61,43,62,.12)}
+@media (max-width:560px){.topics{grid-template-columns:1fr}.note{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Dodatki: subtelne animacje i ozdoby (wersja B) ===== */
+/* 1. Wejście dymku Wandy: krótkie przesunięcie i pojawienie się */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.wanda-in{animation:rise .42s ease-out both}
+/* 2. Kropki „Wanda pisze…” */
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.typing i{display:inline-block;width:6px;height:6px;margin-left:4px;border-radius:50%;background:var(--color-structure);animation:dot 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+/* 3. Kafle: kolejne wejście i lekkie wypełnienie na hover (bez cienia) */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topic{animation:fadeUp .4s ease-out both;transition:background-color .2s ease,border-color .2s ease}
+.topic:nth-child(2){animation-delay:.08s}.topic:nth-child(3){animation-delay:.16s}
+.topic:hover{background:rgba(61,43,62,.04);border-color:rgba(61,43,62,.22)}
+/* 4. Podkreślenie „zapisywania się” na numerku źródła */
+.cite{transition:background-color .2s ease,color .2s ease}
+.cite:hover,.cite:focus-visible{background:var(--color-structure);color:var(--text-on-warm)}
+/* 5. Pasek postępu strumieniowania: cienka linia koloru ciepła */
+.progress{height:2px;width:100%;background:rgba(61,43,62,.08);border-radius:2px;overflow:hidden;margin-top:var(--space-2)}
+.progress b{display:block;height:100%;width:40%;background:var(--color-warm);border-radius:2px;animation:slide 1.6s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+/* 6. Subtelny „oddech” awatara w trybie pisania */
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.avatar.live{animation:breathe 3s ease-in-out infinite}
+/* 7. Przycisk „Zatrzymaj”: delikatne wypełnienie przy najechaniu */
+.stop:hover{background:rgba(61,43,62,.06)}
+/* 8. Przejście do trybu bezpieczeństwa: fade z opóźnieniem */
+.crisis{animation:rise .5s ease-out both}
+/* Ograniczony ruch: wszystko statyczne */
+@media (prefers-reduced-motion:reduce){
+  .msg.wanda-in,.topic,.typing i,.progress b,.avatar.live,.crisis{animation:none!important}
+  .topic{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#composer">Przejdź do pola pytania</a>
+<div class="app">
+  <header>
+    <a class="brand" href="#"><span aria-hidden="true" style="width:32px;height:32px;border-radius:50%;background:var(--color-structure);display:inline-block"></span>Sędzia Wanda</a>
+    <div class="hdr-actions">
+      <button class="btn-ghost" type="button">Historia na tym urządzeniu</button>
+      <button class="btn-ghost" type="button" aria-label="Nowa rozmowa">Nowa rozmowa</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Stan 1: start rozmowy -->
+    <section class="intro" aria-labelledby="h-start">
+      <h1 id="h-start">Zapytaj o alimenty. Wyjaśnię to prosto.</h1>
+      <p>Jesteś wśród przyjaciół. Pomogę zrozumieć prawo i wskażę, gdzie szukać dalszej pomocy.</p>
+    </section>
+
+    <nav class="topics" aria-label="Tematy startowe">
+      <button class="topic" type="button"><strong>Nie płacą alimentów. Co robić?</strong><span>Pierwsze kroki</span></button>
+      <button class="topic" type="button"><strong>Jak działa komornik?</strong><span>Egzekucja świadczeń</span></button>
+      <button class="topic" type="button"><strong>Fundusz Alimentacyjny</strong><span>Kiedy przysługuje świadczenie</span></button>
+    </nav>
+
+    <!-- Stan 2: przykładowa wymiana (3-częściowa struktura z Conversation Design §3) -->
+    <div class="msg user">
+      <div class="bubble-user"><p style="margin:0">Ojciec od pół roku nie płaci. Nie wiem, od czego zacząć.</p></div>
+    </div>
+
+    <div class="msg wanda-in">
+      <img class="avatar live" src="mockups/assets/wanda-avatar-chat.webp" alt="" width="36" height="36">
+      <div class="bubble-wanda" aria-live="off">
+        <p class="label" style="color:var(--text-secondary)">Sędzia Wanda · odpowiedź edukacyjna, nie porada dla Twojej sprawy</p>
+        <p>To trudna sytuacja, a masz prawo oczekiwać, że alimenty zostaną zapłacone.</p>
+        <p>Najpierw spróbuj zebrać dowody: wyciągi bankowe, wiadomości i dotychczasowe wyroki lub ugody.<span class="cite" role="button" tabindex="0" aria-label="Źródło 1: podstawa prawna obowiązku alimentacyjnego (do uzupełnienia po weryfikacji)">1</span></p>
+        <p>Jeśli masz już wyrok lub ugodę z klauzulą wykonalności, z tym dokumentem idziesz do komornika.<span class="cite" role="button" tabindex="0" aria-label="Źródło 2: podstawa prawna egzekucji (do uzupełnienia po weryfikacji)">2</span></p>
+
+        <details class="sources">
+          <summary>Podstawa prawna i źródła (stan prawny: grudzień 2026)</summary>
+          <ol>
+            <li>Podstawa prawna obowiązku alimentacyjnego. Przykładowy tekst: artykuły do uzupełnienia po weryfikacji przez zespół merytoryczny.</li>
+            <li>Podstawa prawna egzekucji świadczeń alimentacyjnych. Przykładowy tekst, do weryfikacji.</li>
+          </ol>
+          <p class="legal">Wanda nie ocenia Twojej sprawy. Przy konkretnych pytaniach skorzystaj z Nieodpłatnej Pomocy Prawnej.</p>
+        </details>
+
+        <div class="next" role="group" aria-label="Co dalej?">
+          <button class="btn" type="button">Pokaż kroki po kolei</button>
+          <button class="btn" type="button">Jak wygląda sprawa w sądzie?</button>
+          <button class="btn" type="button">Znajdź punkt NPP w mojej okolicy</button>
+        </div>
+
+        <div class="toolbar" role="group" aria-label="Oceń odpowiedź">
+          <button type="button" aria-label="Odpowiedź pomocna">👍</button>
+          <button type="button" aria-label="Odpowiedź niepomocna">👎</button>
+          <button type="button" class="btn-ghost">Odpowiedz prościej</button>
+          <button type="button" class="btn-ghost">Zgłoś błąd lub nieaktualność</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stan 3: strumieniowanie (widoczne w trakcie generowania) -->
+    <div class="stream" role="status">
+      <span class="typing">Wanda pisze<i></i><i></i><i></i></span>
+      <button class="btn stop" type="button">Zatrzymaj</button>
+    </div>
+    <div class="progress" aria-hidden="true"><b></b></div>
+
+    <!-- Stan 4: tryb bezpieczeństwa (jedyne miejsce z kolorem kryzysowym) -->
+    <section class="crisis" aria-labelledby="h-crisis">
+      <h2 id="h-crisis">Nie jesteś z tym sam</h2>
+      <p>Jeśli czujesz, że jesteś w niebezpieczeństwie, zadzwoń na numer alarmowy. Jeśli potrzebujesz rozmowy ze wsparciem, skorzystaj z infolinii dla dorosłych w kryzysie. Numery do uzupełnienia po weryfikacji przez zespół merytoryczny i compliance.</p>
+      <button class="btn" type="button">Pokaż numery pomocy</button>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclosure">Wanda to asystent AI o charakterze edukacyjnym. Nie jest prawnikiem i nie zastępuje porady prawnej.</p>
+    <form class="composer" onsubmit="return false">
+      <label for="composer">Twoje pytanie</label>
+      <textarea id="composer" rows="1" placeholder="Opisz pytanie własnymi słowami…"></textarea>
+      <button class="btn-primary send" type="submit" aria-label="Wyślij pytanie">➤</button>
+    </form>
+    <p class="hint">Rozmowa zapisuje się tylko w tej przeglądarce. Enter wysyła, Shift+Enter nowa linia.</p>
+  </footer>
+</div>
+<aside class="note" aria-label="Notatka do mockupu">Mockup statyczny, do oceny przez zespół. Tokeny z design-system/tokens.css. Dymek użytkownika ma tło #A84330 (AA), nie #C9614B.</aside>
+</body>
+</html>

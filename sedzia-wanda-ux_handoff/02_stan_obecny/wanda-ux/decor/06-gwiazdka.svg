@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Gwiazdka">
+<title>Gwiazdka</title>
+<defs><filter id="cr" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7" result="f"/>
+<feColorMatrix in="f" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 2.4 0 0 0 -1.38" result="sp"/>
+<feComposite in="sp" in2="d" operator="in" result="s2"/>
+<feMerge><feMergeNode in="d"/><feMergeNode in="s2"/></feMerge></filter>
+<filter id="rg" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<style>*{transform-box:fill-box}</style>
+<g filter="url(#rg)"><path class="" d="M60 16C65.28 46.8 73.2 54.72 104 60C73.2 65.28 65.28 73.2 60 104C54.72 73.2 46.8 65.28 16 60C46.8 54.72 54.72 46.8 60 16Z" fill="#D8603F"/></g>
+</svg>

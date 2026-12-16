@@ -1,0 +1,105 @@
+<!-- @dsCard group="Postać" height=860 width=960 subtitle="Co mamy, co zamawiamy i gdzie to trafi" -->
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><title>Mapa póz</title>
+<style>
+  body { margin:0; font-family:var(--font-sans); color:var(--structure); background:var(--canvas); }
+  .page { padding:var(--space-5); }
+  h2 { font-size:18px; line-height:1.35; font-weight:600; margin:0 0 var(--space-3); }
+  .have { display:flex; gap:var(--space-4); margin-bottom:var(--space-5); }
+  .have figure { margin:0; display:flex; gap:var(--space-3); align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3); }
+  .have img { height:120px; display:block; }
+  .have figcaption { font-size:14px; line-height:1.4; color:var(--text-secondary); max-width:200px; }
+  .have b { display:block; color:var(--structure); font-size:16px; margin-bottom:var(--space-1); }
+  .grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:var(--space-3); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:var(--space-3); }
+  .slot { position:relative; height:132px; border:1.5px dashed var(--line-strong); border-radius:var(--radius-sm); overflow:hidden; background:var(--canvas); }
+  .slot img { position:absolute; left:50%; transform:translateX(-50%); opacity:.14; }
+  .slot-half img { top:6px; height:180px; }
+  .slot-bust img { top:8px; height:300px; transform:translateX(-44%); }
+  .slot-head img { top:-8px; height:520px; transform:translateX(-44%); }
+  .slot-full img { top:8px; height:118px; }
+  .num { position:absolute; left:var(--space-2); top:var(--space-1); font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--structure); }
+  .meta { display:flex; gap:var(--space-2); align-items:center; margin-top:var(--space-2); }
+  .pri { font-size:12px; font-weight:600; line-height:20px; padding:0 var(--space-2); border-radius:var(--radius-pill); }
+  .pri-p1 { background:var(--structure); color:var(--surface); }
+  .pri-p2 { box-shadow:inset 0 0 0 1.5px var(--structure); color:var(--structure); }
+  .pri-p3 { box-shadow:inset 0 0 0 1px var(--line-strong); color:var(--text-secondary); }
+  .kadr { font-size:13px; color:var(--text-secondary); }
+  h3 { font-size:15px; line-height:1.3; font-weight:600; margin:var(--space-1) 0 2px; }
+  .card p { font-size:13px; line-height:1.4; color:var(--text-secondary); margin:0; }
+  .note { font-size:13px; line-height:1.4; color:var(--text-secondary); margin:var(--space-4) 0 0; }
+</style></head>
+<body><div class="page">
+<h2>Mamy</h2>
+<div class="have">
+  <figure><img src="/_blob/704926c823986a903cc08024dcc1eb23" alt=""><figcaption><b>Poza A</b>Półpostać z książką, otwarta dłoń. Ekran startowy, awatar czatu.</figcaption></figure>
+  <figure><img src="/_blob/9261a20ca662d8a5f5d155d6e30b3764" alt=""><figcaption><b>Poza B</b>Półpostać w 3/4, gest tłumaczenia. Onboarding, „Jak to działa”.</figcaption></figure>
+  <figure><img src="/_blob/5ad668d898f9fd818634b71f58e73450" alt=""><figcaption><b>Kadr C</b>Scena sądowa. Tylko „O Wandzie”.</figcaption></figure>
+</div>
+<h2>Zamawiamy (brief dla ilustratora)</h2>
+<div class="grid">
+<article class="card">
+  <div class="slot slot-head"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">01</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Głowa, popiersie</span></div>
+  <h3>Arkusz postaci</h3>
+  <p>Wzorzec dla kolejnych póz</p>
+</article>
+<article class="card">
+  <div class="slot slot-head"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">02</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Awatar 1:1</span></div>
+  <h3>Awatar do małych rozmiarów</h3>
+  <p>Wątek rozmowy</p>
+</article>
+<article class="card">
+  <div class="slot slot-half"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">03</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Półpostać</span></div>
+  <h3>Powitanie</h3>
+  <p>Ekran startowy, hero</p>
+</article>
+<article class="card">
+  <div class="slot slot-bust"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">04</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Popiersie</span></div>
+  <h3>Słucha</h3>
+  <p>Pusty stan, onboarding</p>
+</article>
+<article class="card">
+  <div class="slot slot-half"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">05</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Półpostać</span></div>
+  <h3>Wskazuje treść (prawo i lewo)</h3>
+  <p>Karty „Od czego zacząć”</p>
+</article>
+<article class="card">
+  <div class="slot slot-bust"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">06</span></div>
+  <div class="meta"><span class="pri pri-p1">P1</span><span class="kadr">Popiersie</span></div>
+  <h3>Spokojna powaga</h3>
+  <p>Arkusz o granicach, prywatność</p>
+</article>
+<article class="card">
+  <div class="slot slot-half"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">07</span></div>
+  <div class="meta"><span class="pri pri-p2">P2</span><span class="kadr">Półpostać</span></div>
+  <h3>Z kartką</h3>
+  <p>„Co przygotować”</p>
+</article>
+<article class="card">
+  <div class="slot slot-half"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">08</span></div>
+  <div class="meta"><span class="pri pri-p2">P2</span><span class="kadr">Półpostać</span></div>
+  <h3>Prowadzi</h3>
+  <p>Prowadzenie krok po kroku</p>
+</article>
+<article class="card">
+  <div class="slot slot-bust"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">09</span></div>
+  <div class="meta"><span class="pri pri-p3">P3</span><span class="kadr">Popiersie</span></div>
+  <h3>Sprawdza w źródłach</h3>
+  <p>„Skąd Wanda wie”</p>
+</article>
+<article class="card">
+  <div class="slot slot-full"><img src="/_blob/71cbb63be9e7172e5cf9ad567b1a7026" alt=""><span class="num">10</span></div>
+  <div class="meta"><span class="pri pri-p3">P3</span><span class="kadr">Cała postać</span></div>
+  <h3>Pełna postać</h3>
+  <p>Landing, druk (warunkowo)</p>
+</article>
+</div>
+<p class="note">P1: pierwsza dostawa · P2: druga · P3: po decyzjach z briefu. Szare sylwetki to tylko miejsce na pozę, nie szkic. Przypisanie miejsc to ocena ekspercka, nie wynik badań.</p>
+</div></body>
+</html>
