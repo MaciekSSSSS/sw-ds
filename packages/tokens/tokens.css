@@ -1,0 +1,28 @@
+:root {
+  --sw-primitive-canvas: #F4EFE6;
+  --sw-primitive-surface: #FCFAF6;
+  --sw-primitive-structure: #3D2B3E;
+  --sw-primitive-warm: #C9614B;
+  --sw-primitive-warm-text: #A84330;
+  --sw-primitive-warm-hover: #923928;
+  --sw-primitive-crisis: #3E6B63;
+  --sw-primitive-white: #FFFFFF;
+  --sw-primitive-space1: 0.25rem;
+  --sw-primitive-space2: 0.5rem;
+  --sw-primitive-space3: 0.75rem;
+  --sw-primitive-space4: 1rem;
+  --sw-primitive-space6: 1.5rem;
+  --sw-primitive-space8: 2rem;
+  --sw-primitive-radius: 0.75rem;
+  --sw-semantic-background-page: #F4EFE6;
+  --sw-semantic-background-surface: #FCFAF6;
+  --sw-semantic-text-primary: #3D2B3E;
+  --sw-semantic-action-primary: #A84330;
+  --sw-semantic-action-primary-hover: #923928;
+  --sw-semantic-focus: #3D2B3E;
+  --sw-semantic-feedback-info: #3E6B63;
+  --sw-component-button-background: #A84330;
+  --sw-component-button-foreground: #FCFAF6;
+  --sw-component-card-background: #FCFAF6;
+  --sw-component-card-radius: 0.75rem;
+}

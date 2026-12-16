@@ -1,0 +1,34 @@
+{
+  "primitive": {
+    "canvas": "#F4EFE6",
+    "surface": "#FCFAF6",
+    "structure": "#3D2B3E",
+    "warm": "#C9614B",
+    "warmText": "#A84330",
+    "warmHover": "#923928",
+    "crisis": "#3E6B63",
+    "white": "#FFFFFF",
+    "space1": "0.25rem",
+    "space2": "0.5rem",
+    "space3": "0.75rem",
+    "space4": "1rem",
+    "space6": "1.5rem",
+    "space8": "2rem",
+    "radius": "0.75rem"
+  },
+  "semantic": {
+    "backgroundPage": "{primitive.canvas}",
+    "backgroundSurface": "{primitive.surface}",
+    "textPrimary": "{primitive.structure}",
+    "actionPrimary": "{primitive.warmText}",
+    "actionPrimaryHover": "{primitive.warmHover}",
+    "focus": "{primitive.structure}",
+    "feedbackInfo": "{primitive.crisis}"
+  },
+  "component": {
+    "buttonBackground": "{semantic.actionPrimary}",
+    "buttonForeground": "{primitive.surface}",
+    "cardBackground": "{semantic.backgroundSurface}",
+    "cardRadius": "{primitive.radius}"
+  }
+}
