@@ -1,0 +1,62 @@
+{
+  "generatedFrom": "sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds",
+  "previews": [
+    "Cover",
+    "AwatarWandy",
+    "SiatkaKadrow",
+    "MapaPoz",
+    "BriefIlustratora"
+  ],
+  "missing": [
+    {
+      "group": "Ilustracje",
+      "name": "wanda-hero-rozmowa.webp",
+      "id": "ff6cb497f2fdb792c296d05b0371724f"
+    },
+    {
+      "group": "Ilustracje",
+      "name": "wanda-grabinska-historia.webp",
+      "id": "7dd144027c0e68eeeef48926324b23b8"
+    },
+    {
+      "group": "Logo",
+      "name": "wanda-logotype-horizontal.svg",
+      "id": "9060321a50cc1a89e8a9ace29c1172f3"
+    },
+    {
+      "group": "Logo",
+      "name": "wanda-monogram-dark.svg",
+      "id": "c30490a251a2a4ea21253cce49e7eca0"
+    },
+    {
+      "group": "Logo",
+      "name": "wanda-monogram-light.svg",
+      "id": "2eca0bd7603c45e775082a9bf418cfdb"
+    },
+    {
+      "group": "Logo",
+      "name": "apple-touch-icon.png",
+      "id": "039f75c684b8e097994ce674bf8c8a06"
+    },
+    {
+      "group": "Logo",
+      "name": "favicon-32.png",
+      "id": "bd011756976afe82f530b01220c2a667"
+    },
+    {
+      "group": "Ikony",
+      "name": "icon-tarcza-waga.webp",
+      "id": "c82dcaa1fb0c32a19d0ae2e13da7212d"
+    },
+    {
+      "group": "Ikony",
+      "name": "icon-droga-strzalka.webp",
+      "id": "d0d8492008c04c09527be8d1512c4824"
+    },
+    {
+      "group": "Ikony",
+      "name": "icon-mlotek.webp",
+      "id": "0cd8ef6bbc2467b7f720f7ae72a54ff1"
+    }
+  ]
+}

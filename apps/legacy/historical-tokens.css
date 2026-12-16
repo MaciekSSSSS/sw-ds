@@ -1,0 +1,53 @@
+@font-face { font-family: "Source Sans 3"; src: url('../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/fonts/source-sans-3-latin.woff2'); font-weight: 400 700; }
+@font-face { font-family: "Source Sans 3"; src: url('../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/ds/project/fonts/source-sans-3-latin-ext.woff2'); font-weight: 400 700; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+:root {
+  --canvas: #f4efe6;
+  --surface: #fcfaf6;
+  --surface-warm: #f7e6df;
+  --bubble-user: #efe0d6;
+  --structure: #3d2b3e;
+  --text-secondary: #6b5a6c;
+  --warm-text: #a84330;
+  --warm-text-hover: #923928;
+  --warm-text-active: #7e3022;
+  --warm: #c9614b;
+  --on-warm: #fcfaf6;
+  --crisis: #3e6b63;
+  --on-crisis: #fcfaf6;
+  --line: rgba(61, 43, 62, 0.12);
+  --line-strong: rgba(61, 43, 62, 0.2);
+  --scrim: rgba(61, 43, 62, 0.32);
+  --ill-cream: #ebdcc3;
+  --ill-cream-2: #f5e8da;
+  --ill-peach: #f3d6c4;
+  --ill-plum: #4b2449;
+  --ill-plum-deep: #2e1530;
+  --ill-plum-2: #6a3c66;
+  --ill-coral: #d8603f;
+  --ill-coral-2: #e8805f;
+  --ill-rim: #fbf7ee;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-tail: 6px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-chat: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --dur-micro: 120ms;
+  --dur-pop: 160ms;
+  --dur-exit: 110ms;
+  --dur-panel: 240ms;
+  --dur-page: 320ms;
+  --stagger: 30ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

@@ -1,0 +1,57 @@
+<!-- @dsCard group="Postać" height=300 subtitle="Jedyna forma Wandy w wątku rozmowy" -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="historical-tokens.css"><meta charset="utf-8"><title>Awatar Wandy</title>
+<style>
+  body { margin:0; font-family:var(--font-sans); color:var(--structure); background:var(--canvas); }
+  .wrap { display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-4); padding:var(--space-4); }
+  .panel { border-radius:var(--radius-md); padding:var(--space-4); }
+  .on-canvas { background:var(--canvas); border:1px solid var(--line); }
+  .on-surface { background:var(--surface); border:1px solid var(--line); }
+  .label { font-size:13px; line-height:1.4; color:var(--text-secondary); margin:0 0 var(--space-3); }
+  .sizes { display:flex; align-items:flex-end; gap:var(--space-4); }
+  .size { display:flex; flex-direction:column; align-items:center; gap:var(--space-1); font-size:13px; color:var(--text-secondary); }
+  .av { display:block; border-radius:var(--radius-pill); background:var(--surface); box-shadow:0 0 0 1px var(--line); object-fit:cover; }
+  .msg { display:flex; gap:var(--space-3); align-items:flex-start; margin-top:var(--space-4); }
+  .bubble { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-tail) var(--radius-chat) var(--radius-chat) var(--radius-chat); padding:var(--space-3) var(--space-4); font-size:17px; line-height:1.55; max-width:360px; }
+  .lead { font-weight:600; font-size:17px; }
+</style><style>
+    @media (max-width: 700px) {
+      .wrap, .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important; }
+      .row, .have, .legend { flex-wrap: wrap; }
+      .frames { flex-wrap: wrap; }
+      .page { padding: 16px; grid-template-columns: minmax(0, 1fr); }
+      .page > *, .right, .card { min-width: 0; }
+      table { table-layout: fixed; overflow-wrap: anywhere; }
+      code { overflow-wrap: anywhere; }
+      .name { font-size: clamp(32px, 9vw, 64px); }
+    }
+  </style></head>
+<body>
+<div class="wrap">
+  <div class="panel on-canvas">
+    <p class="label">Na płótnie (canvas): 24 / 32 / 40 / 56 px</p>
+    <div class="sizes">
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp" width="24" height="24" alt="">24</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp" width="32" height="32" alt="">32</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp" width="40" height="40" alt="">40</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp" width="56" height="56" alt="">56</div>
+    </div>
+    <div class="msg">
+      <img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-a-awatar.webp" width="32" height="32" alt="">
+      <div class="bubble"><span class="lead">Tak, możesz złożyć pozew samodzielnie.</span> Zacznijmy od tego, co już wiesz.</div>
+    </div>
+  </div>
+  <div class="panel on-surface">
+    <p class="label">Na powierzchni (surface), wariant B dla porównania</p>
+    <div class="sizes">
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-awatar.webp" width="24" height="24" alt="">24</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-awatar.webp" width="32" height="32" alt="">32</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-awatar.webp" width="40" height="40" alt="">40</div>
+      <div class="size"><img class="av" src="../../sedzia-wanda-ux_handoff/02_stan_obecny/wanda-ux/wanda/webp/wanda-b-awatar.webp" width="56" height="56" alt="">56</div>
+    </div>
+    <p class="label" style="margin-top:var(--space-4)">Poniżej 32 px twarz przestaje być czytelna. To powód zamówienia pozy 02 (awatar rysowany do małych rozmiarów).</p>
+  </div>
+</div>
+</body>
+</html>

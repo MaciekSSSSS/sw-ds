@@ -11,4 +11,4 @@ jobs:
         with:
           node-version: 22
       - run: npm run qa
-      - run: git diff --exit-code -- packages/tokens/tokens.css packages/tokens/tokens.json
+      - run: git diff --exit-code -- packages/tokens/tokens.css packages/tokens/tokens.json apps/legacy
