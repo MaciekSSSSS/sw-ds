@@ -12,4 +12,6 @@ To początek, nie pełna biblioteka: przycisk, pole, kontener, stos i karta maj�
 
 Odtworzone lokalnie podglądy materiałów historycznych są dostępne przez `/apps/legacy/` i z dokumentacji. Generuje je `npm run build`; oryginały pozostają bez zmian. Lista 10 brakujących zasobów znajduje się w [audycie](docs/audit/missing-assets.md).
 
-Dwa przykłady bez backendu: `examples/form/` (walidacja i podsumowanie) oraz `examples/knowledge-base/` (układ treści demonstracyjnych). Są eksperymentalne i nie stanowią gotowej aplikacji. Tokeny eksportowane są również jako `tokens.ts` i `tokens.d.ts`; CSS zawiera wartości rozwinięte, dlatego zmiany tokenu semantycznego nie propagują się automatycznie do tokenów komponentów. Motywy i eksport do Figmy wymagają dalszej pracy.
+Dwa przykłady bez backendu: `examples/form/` (walidacja i podsumowanie) oraz `examples/knowledge-base/` (układ treści demonstracyjnych). Są eksperymentalne i nie stanowią gotowej aplikacji. Tokeny eksportowane są również jako `tokens.ts` i `tokens.d.ts`; CSS zawiera wartości rozwinięte, dlatego zmiany tokenu semantycznego nie propagują się automatycznie do tokenów komponentów.
+
+Podgląd wariantów i motywów jest w `examples/variants/`, a opis w [docs/warianty.md](docs/warianty.md). Motyw ciemny (`data-theme="dark"`) składa się z istniejących barw prymitywnych i nie jest domyślny. Eksport do Figmy wymaga dalszej pracy.

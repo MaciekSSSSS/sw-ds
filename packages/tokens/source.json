@@ -48,10 +48,44 @@
   "component": {
     "buttonBackground": "{semantic.actionPrimary}",
     "buttonForeground": "{primitive.surface}",
+    "buttonBackgroundHover": "{primitive.warmHover}",
+    "buttonSecondaryHoverBackground": "{primitive.warmHover}",
+    "buttonSecondaryHoverForeground": "{primitive.surface}",
     "cardBackground": "{semantic.backgroundSurface}",
     "cardRadius": "{primitive.radius}",
     "inputBorder": "{semantic.borderDefault}",
     "inputBackground": "{semantic.backgroundSurface}",
+    "inputBorderInvalid": "{semantic.feedbackError}",
     "fieldError": "{semantic.feedbackError}"
+  },
+  "themes": {
+    "dark": {
+      "semantic": {
+        "backgroundPage": "{primitive.structure}",
+        "backgroundSurface": "{primitive.structure}",
+        "textPrimary": "{primitive.surface}",
+        "actionPrimary": "{primitive.white}",
+        "actionPrimaryHover": "{primitive.warmHover}",
+        "focus": "{primitive.white}",
+        "feedbackInfo": "{primitive.white}",
+        "textSecondary": "{primitive.canvas}",
+        "borderDefault": "{primitive.canvas}",
+        "backgroundWarm": "{primitive.structure}",
+        "feedbackError": "{primitive.warm}",
+        "feedbackSuccess": "{primitive.canvas}"
+      },
+      "component": {
+        "buttonBackground": "{primitive.warmText}",
+        "buttonForeground": "{primitive.surface}",
+        "buttonBackgroundHover": "{primitive.warmHover}",
+        "buttonSecondaryHoverBackground": "{primitive.canvas}",
+        "buttonSecondaryHoverForeground": "{primitive.structure}",
+        "cardBackground": "{primitive.structure}",
+        "inputBorder": "{primitive.canvas}",
+        "inputBackground": "{primitive.structure}",
+        "inputBorderInvalid": "{primitive.warm}",
+        "fieldError": "{primitive.warmLight}"
+      }
+    }
   }
 }

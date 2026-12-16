@@ -1,0 +1,18 @@
+.theme-panel {
+  border: 1px solid var(--sw-semantic-border-default);
+  border-radius: var(--sw-primitive-radius);
+  padding: var(--sw-primitive-space4);
+  overflow-wrap: break-word;
+}
+.theme-panel h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; margin-block: 0 var(--sw-primitive-space3); }
+.variant-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sw-primitive-space4); margin-block-start: var(--sw-primitive-space4); }
+.variant-row { display: flex; flex-wrap: wrap; gap: var(--sw-primitive-space3); align-items: center; min-width: 0; }
+.theme-panel .sw-button { max-width: 100%; white-space: normal; text-align: center; }
+.theme-panel .sw-card,
+.theme-panel .sw-alert,
+.theme-panel .sw-field { min-width: 0; }
+.skip { position: absolute; inset-block-start: -5rem; inset-inline-start: var(--sw-primitive-space4); background: var(--sw-semantic-background-surface); color: var(--sw-semantic-text-primary); padding: var(--sw-primitive-space3) var(--sw-primitive-space4); z-index: 1; }
+.skip:focus { inset-block-start: var(--sw-primitive-space4); }
+@media (min-width: 48rem) {
+  .variant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
